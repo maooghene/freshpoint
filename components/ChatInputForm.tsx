@@ -30,7 +30,7 @@ export function ChatInputForm({ isTyping, onSubmit }: ChatInputFormProps) {
           disabled={isTyping}
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
-          placeholder="Ask about orders, schedules..."
+          placeholder="Type your message..."
           className="w-full rounded-xl h-11 text-sm bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:border-primary/50 focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-0"
         />
       </div>

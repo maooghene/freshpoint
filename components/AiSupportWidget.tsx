@@ -70,7 +70,7 @@ export function AiSupportWidget() {
       const response = await fetch("/api/support/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history.slice(-30) }),
       });
 
       if (!response.ok) throw new Error();
@@ -93,7 +93,7 @@ export function AiSupportWidget() {
     <div
       className="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 font-sans select-none antialiased sm:right-4 sm:bottom-4"
       role="region"
-      aria-label="FreshPoint AI Support"
+      aria-label="FreshPoint Support"
     >
       {!isOpen ? (
         <ChatToggleButton

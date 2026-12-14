@@ -1,5 +1,6 @@
 // ./app/(public)/register-business/aiGate.ts
 import { AIValidationPayload } from "./types";
+import { AI_ENABLED } from "@/lib/ai-config";
 
 /**
  * Intelligent AI Semantic Vetting Engine (Hugging Face Edition)
@@ -9,6 +10,10 @@ export async function analyzeBusinessIntentWithAI(
   name: string,
   description: string,
 ): Promise<AIValidationPayload> {
+  if (!AI_ENABLED) {
+    return { isValidIndustry: true, confidenceScore: 1.0, reason: "AI vetting is off." };
+  }
+
   try {
     // Aligned to match your core server environment configurations source of truth token
     const hfToken = process.env.HUGGINGFACE_API_KEY;

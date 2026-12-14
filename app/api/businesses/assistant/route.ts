@@ -5,6 +5,9 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import authOwner from "@/lib/authOwner";
+import { AI_ENABLED } from "@/lib/ai-config";
+import { getAutoReply, SAVE_FAILED_REPLY } from "@/lib/auto-replies";
+import { saveChatTicket } from "@/lib/chat-tickets";
 
 interface IncomingMessage {
   role: "user" | "assistant" | "system";
@@ -42,7 +45,7 @@ export async function POST(req: Request) {
     const messages: IncomingMessage[] = chatParse.data.messages;
     const apiKey = process.env.HF_API_KEY;
 
-    if (!apiKey) {
+    if (AI_ENABLED && !apiKey) {
       return NextResponse.json(
         {
           text: "The assistant configuration key is missing. Please notify the administrator.",
@@ -95,6 +98,26 @@ export async function POST(req: Request) {
         },
         { status: 200 },
       );
+    }
+
+    if (!AI_ENABLED) {
+      const latest =
+        [...messages].reverse().find((m) => m.role === "user")?.content.trim() || "";
+      const reply = getAutoReply(latest, "business");
+      if (reply.kind === "ticket") {
+        try {
+          await saveChatTicket({
+            userId: systemUser.id,
+            businessId: business.id,
+            category: reply.category,
+            message: latest,
+          });
+        } catch (err) {
+          console.error("[business-assistant] could not save ticket:", err);
+          return NextResponse.json({ text: SAVE_FAILED_REPLY });
+        }
+      }
+      return NextResponse.json({ text: reply.text });
     }
 
     // ✅ FIXED: dynamicBusinessContext now actually reflects the resolved

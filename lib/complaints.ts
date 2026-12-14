@@ -6,6 +6,8 @@ import {
   ComplaintAssignee,
 } from "@prisma/client";
 import { escapeHtml } from "@/lib/validation";
+import { AI_ENABLED } from "@/lib/ai-config";
+import { CONTACT_INFO } from "@/lib/contact-config";
 
 interface ComplaintClassification {
   isComplaint: boolean;
@@ -24,7 +26,7 @@ export async function classifyComplaint(
   userContext: string,
 ): Promise<ComplaintClassification> {
   const apiKey = process.env.HF_API_KEY;
-  if (!apiKey) return { isComplaint: false };
+  if (!AI_ENABLED || !apiKey) return { isComplaint: false };
 
   const classifierPrompt = `You are a classifier for a customer support system. Given the user's context and their latest message, decide if it is a COMPLAINT (not just a question or casual chat).
 
@@ -102,7 +104,10 @@ export async function createAndNotifyComplaint(params: {
   const { userId, classification, rawMessage } = params;
   const category = classification.category || "OTHER";
   const severity = classification.severity || "MEDIUM";
-  const assignedTo = resolveAssignee(category as ComplaintCategory);
+  // A ticket with no business attached can only be handled by an admin.
+  const assignedTo = classification.relatedBusinessId
+    ? resolveAssignee(category as ComplaintCategory)
+    : ComplaintAssignee.ADMIN;
 
   const complaint = await prisma.complaint.create({
     data: {
@@ -142,6 +147,7 @@ async function notifyComplaint(
       where: { role: "ADMIN" },
       select: { email: true },
     });
+    recipients.push(CONTACT_INFO.supportEmail);
     recipients.push(...admins.map((a) => a.email).filter(Boolean));
   }
 
@@ -166,6 +172,7 @@ async function notifyComplaint(
     await sendMail({
       from: FROM_EMAIL,
       to: uniqueRecipients,
+      replyTo: complaint.user.email,
       subject: `${subjectPrefix} — ${complaint.category.replace("_", " ")} (${complaint.user.firstName || "Customer"})`,
       html: `
         <div style="font-family: sans-serif; max-width: 560px;">

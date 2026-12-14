@@ -7,6 +7,9 @@ import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import * as Sentry from "@sentry/nextjs";
 import { classifyComplaint, createAndNotifyComplaint } from "@/lib/complaints";
+import { AI_ENABLED } from "@/lib/ai-config";
+import { getAutoReply, SIGN_IN_REPLY, SAVE_FAILED_REPLY } from "@/lib/auto-replies";
+import { saveChatTicket } from "@/lib/chat-tickets";
 
 interface IncomingMessage {
   role: "user" | "assistant" | "system";
@@ -14,6 +17,28 @@ interface IncomingMessage {
 }
 
 export const maxDuration = 60;
+
+async function replyWithoutAi(messages: IncomingMessage[]) {
+  const latest =
+    [...messages].reverse().find((m) => m.role === "user")?.content.trim() || "";
+  const reply = getAutoReply(latest, "customer");
+  if (reply.kind === "answer") return NextResponse.json({ text: reply.text });
+
+  const { userId: clerkId } = await auth();
+  const user = clerkId
+    ? await prisma.user.findUnique({ where: { clerkId }, select: { id: true } })
+    : null;
+  if (!user) return NextResponse.json({ text: SIGN_IN_REPLY });
+
+  try {
+    await saveChatTicket({ userId: user.id, category: reply.category, message: latest });
+  } catch (err) {
+    console.error("[support-chat] could not save ticket:", err);
+    Sentry.captureException(err);
+    return NextResponse.json({ text: SAVE_FAILED_REPLY });
+  }
+  return NextResponse.json({ text: reply.text });
+}
 
 export async function POST(req: Request) {
   {
@@ -44,6 +69,8 @@ export async function POST(req: Request) {
     );
     if (!chatParse.ok) return chatParse.response;
     const messages: IncomingMessage[] = chatParse.data.messages;
+    if (!AI_ENABLED) return await replyWithoutAi(messages);
+
     const apiKey = process.env.HF_API_KEY;
 
     if (!apiKey) {

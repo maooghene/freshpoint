@@ -18,10 +18,10 @@ export function ChatHeader({ onClose }: ChatHeaderProps) {
         </div>
         <div>
           <h4 className="text-sm font-bold tracking-wide text-foreground">
-            FreshPoint AI
+            FreshPoint Support
           </h4>
           <p className="text-[11px] text-muted-foreground font-medium">
-            Support Online
+            We reply by email
           </p>
         </div>
       </div>

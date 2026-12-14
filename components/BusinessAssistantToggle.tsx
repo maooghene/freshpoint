@@ -21,7 +21,7 @@ export function BusinessAssistantToggle({
       onClick={onOpen}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      aria-label="Open Business Assistant"
+      aria-label="Open Business Support"
       className="group relative flex items-center h-14 rounded-full overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl pl-[6px] transition-all duration-500 ease-out active:scale-95"
       style={{ paddingRight: showLabel ? "1.25rem" : "6px" }}
     >
@@ -34,7 +34,7 @@ export function BusinessAssistantToggle({
       >
         <span className="overflow-hidden whitespace-nowrap">
           <span className="text-sm font-bold tracking-wide pl-3 text-primary-foreground">
-            Business Assistant
+            Business Support
           </span>
         </span>
       </span>

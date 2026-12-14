@@ -31,10 +31,10 @@ export function BusinessAssistantHeader({
         </div>
         <div>
           <h4 className="text-sm font-bold tracking-wide text-foreground uppercase">
-            Business Assistant
+            Business Support
           </h4>
           <p className="text-[11px] text-muted-foreground font-medium">
-            Operations Support
+            We reply by email
           </p>
         </div>
       </div>

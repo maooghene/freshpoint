@@ -22,7 +22,7 @@ export function BusinessAiAssistant() {
   const [messages, setMessages] = React.useState<DisplayMessage[]>([
     {
       sender: "bot",
-      text: "Hi — I can help you check recent orders, bookings, or open complaints. What do you need?",
+      text: "Hi. Send us your question or complaint and the FreshPoint team will get back to you.",
     },
   ]);
 
@@ -73,7 +73,7 @@ export function BusinessAiAssistant() {
       const response = await fetch("/api/businesses/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history.slice(-30) }),
       });
       if (!response.ok) throw new Error();
       const data = await response.json();
