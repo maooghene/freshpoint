@@ -19,6 +19,9 @@ const isPublicRoute = createRouteMatcher([
   // Read-only status used by the maintenance notice and Pay buttons; the
   // handler checks the session itself.
   "/api/platform/(.*)",
+  // Guests may use the support chat; the handler rate limits and checks the
+  // session itself.
+  "/api/support/chat",
   "/api/user/sync(.*)",
   "/api/explore(.*)",
   "/api/businesses", // Exact bare route
