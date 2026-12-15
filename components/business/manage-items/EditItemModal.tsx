@@ -1,5 +1,7 @@
 "use client";
 
+import { MULTI_LOCATION_ENABLED, PRODUCT_VARIANTS_ENABLED } from "@/lib/launch-config";
+
 import * as React from "react";
 import { X, MapPin, Loader2 } from "lucide-react";
 import {
@@ -91,7 +93,8 @@ export function EditItemModal({
 
   // Only meaningful once a business has 2+ locations — a single-location
   // business has nothing to override against.
-  const showLocationPricing = locationOverrides.length > 1;
+  const showLocationPricing =
+    MULTI_LOCATION_ENABLED && locationOverrides.length > 1;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-150">
@@ -178,12 +181,14 @@ export function EditItemModal({
 
           {isProduct && (
             <div className="space-y-4 pt-1 border-t border-primary/5">
-              <div className="pt-2">
-                <ProductVariantsManager
-                  variants={currentVariants}
-                  setVariants={handleVariantsChange}
-                />
-              </div>
+              {PRODUCT_VARIANTS_ENABLED && (
+                <div className="pt-2">
+                  <ProductVariantsManager
+                    variants={currentVariants}
+                    setVariants={handleVariantsChange}
+                  />
+                </div>
+              )}
 
               <p className="text-xs text-muted-foreground font-semibold uppercase tracking-widest pt-2 select-none">
                 Inventory Details

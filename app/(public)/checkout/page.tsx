@@ -51,6 +51,7 @@ function CheckoutContent() {
   const businessId = searchParams?.get("businessId");
   const date = searchParams?.get("date");
   const rawTime = searchParams?.get("time");
+  const staffId = searchParams?.get("staffId") ?? undefined;
 
   const time24 = rawTime ? decodeURIComponent(rawTime) : null;
   const displayTime = time24 ? formatTimeDisplay(time24) : null;
@@ -124,6 +125,7 @@ function CheckoutContent() {
           itemId,
           date,
           time: time24,
+          staffId,
           customerPhone: customerPhone.trim(), // Appended to payload
         }),
       });
@@ -264,6 +266,7 @@ function CheckoutContent() {
             time: time24,
             businessId: businessId,
             userId: userId ?? null,
+            staffId,
           }}
           onSuccess={handlePaymentSuccess}
           onClose={() => setPaying(false)}

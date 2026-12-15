@@ -135,16 +135,22 @@ export async function POST(
     }
 
     const url = new URL(req.url);
-    const dynamicSignInRouteFallback = `${url.origin}/sign-in`;
+    const staffSignInUrl = `${url.origin}/staff/sign-in`;
 
-    const clerk = await clerkClient();
-    const invitation = await clerk.invitations.createInvitation({
-      emailAddress: cleanEmail,
-      redirectUrl: dynamicSignInRouteFallback,
-      ignoreExisting: true,
-    });
-
-    const secureOnboardingLink = invitation.url;
+    // Clerk refuses to invite an email that already has an account. Those
+    // people only need to sign in on the staff page.
+    let secureOnboardingLink = staffSignInUrl;
+    try {
+      const clerk = await clerkClient();
+      const invitation = await clerk.invitations.createInvitation({
+        emailAddress: cleanEmail,
+        redirectUrl: staffSignInUrl,
+        ignoreExisting: true,
+      });
+      secureOnboardingLink = invitation.url ?? staffSignInUrl;
+    } catch (inviteError: unknown) {
+      console.warn("Clerk invitation not created:", inviteError);
+    }
 
     try {
       await sendMail({

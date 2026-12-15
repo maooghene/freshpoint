@@ -29,7 +29,7 @@ import { NavigationItemShape, BusinessInfo } from "./types";
 import DesktopSidebar from "./DesktopSidebar";
 import MobileDrawer from "./MobileDrawer";
 import { BusinessAiAssistant } from "@/components/BusinessAiAssistant";
-import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
+import { PAID_PLANS_ENABLED, MULTI_LOCATION_ENABLED } from "@/lib/launch-config";
 import { hasTeamAccounts } from "@/lib/subscription-tiers";
 import type { SubscriptionTier } from "@prisma/client";
 
@@ -131,11 +131,15 @@ export default function BusinessLayout({
           },
         ]
       : []),
-    {
-      name: "Locations",
-      href: `/business/${businessSlug}/locations`,
-      icon: MapPinIcon,
-    },
+    ...(MULTI_LOCATION_ENABLED
+      ? [
+          {
+            name: "Locations",
+            href: `/business/${businessSlug}/locations`,
+            icon: MapPinIcon,
+          },
+        ]
+      : []),
     {
       name: "Settings",
       href: `/business/${businessSlug}/settings`,

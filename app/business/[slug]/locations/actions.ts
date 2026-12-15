@@ -1,5 +1,7 @@
 "use server";
 
+import { MULTI_LOCATION_ENABLED } from "@/lib/launch-config";
+
 import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
@@ -24,6 +26,10 @@ export async function createLocation(
   prevState: LocationActionState,
   formData: FormData,
 ): Promise<LocationActionState> {
+  if (!MULTI_LOCATION_ENABLED) {
+    return { success: false, message: "Branches are not available yet." };
+  }
+
   try {
     const { userId } = await auth();
     if (!userId) {

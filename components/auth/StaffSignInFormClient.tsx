@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { SignIn, SignUp, useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import {
@@ -20,6 +20,7 @@ export default function StaffSignInFormClient(): React.JSX.Element {
     "gateway" | "clerk-login" | "clerk-register"
   >("gateway");
   const [syncing, setSyncing] = useState<boolean>(false);
+  const attempted = useRef(false);
 
   const handleActivateStaffLink = async (): Promise<void> => {
     try {
@@ -55,7 +56,9 @@ export default function StaffSignInFormClient(): React.JSX.Element {
     to decouple the state mutation from the immediate mounting pass framework.
   */
   useEffect(() => {
-    if (isLoaded && isSignedIn && !syncing) {
+    // Try once: retrying after a failure would loop forever.
+    if (isLoaded && isSignedIn && !attempted.current) {
+      attempted.current = true;
       const scheduleSynchronization = async (): Promise<void> => {
         setSyncing(true);
         await handleActivateStaffLink();
@@ -63,7 +66,7 @@ export default function StaffSignInFormClient(): React.JSX.Element {
 
       void scheduleSynchronization();
     }
-  }, [isSignedIn, isLoaded, syncing]);
+  }, [isSignedIn, isLoaded]);
 
   const clerkAppearance = {
     elements: {

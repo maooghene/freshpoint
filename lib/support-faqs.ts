@@ -1,4 +1,4 @@
-import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
+import { PAID_PLANS_ENABLED, MULTI_LOCATION_ENABLED } from "@/lib/launch-config";
 
 export interface FaqAction {
   label: string;
@@ -26,7 +26,7 @@ export const CUSTOMER_FAQ_GROUPS: FaqGroup[] = [
       {
         question: "How do I cancel or reschedule a booking?",
         answer:
-          "Go to Bookings in your account, open the booking, and choose Cancel or Reschedule. Changes made more than 24 hours before your appointment are usually free.",
+          "Send us your booking reference using the form on this page, or contact the business directly, and do so as early as you can.",
       },
       {
         question: "Where do I track my order?",
@@ -140,4 +140,9 @@ const ALL_BUSINESS_FAQ_GROUPS: FaqGroup[] = [
 /** Plan and billing questions are hidden while everything is free. */
 export const BUSINESS_FAQ_GROUPS: FaqGroup[] = ALL_BUSINESS_FAQ_GROUPS.filter(
   (group) => PAID_PLANS_ENABLED || group.title !== "Plans and billing",
-);
+).map((group) => ({
+  ...group,
+  items: group.items.filter(
+    (item) => MULTI_LOCATION_ENABLED || item.action?.path !== "locations",
+  ),
+}));

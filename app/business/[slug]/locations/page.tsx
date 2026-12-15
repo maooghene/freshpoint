@@ -1,3 +1,4 @@
+import { MULTI_LOCATION_ENABLED } from "@/lib/launch-config";
 import * as React from "react";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
@@ -13,6 +14,8 @@ interface PageProps {
 }
 
 export default async function LocationsPage({ params }: PageProps) {
+  if (!MULTI_LOCATION_ENABLED) redirect(`/business/${(await params).slug}`);
+
   const { slug } = await params;
   const { userId } = await auth();
 

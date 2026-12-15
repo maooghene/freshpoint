@@ -33,14 +33,14 @@ export function PersonalBookingsList({ bookings, search }: ListProps) {
   const handleUpdateStatus = async (bookingId: string, nextStatus: string) => {
     setLoadingId(bookingId);
     try {
-      const response = await fetch(`/api/bookings/${bookingId}/status`, {
-        method: "PUT",
+      const response = await fetch("/api/businesses/bookings", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: nextStatus }),
+        body: JSON.stringify({ BookingId: bookingId, status: nextStatus }),
       });
 
       const result = await response.json();
-      if (!response.ok || !result.success) {
+      if (!response.ok) {
         toast.error(result.error || "Failed to update booking ledger.");
         return;
       }

@@ -1,5 +1,7 @@
 "use client";
 
+import { PRODUCT_VARIANTS_ENABLED } from "@/lib/launch-config";
+
 import { PriceTag } from "@/components/PriceTag";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -113,7 +115,8 @@ export default function ProductPage() {
     return () => clearInterval(intervalId);
   }, [params?.id, fetchProductDetails]);
 
-  const hasVariants = !!product && product.variants.length > 0;
+  const hasVariants =
+    PRODUCT_VARIANTS_ENABLED && !!product && product.variants.length > 0;
   const selectedVariant =
     hasVariants && product
       ? (product.variants.find((v) => v.id === selectedVariantId) ?? null)

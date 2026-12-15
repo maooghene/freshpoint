@@ -1,5 +1,7 @@
 "use client";
 
+import { MULTI_LOCATION_ENABLED } from "@/lib/launch-config";
+
 import { useState } from "react";
 import {
   MailIcon,
@@ -38,9 +40,10 @@ export default function InviteStaffForm({
   // invite is implicitly scoped to the single location (or business-wide,
   // functionally identical when there's nowhere else to be scoped to) and
   // there's nothing for the owner to choose.
-  const showLocationPicker = locations.length > 1;
-  const primaryLocationId =
-    locations.find((l) => l.isPrimary)?.id ?? locations[0]?.id ?? null;
+  const showLocationPicker = MULTI_LOCATION_ENABLED && locations.length > 1;
+  const primaryLocationId = MULTI_LOCATION_ENABLED
+    ? (locations.find((l) => l.isPrimary)?.id ?? locations[0]?.id ?? null)
+    : null;
   const [locationId, setLocationId] = useState<string>(primaryLocationId ?? "");
 
   const handleSubmit = (e: React.FormEvent) => {

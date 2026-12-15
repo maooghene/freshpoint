@@ -227,10 +227,18 @@ function ProductCheckoutContent() {
         );
         dispatch(clearCart());
       } else {
-        console.error("Order completion failed at backend processing step");
+        const data = await res.json().catch(() => ({}));
+        toast.error(
+          `${data.error || "Your order could not be confirmed."} Payment reference: ${reference}`,
+          { duration: 0 },
+        );
       }
     } catch (err) {
       console.error("ORDER_CONFIRMATION_FALLBACK_CATCH:", err);
+      toast.error(
+        `We could not confirm your order. Please contact support with this payment reference: ${reference}`,
+        { duration: 0 },
+      );
     }
   };
 

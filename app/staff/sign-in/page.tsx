@@ -18,7 +18,7 @@ export default async function StaffSignInPage(): Promise<React.JSX.Element> {
     if (userProfile?.staffProfile) {
       redirect("/staff/dashboard");
     }
-    redirect("/");
+    // Signed in but not connected yet: the form below connects them.
   }
 
   return (

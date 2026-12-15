@@ -29,6 +29,7 @@ interface PaymentSectionProps {
     time: string | null;
     businessId: string | null;
     userId: string | null;
+    staffId?: string;
   };
   onSuccess: (reference: string) => void;
   onClose: () => void;
