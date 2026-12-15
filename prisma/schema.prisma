@@ -68,8 +68,8 @@ model Business {
   paystackEmailToken       String? 
   isActive          Boolean            @default(false)
   isPayoutFrozen    Boolean            @default(false) // Emergency switch tofreeze cash out during disputes
-  latitude          Float              @default(6.5244)
-  longitude         Float              @default(3.3792)
+  latitude          Float              @default(7.3775)
+  longitude         Float              @default(3.947)
   ownerId           String
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt

@@ -71,7 +71,7 @@ export function ShopLocationField({
         <p className="flex items-start gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           Your shop location hasn&apos;t been set. Delivery fees are being
-          measured from central Lagos until you set it.
+          measured from central Ibadan until you set it.
         </p>
       ) : (
         <p className="text-xs text-muted-foreground">

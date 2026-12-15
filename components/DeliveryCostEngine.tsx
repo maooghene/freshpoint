@@ -7,8 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 interface DeliveryCostEngineProps {
-  businessLat: number; // Defaults to Lagos context (6.5244) from Prisma schema
-  businessLng: number; // Defaults to Lagos context (3.3792) from Prisma schema
+  businessLat: number; // Defaults to Ibadan (7.3775) from Prisma schema
+  businessLng: number; // Defaults to Ibadan (3.947) from Prisma schema
 }
 
 export function DeliveryCostEngine({
@@ -103,8 +103,8 @@ export function DeliveryCostEngine({
           Delivery Cost & Customer Matrix
         </h3>
         <p className="text-xs text-muted-foreground">
-          Calculates accurate pricing based on distance data from your Lagos
-          headquarters.
+          Calculates accurate pricing based on distance data from your shop
+          location.
         </p>
       </div>
 
