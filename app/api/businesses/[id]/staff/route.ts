@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
-import { getStaffLimitForTier } from "@/lib/subscription-tiers";
+import { getStaffLimitForTier, hasTeamAccounts } from "@/lib/subscription-tiers";
 import { sendMail, FROM_EMAIL } from "@/lib/mail";
 
 
@@ -75,7 +75,7 @@ export async function POST(
     // Tier-based staff account limit. Counts ALL StaffProfile rows
     // (pending + active) so a business can't dodge the cap by leaving
     // invites perpetually unaccepted.
-    if (business.subscriptionTier === "STARTER") {
+    if (!hasTeamAccounts(business.subscriptionTier)) {
       return NextResponse.json(
         {
           error:

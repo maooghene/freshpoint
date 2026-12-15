@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { disablePaystackSubscription } from "@/lib/paystack";
 import { downgradeIfExpired } from "@/lib/subscription-service";
 import { escapeHtml } from "@/lib/validation";
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,10 @@ export async function GET(request: NextRequest) {
   if (!hasValidCronSecret(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  // While everything is free there is nothing to expire, and owners should not
+  // get "your plan has ended" emails.
+  if (!PAID_PLANS_ENABLED) return NextResponse.json({ skipped: true });
 
   const now = new Date();
   const cutoff = new Date(now.getTime() - GRACE_PERIOD_MS);

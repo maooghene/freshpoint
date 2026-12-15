@@ -1,3 +1,4 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
@@ -148,7 +149,7 @@ export async function handleCreateNewBooking(
 
     const generatedPassCode = `FP-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
     const chargedPrice = getEffectivePrice(serviceItem);
-    const calculatedCommissionFee = chargedPrice * 0.08;
+    const calculatedCommissionFee = PAID_PLANS_ENABLED ? chargedPrice * 0.08 : 0;
     const computedProviderPayout = chargedPrice - calculatedCommissionFee;
 
     // Capacity check + booking creation happen atomically at SERIALIZABLE isolation —

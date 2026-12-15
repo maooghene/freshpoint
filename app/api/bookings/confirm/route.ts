@@ -16,7 +16,7 @@ import {
 } from "@/lib/platform-rules";
 import { isStaffOffDuty, generateUniqueQueueCode } from "./helpers";
 import { queueBookingReminders } from "@/utils/reminders";
-import { getCommissionRateForTier } from "@/lib/subscription-tiers";
+import { resolveCommissionRate } from "@/lib/subscription-tiers";
 import { zonedWallTimeToUtc } from "@/lib/timezone";
 import {
   isWithinBusinessHours,
@@ -333,9 +333,10 @@ export async function POST(request: NextRequest) {
         400,
       );
     }
-    const commissionRate =
-      business.commissionRate ??
-      getCommissionRateForTier(business.subscriptionTier);
+    const commissionRate = resolveCommissionRate(
+      business.commissionRate,
+      business.subscriptionTier,
+    );
     const fees = calculateFees(servicePrice, commissionRate);
     const uniqueQueueCode = await generateUniqueQueueCode();
 

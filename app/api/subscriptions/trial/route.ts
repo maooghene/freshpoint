@@ -1,3 +1,4 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@clerk/nextjs/server";
@@ -14,6 +15,13 @@ import { auditImpersonatedAction } from "@/lib/impersonation-audit";
  * unless they subscribed in the meantime.
  */
 export async function POST(req: NextRequest) {
+  if (!PAID_PLANS_ENABLED) {
+    return NextResponse.json(
+      { error: "Everything is free right now. No plan is needed." },
+      { status: 403 },
+    );
+  }
+
   try {
     const { userId: clerkId } = await auth();
     if (!clerkId) {

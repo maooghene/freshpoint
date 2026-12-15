@@ -1,3 +1,4 @@
+import { hasTeamAccounts } from "@/lib/subscription-tiers";
 import * as React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,7 +59,7 @@ export default async function StaffPageRoute({ params }: PageProps) {
   if (!authorized) notFound();
   // Starter is a one-person plan: the owner runs everything from this
   // dashboard. Team accounts start at Growth.
-  if (business.subscriptionTier === "STARTER") {
+  if (!hasTeamAccounts(business.subscriptionTier)) {
     return (
       <div className="w-full max-w-2xl mx-auto py-16 text-center space-y-4">
         <h1 className="text-2xl font-extrabold tracking-tight text-foreground">

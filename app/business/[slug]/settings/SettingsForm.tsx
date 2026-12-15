@@ -15,6 +15,7 @@ import { OwnerRosterToggle } from "./OwnerRosterToggle"; // 🎯 IMPORT TOGGLE
 import { Save, RotateCcw, Truck } from "lucide-react";
 import {
   getEffectiveDeliveryRadiusKm,
+  hasTeamAccounts,
 } from "@/lib/subscription-tiers";
 
 interface ActionState {
@@ -278,7 +279,7 @@ export function SettingsForm({ business, categoryOptions }: SettingsFormProps) {
         </form>
       </div>
       {/* 🎯 PLACED CLEANLY OUTSIDE FORM BLOCK SO SWITCH CHANGES MUTATE INDEPENDENTLY */}
-      {business.subscriptionTier !== "STARTER" && (
+      {hasTeamAccounts(business.subscriptionTier) && (
         <OwnerRosterToggle
           businessId={business.id}
           initialIsActive={business.initialOwnerActive}

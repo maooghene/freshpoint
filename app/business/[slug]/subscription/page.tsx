@@ -1,3 +1,4 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import * as React from "react";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
@@ -72,6 +73,8 @@ const TIER_COPY: Record<
 };
 
 export default async function SubscriptionPage({ params }: PageProps) {
+  if (!PAID_PLANS_ENABLED) redirect(`/business/${(await params).slug}`);
+
   const { slug } = await params;
   const { userId } = await auth();
 

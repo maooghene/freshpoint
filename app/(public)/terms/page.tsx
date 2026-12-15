@@ -1,3 +1,4 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { CONTACT_INFO } from "@/lib/contact-config";
@@ -69,12 +70,18 @@ const sections: LegalSection[] = [
   },
   {
     heading: "Plans, fees and trials",
-    body: [
+    body: !PAID_PLANS_ENABLED
+      ? [
+          "During our launch period FreshPoint is free for businesses: there are no subscription plans and we take no commission on bookings or orders.",
+          "Payments are processed by Paystack. Paystack's processing fee on each online payment (currently 1.5% plus ₦100, with the ₦100 waived below ₦2,500, and at most ₦2,000) is deducted from the business's payout.",
+          "We may introduce paid plans or commission later. We will give notice in the app or by email before a change affects you.",
+        ]
+      : [
       `FreshPoint charges businesses a commission on each paid booking or order, and the rate depends on the plan: Starter ${pct(TIER_COMMISSION_RATES.STARTER)}, Growth ${pct(TIER_COMMISSION_RATES.GROWTH)}, Pro ${pct(TIER_COMMISSION_RATES.PRO)}. Growth and Pro are paid monthly subscriptions that unlock extra features. Current prices and features are shown on the subscription page of your business dashboard.`,
       `A business may try Growth or Pro free for ${TRIAL_DAYS} days, once per business, without adding a card. When a trial or a paid period ends, the business returns to the plan it can use, and features of the higher plan stop.`,
       "Subscription payments are processed by Paystack. If you downgrade, you keep the higher plan until the end of the period you paid for. Fees already paid are not refunded.",
       "We may change prices, commission rates and plan features. We will give notice in the app or by email before a change affects you.",
-    ],
+        ],
   },
   {
     heading: "Content and reviews",

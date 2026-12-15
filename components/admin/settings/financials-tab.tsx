@@ -2,7 +2,8 @@
 import { MasterConfigValues } from "@/lib/actions/admin-settings";
 import { Label } from "@/components/ui/label";
 import { Percent } from "lucide-react";
-import { TIER_COMMISSION_RATES } from "@/lib/subscription-tiers";
+import { getCommissionRateForTier } from "@/lib/subscription-tiers";
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 
 export function FinancialsTab({ settings }: { settings: MasterConfigValues }) {
   return (
@@ -24,9 +25,9 @@ export function FinancialsTab({ settings }: { settings: MasterConfigValues }) {
           Commission per plan
         </Label>
         <p className="text-xs text-muted-foreground leading-normal">
-          FreshPoint&apos;s cut of every booking and shop order is set by the
-          business&apos;s subscription plan. It is fixed in the app, not editable
-          here.
+          {PAID_PLANS_ENABLED
+            ? "FreshPoint's cut of every booking and shop order is set by the business's subscription plan. It is fixed in the app, not editable here."
+            : "Paid plans are switched off, so FreshPoint takes no commission. Businesses pay only the Paystack processing fee."}
         </p>
         <div className="grid grid-cols-3 gap-3">
           {(["STARTER", "GROWTH", "PRO"] as const).map((tier) => (
@@ -38,7 +39,7 @@ export function FinancialsTab({ settings }: { settings: MasterConfigValues }) {
                 {tier}
               </p>
               <p className="text-lg font-black font-mono text-foreground">
-                {Math.round(TIER_COMMISSION_RATES[tier] * 100)}%
+                {Math.round(getCommissionRateForTier(tier) * 100)}%
               </p>
             </div>
           ))}

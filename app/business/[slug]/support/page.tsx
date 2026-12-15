@@ -1,3 +1,4 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import * as React from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -85,13 +86,15 @@ export default async function BusinessSupportPage({ params }: PageProps) {
             .
           </p>
         </div>
-        <Link
-          href={`${linkBase}/subscription`}
-          className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-muted sm:inline-flex"
-        >
-          <SparklesIcon className="size-3.5 text-primary" />
-          {TIER_LABEL[business.subscriptionTier]} plan
-        </Link>
+        {PAID_PLANS_ENABLED && (
+          <Link
+            href={`${linkBase}/subscription`}
+            className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-muted sm:inline-flex"
+          >
+            <SparklesIcon className="size-3.5 text-primary" />
+            {TIER_LABEL[business.subscriptionTier]} plan
+          </Link>
+        )}
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">

@@ -1,3 +1,5 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
+
 export interface FaqAction {
   label: string;
   /** Path inside the business dashboard, e.g. "subscription". */
@@ -56,7 +58,7 @@ export const CUSTOMER_FAQ_GROUPS: FaqGroup[] = [
 ];
 
 /** Questions a business owner is likely to have, shown inside the dashboard. */
-export const BUSINESS_FAQ_GROUPS: FaqGroup[] = [
+const ALL_BUSINESS_FAQ_GROUPS: FaqGroup[] = [
   {
     title: "Getting started",
     items: [
@@ -85,13 +87,17 @@ export const BUSINESS_FAQ_GROUPS: FaqGroup[] = [
       {
         question: "How do I add staff?",
         answer:
-          "Open Staff in the sidebar and send an invitation to their email address. Starter includes 1 staff account (just you); Growth and Pro have no staff limit. If an invite email doesn't arrive, ask them to check their spam folder before trying again.",
+          PAID_PLANS_ENABLED
+          ? "Open Staff in the sidebar and send an invitation to their email address. Starter includes 1 staff account (just you); Growth and Pro have no staff limit. If an invite email doesn't arrive, ask them to check their spam folder before trying again."
+          : "Open Staff in the sidebar and send an invitation to their email address. There is no staff limit. If an invite email doesn't arrive, ask them to check their spam folder before trying again.",
         action: { label: "Open Staff", path: "staff" },
       },
       {
         question: "Can I run more than one branch?",
         answer:
-          "Starter and Growth are limited to one location. Pro has no limit. You can manage your branches from Locations in the sidebar.",
+          PAID_PLANS_ENABLED
+          ? "Starter and Growth are limited to one location. Pro has no limit. You can manage your branches from Locations in the sidebar."
+          : "Yes. You can add and manage your branches from Locations in the sidebar.",
         action: { label: "Open Locations", path: "locations" },
       },
     ],
@@ -130,3 +136,8 @@ export const BUSINESS_FAQ_GROUPS: FaqGroup[] = [
     ],
   },
 ];
+
+/** Plan and billing questions are hidden while everything is free. */
+export const BUSINESS_FAQ_GROUPS: FaqGroup[] = ALL_BUSINESS_FAQ_GROUPS.filter(
+  (group) => PAID_PLANS_ENABLED || group.title !== "Plans and billing",
+);

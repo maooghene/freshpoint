@@ -216,7 +216,7 @@ export default function QuestionForm({
           id="support-subject"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          placeholder="e.g. My plan didn't update after payment"
+          placeholder="e.g. My payment didn't show up"
           minLength={3}
           maxLength={120}
           required

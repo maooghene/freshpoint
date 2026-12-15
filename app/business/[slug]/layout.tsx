@@ -28,6 +28,9 @@ import { NavigationItemShape, BusinessInfo } from "./types";
 import DesktopSidebar from "./DesktopSidebar";
 import MobileDrawer from "./MobileDrawer";
 import { BusinessAiAssistant } from "@/components/BusinessAiAssistant";
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
+import { hasTeamAccounts } from "@/lib/subscription-tiers";
+import type { SubscriptionTier } from "@prisma/client";
 
 export default function BusinessLayout({
   children,
@@ -118,7 +121,7 @@ export default function BusinessLayout({
     // Starter businesses are run by the owner alone, so there is no team area.
     // Hidden until the plan is known (and for Starter) to avoid a flash.
     ...(businessInfo?.subscriptionTier &&
-    businessInfo.subscriptionTier !== "STARTER"
+    hasTeamAccounts(businessInfo.subscriptionTier as SubscriptionTier)
       ? [
           {
             name: "Staff",
@@ -147,11 +150,15 @@ export default function BusinessLayout({
       href: `/business/${businessSlug}/promotions`,
       icon: TagIcon,
     },
-    {
-      name: "Subscription",
-      href: `/business/${businessSlug}/subscription`,
-      icon: SparklesIcon,
-    },
+    ...(PAID_PLANS_ENABLED
+      ? [
+          {
+            name: "Subscription",
+            href: `/business/${businessSlug}/subscription`,
+            icon: SparklesIcon,
+          },
+        ]
+      : []),
     {
       name: "Help & Support",
       href: `/business/${businessSlug}/support`,

@@ -1,3 +1,4 @@
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import { rateLimit, RATE_LIMITS } from "@/lib/rate-limit";
 import { auditImpersonatedAction } from "@/lib/impersonation-audit";
 import { z } from "zod";
@@ -10,6 +11,13 @@ import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
 import { compareTierRank } from "@/lib/subscription-tiers";
 
 export async function POST(req: NextRequest) {
+  if (!PAID_PLANS_ENABLED) {
+    return NextResponse.json(
+      { error: "Everything is free right now. No plan is needed." },
+      { status: 403 },
+    );
+  }
+
   {
     const limited = await rateLimit(req, RATE_LIMITS.payment);
     if (limited) return limited;

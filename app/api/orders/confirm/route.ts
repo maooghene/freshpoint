@@ -6,7 +6,7 @@ import { auth } from "@clerk/nextjs/server";
 import { OrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { calculateFees } from "@/lib/fees";
-import { getCommissionRateForTier, getEffectiveDeliveryRadiusKm } from "@/lib/subscription-tiers";
+import { resolveCommissionRate, getEffectiveDeliveryRadiusKm } from "@/lib/subscription-tiers";
 import { getPlatformRules, MAINTENANCE_MESSAGE } from "@/lib/platform-rules";
 import { calculateHaversineDistance, geocodeAddress } from "@/lib/geo";
 import { runSerializableWithRetry } from "@/lib/with-serializable-retry";
@@ -560,8 +560,10 @@ export async function POST(request: NextRequest) {
 
         const fees = calculateFees(
           expectedTotal,
-          business.commissionRate ??
-            getCommissionRateForTier(business.subscriptionTier),
+          resolveCommissionRate(
+            business.commissionRate,
+            business.subscriptionTier,
+          ),
         );
 
         return tx.order.create({

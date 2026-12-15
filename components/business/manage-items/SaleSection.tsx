@@ -1,5 +1,6 @@
 "use client";
 
+import { PAID_PLANS_ENABLED } from "@/lib/launch-config";
 import * as React from "react";
 import axios from "axios";
 import { Loader2, Tag } from "lucide-react";
@@ -130,8 +131,9 @@ export function SaleSection({
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">
             Customers pay the sale price until it ends, then the regular price
-            (₦{regular.toLocaleString()}) applies again. Your commission is
-            charged on what the customer pays.
+            (₦{regular.toLocaleString()}) applies again.
+            {PAID_PLANS_ENABLED &&
+              " Your commission is charged on what the customer pays."}
           </p>
           <div>
             <label className="text-sm font-medium text-muted-foreground block mb-1">
