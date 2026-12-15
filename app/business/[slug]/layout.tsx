@@ -18,6 +18,7 @@ import {
   LayersIcon,
   ShoppingBagIcon,
   SparklesIcon,
+  LandmarkIcon,
   MapPinIcon,
   MegaphoneIcon,
   TagIcon,
@@ -149,6 +150,11 @@ export default function BusinessLayout({
       name: "Promotions",
       href: `/business/${businessSlug}/promotions`,
       icon: TagIcon,
+    },
+    {
+      name: "Payout Account",
+      href: `/business/${businessSlug}/payouts`,
+      icon: LandmarkIcon,
     },
     ...(PAID_PLANS_ENABLED
       ? [

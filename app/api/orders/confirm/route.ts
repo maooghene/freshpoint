@@ -6,6 +6,7 @@ import { auth } from "@clerk/nextjs/server";
 import { OrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { calculateFees } from "@/lib/fees";
+import { checkSplit } from "@/lib/payouts";
 import { resolveCommissionRate, getEffectiveDeliveryRadiusKm } from "@/lib/subscription-tiers";
 import { getPlatformRules, MAINTENANCE_MESSAGE } from "@/lib/platform-rules";
 import { calculateHaversineDistance, geocodeAddress } from "@/lib/geo";
@@ -86,7 +87,7 @@ class OrderRejectedError extends Error {
 }
 
 const REFUND_NOTICE =
-  "Your payment is being refunded and should reach your account within 3–10 business days.";
+  "Your payment will be refunded. This usually takes 3–10 business days; contact support if it does not arrive.";
 
 // Small tolerance for floating point / kobo-to-naira rounding — not a
 // meaningful amount of money, just avoids false positives from rounding.
@@ -404,6 +405,20 @@ export async function POST(request: NextRequest) {
         { status: 409 },
       );
     };
+
+    const split = await checkSplit(businessId, verifiedTransaction);
+    if (split === "wrong") {
+      return NextResponse.json(
+        { error: "This payment was not made to this business. Please contact support." },
+        { status: 400 },
+      );
+    }
+    if (split === "missing") {
+      return refundAndRecordOrder(
+        "Payment was not split to the business.",
+        `This business could not receive your payment, so the order was not placed. ${REFUND_NOTICE}`,
+      );
+    }
 
     const platformRules = await getPlatformRules();
     if (platformRules.maintenanceModeActive) {

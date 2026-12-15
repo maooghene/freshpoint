@@ -1,4 +1,7 @@
 import crypto from "crypto";
+import { sendMail } from "@/lib/mail";
+import { CONTACT_INFO } from "@/lib/contact-config";
+import { escapeHtml } from "@/lib/validation";
 import { PaystackVerifyResponse } from "@/app/api/orders/confirm/utils"; // or move this type to a shared types file
 
 const secretKey = process.env.PAYSTACK_SECRET_KEY;
@@ -123,6 +126,28 @@ export async function refundPaystackPayment(
       "❌ [FreshPoint Gateway] CRITICAL ERROR: PAYSTACK_SECRET_KEY is missing.",
     );
     return { success: false, refundId: null, status: null };
+  }
+
+  // Paystack takes a split payment's refund from the platform's balance while
+  // the business keeps its share, so a person must decide these.
+  const original = (await getPaystackTransaction(reference)) as {
+    amount: number;
+    subaccount?: { subaccount_code?: string } | null;
+  } | null;
+  const paidTo = original?.subaccount?.subaccount_code;
+  if (original && paidTo) {
+    try {
+      await sendMail({
+        to: CONTACT_INFO.supportEmail,
+        subject: `Refund needs your review: ${reference}`,
+        html: `<p>A payment could not be fulfilled and was <strong>not</strong> refunded automatically, because the money was sent to a business.</p>
+<p>Reference: ${escapeHtml(reference)}<br/>Amount: ₦${original.amount / 100}<br/>Subaccount: ${escapeHtml(paidTo)}<br/>Reason: ${escapeHtml(merchantNote)}</p>
+<p>Recover the money from the business, then refund from your Paystack dashboard.</p>`,
+      });
+    } catch (mailError) {
+      console.error(`REFUND NEEDS REVIEW ${reference}: email failed`, mailError);
+    }
+    return { success: false, refundId: null, status: "manual_review" };
   }
 
   try {

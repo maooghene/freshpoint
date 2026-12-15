@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import prisma from "@/lib/prisma";
 import { calculateFees } from "@/lib/fees";
+import { checkSplit } from "@/lib/payouts";
 import { BookingStatus } from "@prisma/client";
 import { getPaystackTransaction, refundPaystackPayment } from "@/lib/paystack";
 import {
@@ -199,6 +200,21 @@ export async function POST(request: NextRequest) {
         { status },
       );
     };
+
+    const split = await checkSplit(resolvedBusinessId, payment);
+    if (split === "wrong") {
+      return NextResponse.json(
+        { error: "This payment was not made to this business. Please contact support." },
+        { status: 400 },
+      );
+    }
+    if (split === "missing") {
+      return rejectWithRefund(
+        "payment was not split to the business",
+        "This business could not receive your payment, so the booking was not made.",
+        409,
+      );
+    }
 
     // Admin rules from Global Settings. The checkout screen warns first; this
     // is the backstop, and it refunds because the payment is already captured.

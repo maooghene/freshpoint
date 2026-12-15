@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import { verifyAdminSession } from "@/lib/admin";
+import { getPayoutState } from "@/lib/payouts";
+import { resolveCommissionRate } from "@/lib/subscription-tiers";
 import {
   getPlatformRules,
   countRecentBookings,
@@ -44,6 +46,34 @@ export async function GET(req: NextRequest) {
           });
         }
       }
+    }
+  }
+
+  // Where this business's money should go.
+  const businessId = req.nextUrl.searchParams.get("businessId");
+  if (kind && businessId) {
+    const { ready, account } = await getPayoutState(businessId);
+    if (ready && !account) {
+      return NextResponse.json({
+        blocked: true,
+        maintenance: false,
+        message: "This business cannot take online payments yet.",
+      });
+    }
+    if (account) {
+      const business = await prisma.business.findUnique({
+        where: { id: businessId },
+        select: { commissionRate: true, subscriptionTier: true },
+      });
+      const commissionRate = business
+        ? resolveCommissionRate(business.commissionRate, business.subscriptionTier)
+        : 0;
+      return NextResponse.json({
+        blocked: false,
+        maintenance: false,
+        message: "",
+        split: { subaccount: account.subaccountCode, commissionRate },
+      });
     }
   }
 

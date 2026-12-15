@@ -59,6 +59,7 @@ model Business {
   downgradeStaffIds     String[]  @default([])
   downgradeLocationIds  String[]  @default([])
   commissionRate     Float @default(0.10) // overridden per tier
+  payoutAccount     PayoutAccount?
   baseDeliveryFee   Float              @default(0)
   deliveryFeePerKm  Float              @default(0)
   deliveryRadiusKm  Float?
@@ -751,4 +752,19 @@ model RateLimitBucket {
   resetAt DateTime
 
   @@index([resetAt])
+}
+
+// Bank account a business is paid into (a Paystack subaccount). Kept in its own
+// table so existing Business queries do not depend on it.
+model PayoutAccount {
+  id             String   @id @default(cuid())
+  businessId     String   @unique
+  subaccountCode String
+  bankName       String
+  bankCode       String
+  accountLast4   String
+  accountName    String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  business       Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 }
