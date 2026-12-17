@@ -74,7 +74,7 @@ export default async function AdminStaffPage() {
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="operator@freshpoint.com"
+                  placeholder="operator@freshpoint.com.ng"
                   required
                   className="text-sm bg-background"
                 />

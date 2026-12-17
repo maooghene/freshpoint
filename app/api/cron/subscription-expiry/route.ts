@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "crypto";
+import { hasValidCronSecret } from "@/lib/cron-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { sendMail, isMailConfigured, FROM_EMAIL } from "@/lib/mail";
 import { prisma } from "@/lib/prisma";
@@ -13,15 +13,6 @@ export const dynamic = "force-dynamic";
 // days, and a renewal webhook can arrive late. The grace period stops a paying
 // customer from being downgraded in the gap before their renewal lands.
 const GRACE_PERIOD_MS = 3 * 24 * 60 * 60 * 1000;
-
-function hasValidCronSecret(request: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) return false;
-  const token = request.headers.get("authorization")?.replace("Bearer ", "") ?? "";
-  const given = Buffer.from(token);
-  const expected = Buffer.from(secret);
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
 
 export async function GET(request: NextRequest) {
   if (!hasValidCronSecret(request)) {

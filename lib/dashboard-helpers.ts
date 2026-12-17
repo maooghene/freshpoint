@@ -88,7 +88,7 @@ export function mergeActivities(
       customerName:
         `${b.user?.firstName ?? ""} ${b.user?.lastName ?? ""}`.trim() ||
         "Anonymous Guest",
-      customerEmail: b.user?.email || "guest@freshpoint.com",
+      customerEmail: b.user?.email || "guest@freshpoint.com.ng",
       status: b.status,
       amount: b.totalAmount || 0,
       createdAt: b.createdAt,
@@ -100,7 +100,7 @@ export function mergeActivities(
       customerName:
         `${o.user?.firstName ?? ""} ${o.user?.lastName ?? ""}`.trim() ||
         "Anonymous Shopper",
-      customerEmail: o.user?.email || "shopper@freshpoint.com",
+      customerEmail: o.user?.email || "shopper@freshpoint.com.ng",
       status: o.status,
       amount: o.totalAmount || 0,
       createdAt: o.createdAt,

@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { hasValidCronSecret } from "@/lib/cron-auth";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hasBookingReminders } from "@/lib/subscription-tiers";
@@ -19,8 +20,7 @@ const describeTimeUntil = (start: Date, now: Date): string => {
 
 export async function GET(request: Request) {
   try {
-    const authHeader = request.headers.get("authorization");
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    if (!hasValidCronSecret(request)) {
       return new NextResponse("Unauthorized", { status: 401 });
     }
 
@@ -148,9 +148,10 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({ success: true, emailsSent: emailsDispatched });
-  } catch (error: any) {
+  } catch (error) {
+    console.error("BOOKING_REMINDERS_ERROR", error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: "Reminder job failed" },
       { status: 500 },
     );
   }

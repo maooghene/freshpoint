@@ -22,6 +22,9 @@ interface Props {
   onSlugChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
+const ROOT_DOMAIN =
+  process.env.NEXT_PUBLIC_ROOT_DOMAIN || "freshpoint.com.ng";
+
 export function BasicInfoFields({
   isPending,
   state,
@@ -34,13 +37,11 @@ export function BasicInfoFields({
   const isSuccess = state?.success === true;
   const activeSlug = state?.finalizedSlug || slugValue;
 
-  // Data Flow Anchor: Calibrated strictly to your active app/(public)/explore/[slug] route
-  const getPublicExploreUrl = () => {
-    if (typeof window === "undefined") {
-      return `https://freshpoint.com{activeSlug}`;
-    }
-    return `${window.location.origin}/explore/${activeSlug}`;
-  };
+  // Path-based link: works without wildcard DNS.
+  const getPublicExploreUrl = () =>
+    typeof window === "undefined"
+      ? `https://${ROOT_DOMAIN}/explore/${activeSlug}`
+      : `${window.location.origin}/explore/${activeSlug}`;
 
   const handleCopyLink = async () => {
     try {
@@ -56,7 +57,7 @@ export function BasicInfoFields({
   if (isSuccess) {
     const publicUrl = getPublicExploreUrl();
     const messageText = `👋 Welcome to our new page on FreshPoint! You can view our available services, check our items, and book appointments directly online here: ${publicUrl}`;
-    const whatsappLink = `https://wa.me{encodeURIComponent(messageText)}`;
+    const whatsappLink = `https://wa.me/?text=${encodeURIComponent(messageText)}`;
 
     return (
       <div className="w-full space-y-6 animate-in fade-in zoom-in-95 duration-300">
@@ -170,7 +171,7 @@ export function BasicInfoFields({
             className="flex items-center gap-2 text-foreground font-bold"
           >
             <Link2 className="h-4 w-4 text-muted-foreground" />
-            {"Unique Link Link"}
+            {"Unique Link"}
           </Label>
           <span className="text-[11px] text-muted-foreground leading-normal">
             The clean marketplace link customers open to browse items and place
@@ -178,10 +179,6 @@ export function BasicInfoFields({
           </span>
         </div>
         <div className="relative flex items-center mt-1">
-          {/* Restored clean prefix string anchor matching the true route structure */}
-          <span className="absolute left-3 text-xs font-medium text-muted-foreground select-none pointer-events-none">
-            {"://freshpoint.com"}
-          </span>
           <Input
             id="slug"
             name="slug"
@@ -191,8 +188,7 @@ export function BasicInfoFields({
             placeholder="salon-and-spa"
             disabled={isPending}
             required
-            // Expanded left padding to pl-[152px] to accommodate the text layout prefix beautifully
-            className="pl-[152px] rounded-xl font-mono text-xs h-10"
+            className="rounded-xl font-mono text-xs h-10"
           />
         </div>
         {state.errors?.slug && (

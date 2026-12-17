@@ -1,11 +1,11 @@
+import { hasValidCronSecret } from "@/lib/cron-auth";
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
 export async function GET(request: NextRequest) {
   try {
     // 1️⃣ SECURITY GUARD: Verify the request is coming from your trusted automated scheduler
-    const authHeader = request.headers.get("authorization");
-    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+    if (!hasValidCronSecret(request)) {
       return NextResponse.json(
         { error: "Unauthorized access blocked" },
         { status: 401 },
