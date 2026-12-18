@@ -5,7 +5,8 @@ import { default as openNextWorker } from "./.open-next/worker.js";
 
 // Cron expression (see wrangler.jsonc "triggers") -> route to call.
 const CRON_ROUTES: Record<string, string> = {
-  "0 0 * * 0": "/api/cron/purge-stale-data",
+  "0 0 * * SUN": "/api/cron/purge-stale-data",
+  "0 0 * * 1": "/api/cron/purge-stale-data", // same schedule, numeric form (1 = Sunday on Cloudflare)
   "0 1 * * *": "/api/cron/subscription-expiry",
 };
 

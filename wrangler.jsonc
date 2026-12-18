@@ -16,6 +16,6 @@
   // Replaces the "crons" block that used to live in vercel.json.
   // Times are UTC, same as Vercel. Each one calls the matching /api/cron route.
   "triggers": {
-    "crons": ["0 0 * * 0", "0 1 * * *"]
+    "crons": ["0 0 * * SUN", "0 1 * * *"]
   }
 }
