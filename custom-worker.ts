@@ -31,7 +31,7 @@ export default {
 
     const origin =
       env.NEXT_PUBLIC_APP_URL ||
-      `https://${env.NEXT_PUBLIC_ROOT_DOMAIN || "freshpoint.com"}`;
+      `https://${env.NEXT_PUBLIC_ROOT_DOMAIN || "freshpoint.com.ng"}`;
 
     const request = new Request(`${origin}${path}`, {
       headers: { authorization: `Bearer ${env.CRON_SECRET ?? ""}` },

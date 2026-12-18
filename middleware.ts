@@ -88,7 +88,7 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
   // D. Multi-Tenant Subdomain Parsing Logic
   // Falls back to the production domain so tenant subdomain routing keeps
   // working if NEXT_PUBLIC_ROOT_DOMAIN is not set at build time.
-  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "freshpoint.com";
+  const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "freshpoint.com.ng";
   let tenantSlug = "";
 
   if (rootDomain && hostname.endsWith(`.${rootDomain}`)) {

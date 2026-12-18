@@ -10,6 +10,16 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "freshpoint.com.ng",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.freshpoint.com.ng",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "ik.imagekit.io",
         pathname: "/**",
       },

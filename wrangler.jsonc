@@ -5,6 +5,9 @@
   "compatibility_date": "2026-12-18",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "upload_source_maps": true,
+  // Keep the plain-text variables set in the Cloudflare dashboard. Without this,
+  // every deploy replaces them with whatever is (not) listed in this file.
+  "keep_vars": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
