@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+import { withSentryConfig } from "@sentry/nextjs/config";
+
 const nextConfig = {
   // ── 1️⃣ GLOBAL STORAGE REMOTE PATTERNS WHITELIST ──
   images: {
@@ -44,13 +46,10 @@ const nextConfig = {
   },
 };
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const { withSentryConfig } = require("@sentry/nextjs/config");
-
 // Sentry wraps the build so errors point at your real source lines. Uploading
-// source maps needs SENTRY_AUTH_TOKEN (set it in Vercel); without it the build
-// still works and only the readable stack traces are missing.
-module.exports = withSentryConfig(nextConfig, {
+// source maps needs SENTRY_AUTH_TOKEN in the deployment environment; without it
+// the build still works and only the readable stack traces are missing.
+export default withSentryConfig(nextConfig, {
   org: process.env.SENTRY_ORG || "mao-dev",
   project: process.env.SENTRY_PROJECT,
   authToken: process.env.SENTRY_AUTH_TOKEN,
