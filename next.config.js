@@ -44,6 +44,11 @@ const nextConfig = {
   },
 };
 
+// Lets `next dev` use Cloudflare bindings locally.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { initOpenNextCloudflareForDev } = require("@opennextjs/cloudflare");
+initOpenNextCloudflareForDev();
+
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { withSentryConfig } = require("@sentry/nextjs/config");
 
