@@ -3,11 +3,6 @@ import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined;
-};
-
-// Use transaction pooled or direct urls based on environment allocation flags
 const connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
 
 if (!connectionString) {
@@ -19,36 +14,67 @@ if (!process.env.DATABASE_URL) {
   process.env.DATABASE_URL = connectionString;
 }
 
-let prismaInstance: PrismaClient;
+const isWorkers =
+  typeof navigator !== "undefined" &&
+  navigator.userAgent === "Cloudflare-Workers";
 
-if (process.env.NODE_ENV === "production") {
-  // CORRECTED: Allocate a production serverless pool configuration to prevent Neon slot exhaustion spikes
+function createClient(max: number, log: ("error" | "warn")[]) {
   const pool = new Pool({
     connectionString,
-    max: 10, // Keep concurrent connection spikes strictly controlled
-    idleTimeoutMillis: 15000, // Drop idle backend sockets fast to free slots for new serverless nodes
-    connectionTimeoutMillis: 5000, // Timeout fast instead of locking client threads for 27s
+    max,
+    idleTimeoutMillis: 15000,
+    connectionTimeoutMillis: 5000,
   });
-
-  const prismaAdapter = new PrismaPg(pool);
-
-  prismaInstance = new PrismaClient({
-    log: ["error"],
-    adapter: prismaAdapter,
-  });
-} else {
-  // Local development hot-reload tracking cache layer
-  if (!globalForPrisma.prisma) {
-    const pool = new Pool({ connectionString });
-    const prismaAdapter = new PrismaPg(pool);
-
-    globalForPrisma.prisma = new PrismaClient({
-      log: ["error", "warn"],
-      adapter: prismaAdapter,
-    });
-  }
-  prismaInstance = globalForPrisma.prisma;
+  return new PrismaClient({ log, adapter: new PrismaPg(pool) });
 }
 
-export const prisma = prismaInstance;
+// ---------------------------------------------------------------------------
+// Cloudflare Workers: a TCP connection opened during one request cannot be
+// reused by another request, which makes the later request "hang". So on
+// Workers we build one small client per request and throw it away with it.
+// ---------------------------------------------------------------------------
+const perRequest = new WeakMap<object, PrismaClient>();
+
+function getWorkersClient(): PrismaClient {
+  const cfContext = (globalThis as Record<symbol, unknown>)[
+    Symbol.for("__cloudflare-context__")
+  ] as { ctx?: object } | undefined;
+  const key = cfContext?.ctx;
+
+  if (!key) return createClient(1, ["error"]); // no request context: don't cache
+
+  let client = perRequest.get(key);
+  if (!client) {
+    client = createClient(1, ["error"]);
+    perRequest.set(key, client);
+  }
+  return client;
+}
+
+// ---------------------------------------------------------------------------
+// Vercel / local dev: keep the normal shared client.
+// ---------------------------------------------------------------------------
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
+
+function getNodeClient(): PrismaClient {
+  if (!globalForPrisma.prisma) {
+    const production = process.env.NODE_ENV === "production";
+    globalForPrisma.prisma = createClient(
+      production ? 10 : 5,
+      production ? ["error"] : ["error", "warn"],
+    );
+  }
+  return globalForPrisma.prisma;
+}
+
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = isWorkers ? getWorkersClient() : getNodeClient();
+    const value = (client as unknown as Record<string | symbol, unknown>)[prop];
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
+
 export default prisma;
