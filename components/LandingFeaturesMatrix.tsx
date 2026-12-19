@@ -2,13 +2,13 @@
 
 import * as React from "react";
 import {
-  Sparkles,
   Users,
   Briefcase,
   Shield,
   Zap,
   LayoutDashboard,
   Truck,
+  LayoutGrid,
 } from "lucide-react";
 
 export default function LandingFeaturesMatrix() {
@@ -16,7 +16,7 @@ export default function LandingFeaturesMatrix() {
     <section className="relative py-12 md:py-16 px-6 max-w-7xl mx-auto border-t border-border/40">
       <div className="text-center mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-primary/5 to-primary/10 rounded-full border border-primary/10 mb-4">
-          <Sparkles className="size-3.5 text-primary" />
+          <LayoutGrid className="size-3.5 text-primary" />
           <span className="text-xs font-bold uppercase tracking-wider text-primary">
             {"Platform Ecosystem"}
           </span>

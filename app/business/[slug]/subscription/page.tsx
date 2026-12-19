@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
-import { SparklesIcon } from "lucide-react";
+import { WalletIcon } from "lucide-react";
 import SubscriptionTierCard from "./SubscriptionTierCard";
 import { TIER_COMMISSION_RATES, TRIAL_DAYS } from "@/lib/subscription-tiers";
 import type { SubscriptionTier } from "@prisma/client";
@@ -122,7 +122,7 @@ export default async function SubscriptionPage({ params }: PageProps) {
     <main className="container mx-auto px-4 py-8 max-w-5xl min-h-dvh text-foreground transition-colors duration-200">
       <div className="mb-8 flex items-center gap-4 border-b border-border/40 pb-6">
         <div className="rounded-xl bg-muted border border-border p-3 shrink-0 flex items-center justify-center">
-          <SparklesIcon className="h-6 w-6 text-muted-foreground" />
+          <WalletIcon className="h-6 w-6 text-muted-foreground" />
         </div>
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">

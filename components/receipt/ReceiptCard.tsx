@@ -6,8 +6,8 @@ import {
   MapPinIcon,
   PhoneIcon,
   CreditCardIcon,
-  SparklesIcon,
   PackageIcon,
+  ReceiptIcon,
 } from "lucide-react";
 import ReceiptHeader from "./ReceiptHeader";
 import ReceiptFulfillment from "./ReceiptFulfillment";
@@ -24,7 +24,7 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
   if (!order || !order.id) {
     return (
       <div className="p-8 border border-dashed border-border rounded-2xl text-center bg-muted/20">
-        <SparklesIcon className="w-6 h-6 text-primary mx-auto mb-2 animate-pulse" />
+        <ReceiptIcon className="w-6 h-6 text-primary mx-auto mb-2 animate-pulse" />
         <p className="text-xs font-semibold text-muted-foreground">
           Loading order details...
         </p>

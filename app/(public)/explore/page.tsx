@@ -4,14 +4,15 @@ import Link from "next/link";
 import { Prisma, SubscriptionTier } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  SparklesIcon,
   Store,
   Scissors,
   Flower2,
-  Sparkle,
   Stethoscope,
   MoreHorizontal,
-  Tag, // ADDED: fallback icon for admin-created categories not in the map below
+  Tag,
+  // ADDED: fallback icon for admin-created categories not in the map below,
+  HeartPulse,
+  CompassIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import BusinessesGrid, { GridItem } from "./BusinessesGrid";
@@ -29,7 +30,7 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   "": <Store className="w-3.5 h-3.5" />,
   SALON: <Scissors className="w-3.5 h-3.5" />,
   SPA: <Flower2 className="w-3.5 h-3.5" />,
-  CLINIC: <Sparkle className="w-3.5 h-3.5" />,
+  CLINIC: <HeartPulse className="w-3.5 h-3.5" />,
   WELLNESS: <Stethoscope className="w-3.5 h-3.5" />,
   OTHER: <MoreHorizontal className="w-3.5 h-3.5" />,
 };
@@ -181,7 +182,7 @@ export default async function ExplorePage({ searchParams }: PageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full space-y-6 sm:space-y-10">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <Badge className="bg-primary/10 text-primary border-primary/20 font-bold px-3">
-            <SparklesIcon className="w-3 h-3 mr-1" /> Discover Providers
+            <CompassIcon className="w-3 h-3 mr-1" /> Discover Providers
           </Badge>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
             Explore Providers & Products

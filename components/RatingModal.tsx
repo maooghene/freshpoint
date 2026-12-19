@@ -1,6 +1,6 @@
 "use client";
 
-import { StarIcon, XIcon, Sparkles } from "lucide-react";
+import { StarIcon, XIcon, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/lib/toast";
 import { Button } from "@/components/ui/button";
@@ -68,9 +68,9 @@ const RatingModal = ({ ratingModal, setRatingModal }: RatingModalProps) => {
         </button>
 
         <div className="flex flex-col items-center text-center space-y-2 mb-8">
-          {/* 🚀 FIXED: Replaced salon scissors with multi-tenant premium Sparkles indicator */}
+          {/* 🚀 FIXED: Replaced salon scissors with multi-tenant premium MessageSquare indicator */}
           <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-2">
-            <Sparkles className="text-primary" size={24} />
+            <MessageSquare className="text-primary" size={24} />
           </div>
           <h2 className="text-2xl font-black tracking-tight text-foreground">
             Rate Your Experience

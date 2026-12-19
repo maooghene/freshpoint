@@ -4,7 +4,7 @@
 import * as React from "react";
 import { useUser } from "@clerk/nextjs";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Megaphone } from "lucide-react";
+import { ArrowRight, Megaphone, Store } from "lucide-react";
 import { getPublicAlertBannerText } from "@/lib/actions/admin-settings";
 
 function Banner() {
@@ -40,7 +40,7 @@ function Banner() {
   return (
     <div className="fixed top-0 left-0 right-0 h-8 bg-gradient-to-r from-primary via-primary/90 to-primary/80 text-primary-foreground z-50 flex items-center justify-center px-4 text-xs font-medium tracking-wide shadow-sm animate-in fade-in slide-in-from-top duration-300">
       <div className="flex items-center gap-2">
-        <Sparkles className="size-3.5 animate-pulse hidden sm:inline" />
+        <Store className="size-3.5 hidden sm:inline" />
         <span>Are you a salon, spa, or wellness space owner?</span>
         <Link
           href={user ? "/register-business" : "/sign-up"}

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { SparklesIcon, PackageIcon } from "lucide-react";
+import { PackageIcon, ConciergeBellIcon } from "lucide-react";
 import { ItemType } from "./index";
 
 interface ItemTypeToggleProps {
@@ -27,7 +27,7 @@ export function ItemTypeToggle({
             : "text-muted-foreground hover:text-foreground"
         }`}
       >
-        <SparklesIcon size={16} /> Service
+        <ConciergeBellIcon size={16} /> Service
       </button>
       <button
         type="button"

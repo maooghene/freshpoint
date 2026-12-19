@@ -4,7 +4,7 @@ import { PriceTag } from "@/components/PriceTag";
 import { toast } from "@/lib/toast";
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Sparkles, ClockIcon, MapPinIcon, Calendar, Info } from "lucide-react";
+import { ClockIcon, MapPinIcon, Calendar, Info, ConciergeBell } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -119,7 +119,7 @@ export default function BookingWizardClient({ item }: { item: ItemDetails }) {
           <ImageWithFallback
             src={item.image}
             alt={item.name}
-            icon={Sparkles}
+            icon={ConciergeBell}
             label="Treatment"
             sizes="96px"
           />
@@ -143,7 +143,7 @@ export default function BookingWizardClient({ item }: { item: ItemDetails }) {
           </p>
           <div className="flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-1.5 pt-3 border-t border-border text-xs font-bold text-muted-foreground/80">
             <div className="flex items-center gap-1 text-foreground">
-              <Sparkles size={14} className="text-primary" />
+              <ConciergeBell size={14} className="text-primary" />
               <span>{item.business.name}</span>
             </div>
             {item.duration && (

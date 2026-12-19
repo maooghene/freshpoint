@@ -1,7 +1,7 @@
 // components/checkout/TreatmentSummary.tsx
 "use client";
 
-import { Calendar, Clock, Sparkles } from "lucide-react";
+import { Calendar, Clock, ClipboardList } from "lucide-react";
 
 interface ItemDetails {
   id: string;
@@ -28,7 +28,7 @@ export function TreatmentSummary({
   return (
     <div className="border border-border rounded-2xl p-6 mb-6 bg-card shadow-xs">
       <h2 className="text-lg font-bold mb-6 flex items-center gap-2 tracking-tight">
-        <Sparkles className="w-5 h-5 text-primary" />
+        <ClipboardList className="w-5 h-5 text-primary" />
         Treatment Summary
       </h2>
 

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 // 💡 FIXED: Removed Badge from lucide-react to prevent icon attribute collisions
-import { Sparkles, Clock } from "lucide-react";
+import { Clock, ConciergeBell } from "lucide-react";
 import { toast } from "@/lib/toast";
 // 💡 FIXED: Imported your true custom UI Badge component cleanly
 import { Badge } from "@/components/ui/badge";
@@ -80,7 +80,7 @@ export function ServicesTable({
                         sizes="48px"
                       />
                     ) : (
-                      <Sparkles size={16} className="text-primary/50" />
+                      <ConciergeBell size={16} className="text-primary/50" />
                     )}
                   </div>
                   <div className="min-w-0 space-y-0.5">

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 
 interface SlideshowItemShape {
   src: string;
@@ -145,7 +145,7 @@ export default function HeroSlideshow() {
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-black">
-                  <Sparkles className="w-8 h-8 text-white/10" />
+                  <ImageIcon className="w-8 h-8 text-white/10" />
                 </div>
               )}
             </div>

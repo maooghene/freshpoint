@@ -1,6 +1,6 @@
 "use client";
 
-import { StarIcon, MapPinIcon, Sparkles, CheckCircle2Icon } from "lucide-react";
+import { StarIcon, MapPinIcon, CheckCircle2Icon, Store } from "lucide-react";
 import {
   getBusinessAverageRating,
   getBusinessReviewCount,
@@ -28,7 +28,7 @@ const BusinessCard = ({ business }: BusinessCardProps) => {
         <ImageWithFallback
           src={business.image}
           alt={business.name}
-          icon={Sparkles}
+          icon={Store}
           label="Wellness Space"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
