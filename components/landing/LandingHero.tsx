@@ -1,99 +1,168 @@
 import * as React from "react";
 import Image from "next/image";
-import { CalendarCheck, Lock, Search, ShieldCheck } from "lucide-react";
-import { HeroGreeting } from "./HeroGreeting";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Lock,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
+import { HeroTitle } from "./HeroTitle";
 import { ListBusinessLink } from "./ListBusinessLink";
-import { btnOutline, btnPrimary, container, gutter } from "./styles";
+import { container, gutter } from "./styles";
 
-const TRUST = [
-  { icon: ShieldCheck, label: "Approved providers" },
-  { icon: Lock, label: "Secure payments" },
-  { icon: CalendarCheck, label: "Book in a few taps" },
+const QUICK_CATEGORIES = [
+  { label: "Salon", value: "SALON" },
+  { label: "Barbershop", value: "BARBER" },
+  { label: "Spa", value: "SPA" },
+  { label: "Wellness", value: "WELLNESS" },
+  { label: "Clinic", value: "CLINIC" },
 ] as const;
 
+const TRUST = [
+  { icon: ShieldCheck, label: "Checked providers" },
+  { icon: Lock, label: "Safe online payment" },
+  { icon: CalendarCheck, label: "Easy booking" },
+] as const;
+
+/** Small floating label that sits on the hero photo. */
+const CHIP =
+  "absolute flex items-center gap-2 rounded-2xl border border-border/70 bg-card/90 px-3 py-2 text-xs font-semibold text-foreground shadow-lg shadow-black/10 backdrop-blur-md";
+const CHIP_ICON =
+  "flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-emerald-500 text-primary-foreground";
+
 /**
- * Hero. Text first on phones so the headline and the action are on the first
- * screen; photo and text sit side by side from the lg breakpoint.
+ * Hero. Text first on phones so the welcome and the search are on the first
+ * screen; the photo sits beside the text from the lg breakpoint.
  * The search is a plain GET form to /explore, so it works with no JavaScript.
  */
 export function LandingHero(): React.JSX.Element {
   return (
-    <section aria-labelledby="hero-title">
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden"
+    >
+      {/* Soft colour behind the hero: a little indigo and a little emerald. */}
       <div
-        className={`${container} ${gutter} grid gap-7 pt-4 pb-8 sm:pt-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-12 lg:pb-14`}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50rem_30rem_at_100%_-10%,#10b98124,transparent_60%),radial-gradient(40rem_26rem_at_-10%_40%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_60%)]"
+      />
+
+      <div
+        className={`${container} ${gutter} grid grid-cols-1 gap-8 pt-6 pb-8 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-14 lg:pb-14`}
       >
-        <div className="flex flex-col gap-5 lg:col-span-6">
-          <HeroGreeting />
-
-          <h1
-            id="hero-title"
-            className="text-balance text-[2.2rem] font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl"
-          >
-            Beauty and wellness, booked in minutes.
-          </h1>
-
-          <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Discover approved salons, barbershops, spas and clinics. See what
-            they offer, pick a time and pay securely.
+        <div className="flex min-w-0 flex-col gap-5 lg:col-span-6">
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <span aria-hidden className="size-1.5 rounded-full bg-emerald-500" />
+            Salons · Spas · Barbers · Clinics
           </p>
+
+          <HeroTitle />
 
           <form
             action="/explore"
             method="get"
             role="search"
-            className="flex flex-col gap-3 sm:flex-row"
+            className="flex h-12 w-full max-w-xl items-center gap-1 rounded-full border border-border bg-card p-1 shadow-sm shadow-primary/5 transition-shadow focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10"
           >
             <label htmlFor="hero-search" className="sr-only">
-              Search providers and services
+              Search for a place or a service
             </label>
-            <div className="relative flex-1">
-              <Search
-                aria-hidden
-                className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
-              />
-              <input
-                id="hero-search"
-                name="search"
-                type="search"
-                autoComplete="off"
-                enterKeyHint="search"
-                placeholder="Try braids, haircut or massage"
-                className="h-12 w-full rounded-2xl border border-input bg-card pr-4 pl-12 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              />
-            </div>
-            <button type="submit" className={`${btnPrimary} sm:shrink-0`}>
-              Find a provider
+            <Search
+              aria-hidden
+              className="ml-3 size-4 shrink-0 text-muted-foreground"
+            />
+            <input
+              id="hero-search"
+              name="search"
+              type="search"
+              autoComplete="off"
+              enterKeyHint="search"
+              placeholder="Braids, haircut..."
+              className="h-full min-w-0 flex-1 bg-transparent px-1 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-sm"
+            />
+            <button
+              type="submit"
+              className="fp-press h-10 shrink-0 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              Search
             </button>
           </form>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ListBusinessLink className={`${btnOutline} sm:w-auto`}>
-              List your business
-            </ListBusinessLink>
-          </div>
-
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm text-muted-foreground">
-            {TRUST.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2">
-                <Icon className="size-4 text-primary" aria-hidden />
-                {label}
+          {/* Quick picks: one tap to a category. Swipes sideways on phones. */}
+          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+            {QUICK_CATEGORIES.map((c) => (
+              <li key={c.value} className="shrink-0">
+                <Link
+                  href={`/explore?category=${c.value}`}
+                  className="fp-press inline-flex h-9 items-center rounded-full border border-border bg-card/70 px-4 text-[13px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  {c.label}
+                </Link>
               </li>
             ))}
           </ul>
+
+          <p className="text-sm text-muted-foreground">
+            Own a business?{" "}
+            <ListBusinessLink className="inline-flex items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline">
+              List it on FreshPoint
+              <ArrowRight className="size-3.5" aria-hidden />
+            </ListBusinessLink>
+          </p>
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-muted sm:aspect-[16/10] lg:aspect-[5/4]">
-            <Image
-              src="/landing/hero-spa.webp"
-              alt="Two therapists giving massages in a calm spa"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+        {/* Photo: an arch on large screens, a soft rounded card on phones. */}
+        <div className="min-w-0 lg:col-span-6">
+          <div className="relative mx-auto max-w-md sm:max-w-lg lg:max-w-md lg:pr-4">
+            <div
+              aria-hidden
+              className="absolute -inset-3 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary/15 via-transparent to-emerald-500/20 blur-2xl"
             />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted ring-1 ring-border sm:aspect-[16/11] lg:aspect-[4/5] lg:rounded-b-[2rem] lg:rounded-t-[999px]">
+              <Image
+                src="/landing/hero-spa.webp"
+                alt="Two therapists giving massages in a calm spa"
+                fill
+                priority
+                sizes="(min-width: 1024px) 28rem, (min-width: 640px) 32rem, 100vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+              />
+            </div>
+
+            <p className={`${CHIP} left-3 bottom-5 lg:-left-5 lg:bottom-14`}>
+              <span aria-hidden className={CHIP_ICON}>
+                <CalendarCheck className="size-3.5" />
+              </span>
+              Pick your time
+            </p>
+            <p className={`${CHIP} right-3 top-5 lg:-right-2 lg:top-24`}>
+              <span aria-hidden className={CHIP_ICON}>
+                <ShieldCheck className="size-3.5" />
+              </span>
+              Checked providers
+            </p>
           </div>
         </div>
+      </div>
+
+      <div className={`${container} ${gutter} pb-6 lg:pb-10`}>
+        <ul className="grid grid-cols-3 gap-2 rounded-2xl border border-border bg-card/60 p-2 text-center sm:gap-4 sm:p-3">
+          {TRUST.map(({ icon: Icon, label }) => (
+            <li
+              key={label}
+              className="flex flex-col items-center gap-1.5 px-1 py-1.5 text-[11px] font-medium leading-tight text-muted-foreground sm:flex-row sm:justify-center sm:gap-2.5 sm:text-sm"
+            >
+              <Icon className="size-4 shrink-0 text-primary" aria-hidden />
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

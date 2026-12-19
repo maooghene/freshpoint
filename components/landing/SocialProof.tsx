@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Lock, ShieldCheck, Star } from "lucide-react";
-import { container, gutter } from "./styles";
+import { container, gutter, iconTile } from "./styles";
 import { SectionHeading } from "./SectionHeading";
 import { getSocialProof, type LandingReview, type LandingStats } from "./data";
 
@@ -10,18 +10,18 @@ import { getSocialProof, type LandingReview, type LandingStats } from "./data";
 const TRUST_POINTS = [
   {
     icon: ShieldCheck,
-    title: "Approved providers",
-    body: "Businesses are reviewed before they appear on FreshPoint.",
+    title: "Checked providers",
+    body: "We review every business before it shows up on FreshPoint.",
   },
   {
     icon: Lock,
-    title: "Secure payments",
-    body: "Pay online through Paystack, with your booking confirmed right away.",
+    title: "Safe online payment",
+    body: "Pay with Paystack. Your booking is confirmed straight away.",
   },
   {
     icon: Star,
-    title: "Reviews from customers",
-    body: "People rate the providers they book, so you can choose with confidence.",
+    title: "Real reviews",
+    body: "Customers rate the places they book, so you know what to expect.",
   },
 ] as const;
 
@@ -36,7 +36,7 @@ export function SocialProofView({
   if (stats.providerCount > 0) {
     figures.push({
       value: stats.providerCount.toLocaleString("en-NG"),
-      label: stats.providerCount === 1 ? "approved provider" : "approved providers",
+      label: stats.providerCount === 1 ? "checked provider" : "checked providers",
     });
   }
   // An average over a handful of ratings says little, so wait for a few more.
@@ -48,12 +48,12 @@ export function SocialProofView({
   }
 
   return (
-    <section aria-labelledby="trust-title" className="py-10 sm:py-14">
-      <div className={`${container} ${gutter} flex flex-col gap-8`}>
+    <section aria-labelledby="trust-title" className="py-8 sm:py-12">
+      <div className={`${container} ${gutter} flex flex-col gap-6`}>
         <SectionHeading
           id="trust-title"
           eyebrow="Why FreshPoint"
-          title="Book with confidence"
+          title="Book with peace of mind"
         />
 
         {figures.length > 0 && (
@@ -61,12 +61,16 @@ export function SocialProofView({
             {figures.map((f) => (
               <li
                 key={f.label}
-                className="flex flex-col gap-1 rounded-3xl bg-primary px-5 py-5 text-primary-foreground"
+                className="relative isolate flex flex-col gap-1 overflow-hidden rounded-3xl bg-primary px-5 py-5 text-primary-foreground"
               >
-                <p className="text-4xl font-extrabold tracking-tight">
+                <span
+                  aria-hidden
+                  className="absolute -right-6 -bottom-8 -z-10 size-28 rounded-full bg-emerald-400/30 blur-2xl"
+                />
+                <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">
                   {f.value}
                 </p>
-                <p className="text-sm leading-snug text-primary-foreground/85">
+                <p className="text-[13px] leading-snug text-primary-foreground/85">
                   {f.label}
                 </p>
               </li>
@@ -94,10 +98,10 @@ export function SocialProofView({
                     />
                   ))}
                 </p>
-                <blockquote className="text-base leading-relaxed">
+                <blockquote className="text-sm leading-relaxed sm:text-[0.95rem]">
                   {r.text}
                 </blockquote>
-                <p className="mt-auto text-sm text-muted-foreground">
+                <p className="mt-auto text-[13px] text-muted-foreground">
                   {r.author} on{" "}
                   <Link
                     href={`/explore/${r.businessSlug}`}
@@ -115,17 +119,16 @@ export function SocialProofView({
           {TRUST_POINTS.map(({ icon: Icon, title, body }) => (
             <li
               key={title}
-              className="fp-reveal flex gap-4 rounded-3xl border border-border bg-card p-5"
+              className="fp-reveal flex gap-4 rounded-3xl border border-border bg-card p-4"
             >
-              <span
-                aria-hidden
-                className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary"
-              >
-                <Icon className="size-5" />
+              <span aria-hidden className={`${iconTile} size-10`}>
+                <Icon className="size-[1.1rem]" />
               </span>
-              <div className="flex flex-col gap-1">
-                <h3 className="text-base font-bold tracking-tight">{title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
+              <div className="flex flex-col gap-0.5">
+                <h3 className="text-[0.95rem] font-bold tracking-tight">
+                  {title}
+                </h3>
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
                   {body}
                 </p>
               </div>
