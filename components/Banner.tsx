@@ -25,9 +25,14 @@ function Banner() {
   }, []);
 
   // MODE A: EMERGENCY MODE (Shows your bright alert banner if text is entered)
+  // In normal flow (not fixed) so a long notice can wrap instead of being cut
+  // off, and so it never sits underneath the navbar.
   if (alertNotice) {
     return (
-      <div className="fixed top-0 left-0 right-0 h-8 bg-amber-500 text-neutral-950 z-50 flex items-center justify-center px-4 text-xs font-bold tracking-tight shadow-sm select-none animate-in fade-in slide-in-from-top duration-300">
+      <div
+        role="status"
+        className="relative z-50 flex min-h-8 items-center justify-center bg-amber-500 px-4 py-1.5 text-center text-xs font-bold tracking-tight text-neutral-950 select-none animate-in fade-in duration-300"
+      >
         <div className="flex items-center gap-2">
           <Megaphone className="size-3.5 shrink-0 stroke-[2.5]" />
           <span>{alertNotice}</span>
@@ -38,15 +43,19 @@ function Banner() {
 
   // MODE B: REGULAR MODE (Shows your normal onboard invite text if no emergency)
   return (
-    <div className="fixed top-0 left-0 right-0 h-8 bg-gradient-to-r from-primary via-primary/90 to-primary/80 text-primary-foreground z-50 flex items-center justify-center px-4 text-xs font-medium tracking-wide shadow-sm animate-in fade-in slide-in-from-top duration-300">
+    <div className="relative z-50 flex min-h-8 items-center justify-center bg-primary px-4 py-1 text-xs font-medium tracking-wide text-primary-foreground animate-in fade-in duration-300">
       <div className="flex items-center gap-2">
         <Store className="size-3.5 hidden sm:inline" />
-        <span>Are you a salon, spa, or wellness space owner?</span>
+        <span className="hidden sm:inline">
+          Are you a salon, spa, or wellness space owner?
+        </span>
+        <span className="sm:hidden">Own a salon or spa?</span>
         <Link
           href={user ? "/register-business" : "/sign-up"}
-          className="inline-flex items-center gap-1 underline underline-offset-2 hover:opacity-90 active:opacity-75 transition-all font-semibold ml-1"
+          className="inline-flex min-h-8 items-center gap-1 font-semibold underline underline-offset-2 transition-opacity hover:opacity-90 active:opacity-75 focus-visible:outline-2 focus-visible:outline-primary-foreground"
         >
-          List your space on Freshpoint
+          <span className="hidden sm:inline">List your space on Freshpoint</span>
+          <span className="sm:hidden">List your business</span>
           <ArrowRight className="size-3" />
         </Link>
       </div>

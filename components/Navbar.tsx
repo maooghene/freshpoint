@@ -17,10 +17,10 @@ export default function Navbar() {
   return (
     <Suspense
       fallback={
-        <nav className="fixed top-0 right-0 left-0 z-50 px-6 border-b border-border bg-background h-16 flex items-center select-none">
+        <nav className="sticky top-0 z-40 w-full px-4 sm:px-6 border-b border-border bg-background h-14 lg:h-16 flex items-center select-none">
           <div className="max-w-7xl w-full mx-auto flex justify-between items-center">
             <div className="flex items-center animate-pulse">
-              <FreshpointLogo size={40} />
+              <FreshpointLogo size={36} />
             </div>
             <div className="w-24 h-8 bg-muted rounded-xl animate-pulse" />
           </div>

@@ -4,12 +4,11 @@
 import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAppSelector } from "@/lib/store";
 import { useUser } from "@clerk/nextjs";
 import { DesktopActions } from "./DesktopActions";
-import { MobileDrawer } from "./MobileDrawer";
+import { MobileNav } from "./MobileDrawer";
 import { UserAuthButton } from "./UserAuthButton";
 import { useNavbarRouting } from "./useNavbarRouting";
 
@@ -32,7 +31,6 @@ export function NavbarActions({
   const searchParams = useSearchParams();
   const { theme, setTheme } = useTheme();
 
-  const [isMobileOpen, setIsMobileOpen] = React.useState<boolean>(false);
   const [mounted, setMounted] = React.useState<boolean>(false);
   const [searchQuery, setSearchQuery] = React.useState<string>(
     searchParams?.get("search") || "",
@@ -56,7 +54,6 @@ export function NavbarActions({
 
   const handleMobileSearch = (e: React.FormEvent): void => {
     e.preventDefault();
-    setIsMobileOpen(false);
     router.push(
       searchQuery.trim()
         ? `/explore?search=${encodeURIComponent(searchQuery.trim())}`
@@ -127,33 +124,19 @@ export function NavbarActions({
         <UserAuthButton isSignedIn={isSignedIn} />
       </div>
 
-      {/* 3. Hamburger Mobile Trigger */}
-      <button
-        onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="lg:hidden p-2 rounded-xl border border-border bg-card text-foreground hover:bg-muted/50 cursor-pointer z-50 relative shrink-0 ml-2"
-        aria-label="Toggle navigation overlay drawer"
-      >
-        {isMobileOpen ? <X size={18} /> : <Menu size={18} />}
-      </button>
-
-      {/* 4. Mobile Drawer Modal Injection */}
-      {isMobileOpen && (
-        <MobileDrawer
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          handleMobileSearch={handleMobileSearch}
-          theme={theme}
-          setTheme={setTheme}
-          isSignedIn={isSignedIn}
-          cartItemsCount={cartItemsCount}
-          // 🌟 PASS PARAMETERS SECURELY DOWN TO MOBILE OVERLAY
-          hasBusinessAccess={hasBusinessAccess}
-          displayLabel={displayLabel}
-          handlePortalNavigation={handlePortalNavigation}
-          isNavigating={isNavigating}
-          closeMenu={() => setIsMobileOpen(false)}
-        />
-      )}
+      {/* 3. Mobile menu: hamburger button + sliding side panel */}
+      <MobileNav
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onSearch={handleMobileSearch}
+        theme={theme}
+        setTheme={setTheme}
+        cartItemsCount={cartItemsCount}
+        hasBusinessAccess={hasBusinessAccess}
+        displayLabel={displayLabel}
+        handlePortalNavigation={handlePortalNavigation}
+        isNavigating={isNavigating}
+      />
     </div>
   );
 }
