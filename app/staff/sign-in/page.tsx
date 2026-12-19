@@ -3,7 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import StaffSignInFormClient from "@/components/auth/StaffSignInFormClient";
-import { Sparkles } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 export default async function StaffSignInPage(): Promise<React.JSX.Element> {
   const { userId: clerkId } = await auth();
@@ -37,7 +37,7 @@ export default async function StaffSignInPage(): Promise<React.JSX.Element> {
         {/* Header Icon & Branding Text Strings */}
         <div className="text-center space-y-2 mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 mb-1">
-            <Sparkles className="size-5 text-primary" />
+            <ShieldCheck className="size-5 text-primary" />
           </div>
           <h1 className="text-2xl font-black tracking-tight text-foreground">
             {"Staff Terminal"}

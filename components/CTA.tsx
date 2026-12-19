@@ -4,7 +4,7 @@ import * as React from "react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Loader2 } from "lucide-react";
+import { Loader2, Store } from "lucide-react";
 import { useUser, SignInButton } from "@clerk/nextjs";
 import { CtaTabs } from "./CtaTabs";
 import { CtaDashboardPreview } from "./CtaDashboardPreview";
@@ -105,7 +105,7 @@ export default function CTA(): React.JSX.Element {
                     size="lg"
                     className="w-full sm:w-auto font-bold bg-primary rounded-xl cursor-pointer"
                   >
-                    <Sparkles className="mr-2 h-4 w-4" />
+                    <Store className="mr-2 h-4 w-4" />
                     {"List Your Business"}
                   </Button>
                 </SignInButton>
@@ -122,7 +122,7 @@ export default function CTA(): React.JSX.Element {
                   {isLoading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
-                    <Sparkles className="mr-2 h-4 w-4" />
+                    <Store className="mr-2 h-4 w-4" />
                   )}
                   {isLoading ? "Verifying Account..." : "Set Up Your Space"}
                 </Button>

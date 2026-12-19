@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2, Store } from "lucide-react";
 
 interface RedirectFeedbackProps {
   slug: string;
@@ -23,7 +23,7 @@ export function RedirectFeedback({ slug }: RedirectFeedbackProps) {
     <main className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-200">
       <div className="rounded-2xl border border-border bg-card p-8 max-w-sm shadow-xl flex flex-col items-center">
         <div className="rounded-xl bg-primary/10 p-3 text-primary mb-4 animate-bounce">
-          <Sparkles className="h-6 w-6" />
+          <Store className="h-6 w-6" />
         </div>
         <h2 className="text-xl font-black text-foreground">
           Workspace Detected

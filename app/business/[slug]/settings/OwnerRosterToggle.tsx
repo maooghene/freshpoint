@@ -3,7 +3,7 @@
 import { toast } from "@/lib/toast";
 import * as React from "react";
 import { toggleOwnerRosterStatus } from "./toggleAction";
-import { Users, ShieldAlert, Loader2, Sparkles, Building } from "lucide-react";
+import { Users, ShieldAlert, Loader2, Building, BadgeCheck } from "lucide-react";
 
 interface OwnerRosterToggleProps {
   businessId: string;
@@ -58,7 +58,7 @@ export function OwnerRosterToggle({
             <p className="text-xs font-semibold text-foreground uppercase tracking-wider flex items-center gap-1.5">
               {isActive ? (
                 <>
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-600 animate-pulse" />
+                  <BadgeCheck className="h-3.5 w-3.5 text-emerald-600 animate-pulse" />
                   Active Provider On-Duty
                 </>
               ) : (

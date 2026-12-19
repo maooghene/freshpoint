@@ -1,5 +1,5 @@
 import React from "react";
-import { SparklesIcon, CheckCircleIcon } from "lucide-react";
+import { CheckCircleIcon, ReceiptIcon } from "lucide-react";
 
 interface ReceiptHeaderProps {
   orderId: string;
@@ -23,7 +23,7 @@ export default function ReceiptHeader({
       <div className="relative z-10 flex items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <SparklesIcon className="w-4 h-4 text-primary-foreground/80" />
+            <ReceiptIcon className="w-4 h-4 text-primary-foreground/80" />
             <span className="text-[10px] font-black uppercase tracking-widest text-primary-foreground/70">
               FreshPoint
             </span>

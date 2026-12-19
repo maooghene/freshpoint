@@ -17,11 +17,11 @@ import {
   SettingsIcon,
   LayersIcon,
   ShoppingBagIcon,
-  SparklesIcon,
   LandmarkIcon,
   MapPinIcon,
   MegaphoneIcon,
   TagIcon,
+  CreditCardIcon,
 } from "lucide-react";
 import { AnnouncementsDisplay } from "@/components/announcements/AnnouncementsDisplay";
 
@@ -165,7 +165,7 @@ export default function BusinessLayout({
           {
             name: "Subscription",
             href: `/business/${businessSlug}/subscription`,
-            icon: SparklesIcon,
+            icon: CreditCardIcon,
           },
         ]
       : []),

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { SparklesIcon, PackageIcon, Clock1Icon } from "lucide-react";
+import { PackageIcon, Clock1Icon, ConciergeBellIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -250,7 +250,7 @@ export function ItemCoreFieldsGrid({
         className="w-full sm:w-auto px-12 h-14 mt-10 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all cursor-pointer"
       >
         {type === "SERVICE" ? (
-          <SparklesIcon className="mr-2 size-5" />
+          <ConciergeBellIcon className="mr-2 size-5" />
         ) : (
           <PackageIcon className="mr-2 size-5" />
         )}

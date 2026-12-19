@@ -1,5 +1,5 @@
 // components/checkout/settings/TreatmentSummaryCard.tsx
-import { Calendar, Clock, Sparkles } from "lucide-react";
+import { Calendar, Clock, ClipboardList } from "lucide-react";
 import { ItemDetails } from "./types";
 
 interface SummaryCardProps {
@@ -16,7 +16,7 @@ export function TreatmentSummaryCard({
   return (
     <div className="border border-border rounded-2xl p-6 bg-card text-card-foreground shadow-xs">
       <h2 className="text-lg font-bold mb-6 flex items-center gap-2 tracking-tight text-foreground">
-        <Sparkles className="w-5 h-5 text-primary" />
+        <ClipboardList className="w-5 h-5 text-primary" />
         Treatment Summary
       </h2>
 

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { createBusiness, type RegisterState } from "./actions";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/lib/toast";
-import { Sparkles, Loader2, RefreshCw, XCircle } from "lucide-react";
+import { Loader2, RefreshCw, XCircle, Store } from "lucide-react";
 
 import { BasicInfoFields } from "./BasicInfoFields";
 import { ImageAndCategoryFields } from "./ImageAndCategoryFields";
@@ -116,7 +116,7 @@ export function RegisterBusinessForm({
     <div className="w-full max-w-xl bg-card border border-border rounded-2xl p-6 md:p-8 shadow-xl animate-in fade-in duration-200">
       <div className="mb-6 pb-4 border-b border-border">
         <h1 className="text-2xl font-black text-foreground flex items-center gap-2">
-          <Sparkles className="h-6 w-6 text-primary animate-pulse" />
+          <Store className="h-6 w-6 text-primary" />
           {"Setup Your Workspace"}
         </h1>
         <p className="text-sm text-muted-foreground mt-1 leading-relaxed">

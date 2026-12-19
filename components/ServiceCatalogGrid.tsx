@@ -6,10 +6,10 @@ import { useRouter } from "next/navigation";
 import {
   ClockIcon,
   CalendarCheck,
-  Sparkles,
   ChevronDown,
   ChevronUp,
   Activity,
+  ConciergeBell,
 } from "lucide-react";
 import { BusinessReviewList } from "@/components/BusinessReviewList";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
@@ -50,7 +50,7 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
   if (services.length === 0) {
     return (
       <div className="text-center py-10 border border-dashed border-border rounded-xl bg-muted/30">
-        <Sparkles className="mx-auto w-8 h-8 text-muted-foreground/40 mb-2" />
+        <ConciergeBell className="mx-auto w-8 h-8 text-muted-foreground/40 mb-2" />
         <h3 className="text-sm font-bold text-foreground mb-0.5">
           No Services Listed Yet
         </h3>

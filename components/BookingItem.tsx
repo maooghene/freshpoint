@@ -4,9 +4,9 @@ import Image from "next/image";
 import {
   CalendarIcon,
   MapPinIcon,
-  Sparkles,
   Ticket,
   History,
+  Store,
 } from "lucide-react";
 import { useState } from "react";
 import Rating from "@/components/Rating";
@@ -124,7 +124,7 @@ export default function BookingItem({ booking, onSelectBooking }: Props) {
               </p>
 
               <p className="text-xs text-primary font-semibold flex items-center gap-1">
-                <Sparkles size={12} className="shrink-0" />
+                <Store size={12} className="shrink-0" />
                 {booking.business.name}
               </p>
 

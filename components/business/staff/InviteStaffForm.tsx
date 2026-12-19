@@ -7,8 +7,8 @@ import {
   MailIcon,
   BriefcaseIcon,
   Loader2Icon,
-  Sparkles,
   MapPinIcon,
+  UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,7 +63,7 @@ export default function InviteStaffForm({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="flex flex-col gap-1.5">
           <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-            <Sparkles size={10} className="text-primary" /> Staff Full Name
+            <UserRound size={10} className="text-primary" /> Staff Full Name
           </label>
           <Input
             value={name}

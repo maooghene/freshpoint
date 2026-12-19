@@ -3,7 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
-import { HelpCircleIcon, MailIcon, SparklesIcon } from "lucide-react";
+import { HelpCircleIcon, MailIcon, LifeBuoyIcon } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
 import { CONTACT_INFO, supportMailto } from "@/lib/contact-config";
@@ -91,7 +91,7 @@ export default async function BusinessSupportPage({ params }: PageProps) {
             href={`${linkBase}/subscription`}
             className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-muted sm:inline-flex"
           >
-            <SparklesIcon className="size-3.5 text-primary" />
+            <LifeBuoyIcon className="size-3.5 text-primary" />
             {TIER_LABEL[business.subscriptionTier]} plan
           </Link>
         )}
