@@ -21,18 +21,22 @@ export function SectionHeading({
     <div className="fp-reveal flex items-end justify-between gap-4">
       <div className="flex max-w-2xl flex-col gap-2">
         {eyebrow && (
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            <span
+              aria-hidden
+              className="h-1 w-6 rounded-full bg-gradient-to-r from-primary to-emerald-500"
+            />
             {eyebrow}
           </p>
         )}
         <h2
           id={id}
-          className="text-balance text-[1.7rem] font-extrabold leading-tight tracking-tight sm:text-4xl"
+          className="text-balance text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl"
         >
           {title}
         </h2>
         {description && (
-          <p className="text-base leading-relaxed text-muted-foreground">
+          <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
             {description}
           </p>
         )}
@@ -40,7 +44,7 @@ export function SectionHeading({
       {action && (
         <Link
           href={action.href}
-          className="fp-press inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline underline-offset-4"
+          className="fp-press inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline"
         >
           {action.label}
           <ArrowRight className="size-4" aria-hidden />
