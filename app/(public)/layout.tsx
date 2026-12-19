@@ -62,7 +62,7 @@ export default function PublicLayout({
     <>
       <Banner />
       <Navbar />
-      <main className="flex-1 pt-16 pb-20 bg-background text-foreground">
+      <main className="flex-1 pb-20 bg-background text-foreground">
         <div className="max-w-7xl mx-auto px-4">
           <AnnouncementsDisplay businessId={resolvedBusinessId} />
         </div>

@@ -294,3 +294,73 @@
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   Landing page + mobile navigation (landing redesign)
+   Kept small and CSS-only: no animation library, no JS observers.
+   ========================================================================== */
+
+/* Press feedback for tappable cards and buttons. */
+.fp-press {
+  transition: transform 120ms ease-out;
+}
+.fp-press:active {
+  transform: scale(0.97);
+}
+
+/* Fade/slide in as a block scrolls into view. Uses scroll-driven animations
+   where supported (Chrome/Edge 115+, Safari 26+). Where they are not, the
+   content is simply visible: nothing is ever hidden without the animation. */
+@keyframes fp-reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  .fp-reveal {
+    animation: fp-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+/* Thumb-reach "Find a provider" bar on phones. Appears once the hero is
+   scrolled away; before that (or without support) it is just visible. */
+@keyframes fp-cta-in {
+  from { opacity: 0; visibility: hidden; transform: translateY(8px); }
+  to { opacity: 1; visibility: visible; transform: none; }
+}
+@supports (animation-timeline: scroll()) {
+  .fp-sticky-cta {
+    animation: fp-cta-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 360px 440px;
+  }
+}
+
+/* Mobile side panel. 250ms ease-out in, slightly quicker out. */
+@keyframes fp-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes fp-drawer-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes fp-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fp-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* "backwards" only: a held end state would override the swipe-drag transform. */
+.fp-drawer[data-state="open"] { animation: fp-drawer-in 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.fp-drawer[data-state="closed"] { animation: fp-drawer-out 200ms ease-in both; }
+/* After a swipe-to-close the panel is already off screen: skip the exit. */
+.fp-drawer[data-swiped][data-state="closed"] { animation: none; }
+.fp-overlay[data-state="open"] { animation: fp-overlay-in 250ms ease-out both; }
+.fp-overlay[data-state="closed"] { animation: fp-overlay-out 200ms ease-in both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-reveal,
+  .fp-sticky-cta {
+    animation: none !important;
+  }
+  .fp-press:active {
+    transform: none;
+  }
+  .fp-drawer[data-state],
+  .fp-overlay[data-state] {
+    animation-duration: 1ms !important;
+  }
+}
