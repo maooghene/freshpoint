@@ -1,6 +1,8 @@
 import type { SubscriptionTier } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { compareTierRank } from "@/lib/subscription-tiers";
+import type { Coordinates } from "@/lib/coordinates";
+import { byDistance, distanceFromVisitor } from "@/lib/near-me";
 
 // Same list the Explore page uses to decide which providers are public.
 const PUBLIC_STATUSES = [
@@ -21,6 +23,8 @@ export interface FeaturedProvider {
   image: string;
   address: string | null;
   category: string;
+  /** Km from the visitor; null when unknown. */
+  distanceKm: number | null;
 }
 
 export interface LandingReview {
@@ -50,6 +54,7 @@ function toLabel(value: string): string {
  */
 export async function getFeaturedProviders(
   limit = 8,
+  visitor: Coordinates | null = null,
 ): Promise<FeaturedProvider[]> {
   try {
     const rows = await prisma.business.findMany({
@@ -62,27 +67,34 @@ export async function getFeaturedProviders(
         address: true,
         categories: true,
         subscriptionTier: true,
+        latitude: true,
+        longitude: true,
       },
       orderBy: { createdAt: "desc" },
-      take: 30,
+      take: visitor ? 80 : 30,
     });
 
-    return rows
+    const withDistance = rows
       .filter((b) => !!b.image?.trim())
-      .sort((a, b) =>
+      .map((b) => ({ b, km: visitor ? distanceFromVisitor(visitor, b) : null }));
+
+    return withDistance
+      .sort((x, y) =>
+        (visitor ? byDistance(x.km, y.km) : 0) ||
         compareTierRank(
-          a.subscriptionTier as SubscriptionTier,
-          b.subscriptionTier as SubscriptionTier,
+          x.b.subscriptionTier as SubscriptionTier,
+          y.b.subscriptionTier as SubscriptionTier,
         ),
       )
       .slice(0, limit)
-      .map((b) => ({
+      .map(({ b, km }) => ({
         id: b.id,
         name: b.name,
         slug: b.slug,
         image: b.image as string,
         address: b.address,
         category: toLabel(b.categories.find((c) => c.trim()) ?? "Provider"),
+        distanceKm: km,
       }));
   } catch (err) {
     console.error("[landing] featured providers failed:", err);

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { formatDistance } from "@/lib/near-me";
 import { MapPinIcon, ImageIcon, BadgeCheck, Tag } from "lucide-react";
 
 export interface GridItem {
@@ -17,6 +18,8 @@ export interface GridItem {
   /** Category label this shop is listed under only as an extra, else null. */
   alsoOffers?: string | null;
   isSponsored: boolean;
+  /** Straight-line km from the visitor; null when unknown. */
+  distanceKm?: number | null;
 }
 
 /**
@@ -100,6 +103,11 @@ export default function BusinessesGrid({
               <div className="flex items-center gap-1 pt-0.5 text-xs font-semibold text-muted-foreground min-w-0">
                 <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
                 <span className="truncate">{business.address || "Nigeria"}</span>
+                {business.distanceKm != null && (
+                  <span className="ml-auto shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary">
+                    {formatDistance(business.distanceKm)}
+                  </span>
+                )}
               </div>
             </div>
           </Link>

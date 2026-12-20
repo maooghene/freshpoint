@@ -2,6 +2,9 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
+import { NearMeButton } from "@/components/NearMeButton";
+import { formatDistance } from "@/lib/near-me";
+import { getVisitorLocation } from "@/lib/visitor-location";
 import { container, gutter } from "./styles";
 import { SectionHeading } from "./SectionHeading";
 import { getFeaturedProviders, type FeaturedProvider } from "./data";
@@ -11,18 +14,21 @@ const MIN_PROVIDERS = 3;
 
 export function ProviderRail({
   providers,
+  nearYou = false,
 }: {
   providers: FeaturedProvider[];
+  nearYou?: boolean;
 }): React.JSX.Element {
   return (
     <section aria-labelledby="providers-title" className="py-8 sm:py-12">
       <div className={`${container} ${gutter}`}>
         <SectionHeading
           id="providers-title"
-          eyebrow="Featured"
-          title="Places you can book today"
+          eyebrow={nearYou ? "Near you" : "Featured"}
+          title={nearYou ? "Closest places to you" : "Places you can book today"}
           action={{ href: "/explore", label: "View all" }}
         />
+        <NearMeButton active={nearYou} className="mt-4 items-start" />
       </div>
 
       <ul
@@ -56,6 +62,11 @@ export function ProviderRail({
                     <span className="truncate">{p.address}</span>
                   </p>
                 )}
+                {p.distanceKm != null && (
+                  <p className="text-xs font-bold text-primary">
+                    {formatDistance(p.distanceKm)}
+                  </p>
+                )}
               </div>
             </Link>
           </li>
@@ -84,7 +95,8 @@ export function ProviderRailSkeleton(): React.JSX.Element {
 }
 
 export async function FeaturedProviders(): Promise<React.JSX.Element | null> {
-  const providers = await getFeaturedProviders();
+  const visitor = await getVisitorLocation();
+  const providers = await getFeaturedProviders(8, visitor);
   if (providers.length < MIN_PROVIDERS) return null;
-  return <ProviderRail providers={providers} />;
+  return <ProviderRail providers={providers} nearYou={!!visitor} />;
 }
