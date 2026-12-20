@@ -41,7 +41,7 @@ export default function BusinessManageItems({
   if (loading) return <Loading />;
 
   return (
-    <div className="space-y-12 animate-in fade-in duration-200">
+    <div className="space-y-10">
       {/* SERVICES MANAGEMENT SECTION */}
       <ServicesTable
         services={services}

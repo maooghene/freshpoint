@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { CalendarClock, ChevronDown } from "lucide-react";
 import { Booking, BookingStatus } from "./types";
 import { BookingStatusBadge } from "./BookingStatusBadge";
 import { BookingReminderBadge } from "./BookingReminderBadge";
+import { BOOKING_STATUS_LABEL } from "./labels";
 
 interface BookingTableProps {
   bookings: Booking[];
@@ -11,143 +13,112 @@ interface BookingTableProps {
   onRowClick: (booking: Booking) => void;
 }
 
+const STATUSES: BookingStatus[] = [
+  "PENDING",
+  "CONFIRMED",
+  "COMPLETED",
+  "NO_SHOW",
+  "CANCELLED",
+];
+
+const selectTheme: Record<BookingStatus, string> = {
+  CONFIRMED: "border-emerald-500/30 bg-emerald-500/5 text-emerald-600",
+  PENDING: "border-amber-500/30 bg-amber-500/5 text-amber-600",
+  COMPLETED: "border-primary/30 bg-primary/5 text-primary",
+  CANCELLED: "border-destructive/30 bg-destructive/5 text-destructive",
+  NO_SHOW: "border-orange-500/30 bg-orange-500/5 text-orange-600",
+};
+
 export default function BookingTable({
   bookings,
   onUpdateStatus,
   onRowClick,
 }: BookingTableProps) {
   return (
-    <div className="w-full h-full overflow-y-auto overflow-x-auto border border-border bg-card rounded-2xl shadow-sm relative scrollbar-thin">
-      <table className="w-full min-w-[800px] text-sm text-left text-muted-foreground border-collapse table-auto">
-        <thead className="text-xs uppercase bg-secondary text-foreground border-b border-border sticky top-0 z-20">
-          <tr>
-            <th className="px-6 py-4 font-bold bg-secondary sticky top-0">
-              {"Client"}
-            </th>
-            <th className="px-6 py-4 font-bold bg-secondary sticky top-0">
-              {"Menu Option"}
-            </th>
-            <th className="px-6 py-4 font-bold bg-secondary sticky top-0">
-              {"Booked On"}
-            </th>
-            <th className="px-6 py-4 font-bold bg-secondary sticky top-0">
-              {"Scheduled Time"}
-            </th>
-            <th className="px-6 py-4 font-bold bg-secondary sticky top-0">
-              {"Price"}
-            </th>
-            <th className="px-6 py-4 font-bold bg-secondary sticky top-0">
-              {"Status"}
-            </th>
-            <th className="px-6 py-4 text-right bg-secondary sticky top-0">
-              {"Actions"}
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border bg-card relative z-10">
-          {bookings.map((booking: Booking) => {
-            const displayPrice = (booking.item?.price ?? 0).toLocaleString();
-            const serviceName = booking.item?.name || "General Appointment";
-            const clientName = booking.user?.firstName
-              ? `${booking.user.firstName} ${booking.user.lastName || ""}`.trim()
-              : "Client Profile";
+    <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 pb-24">
+      {bookings.map((booking: Booking, i: number) => {
+        const price = (booking.item?.price ?? 0).toLocaleString();
+        const serviceName = booking.item?.name || "General appointment";
+        const clientName = booking.user?.firstName
+          ? `${booking.user.firstName} ${booking.user.lastName || ""}`.trim()
+          : "Customer";
+        const when = booking.startTime
+          ? new Date(booking.startTime).toLocaleString("en-NG", {
+              weekday: "short",
+              day: "numeric",
+              month: "short",
+              hour: "numeric",
+              minute: "2-digit",
+            })
+          : "Time not set";
 
-            return (
-              <tr
-                key={booking.id}
-                onClick={() => onRowClick(booking)}
-                className="hover:bg-secondary/40 transition-colors cursor-pointer group/row"
+        return (
+          <li
+            key={booking.id}
+            className="fp-reveal rounded-3xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md"
+            style={{ ["--i" as string]: Math.min(i, 8) }}
+          >
+            <button
+              type="button"
+              onClick={() => onRowClick(booking)}
+              className="block w-full text-left cursor-pointer"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-base font-bold text-foreground">
+                    {clientName}
+                  </p>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {serviceName}
+                  </p>
+                </div>
+                <p className="shrink-0 text-base font-black text-primary">
+                  ₦{price}
+                </p>
+              </div>
+
+              <div className="mt-3 flex items-center gap-2 text-sm text-foreground">
+                <CalendarClock className="size-4 shrink-0 text-primary" />
+                <span suppressHydrationWarning>{when}</span>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <BookingStatusBadge status={booking.status} />
+                <BookingReminderBadge isReminderSent={booking.isReminderSent} />
+              </div>
+            </button>
+
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3">
+              <label
+                htmlFor={`status-${booking.id}`}
+                className="text-xs font-semibold text-muted-foreground"
               >
-                {/* Client Cell with Sub-badge Component */}
-                <td className="px-6 py-4 font-medium text-foreground whitespace-nowrap">
-                  <div>{clientName}</div>
-                  <BookingReminderBadge
-                    isReminderSent={booking.isReminderSent}
-                  />
-                </td>
-
-                <td className="px-6 py-4 max-w-[200px] truncate font-medium text-foreground whitespace-nowrap">
-                  {serviceName}
-                </td>
-
-                <td className="px-6 py-4 text-xs font-mono text-muted-foreground whitespace-nowrap">
-                  {booking.createdAt
-                    ? new Date(booking.createdAt).toLocaleDateString("en-NG", {
-                        month: "short",
-                        day: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })
-                    : "N/A"}
-                </td>
-
-                <td className="px-6 py-4 text-xs font-mono whitespace-nowrap">
-                  {booking.startTime
-                    ? new Date(booking.startTime).toLocaleString("en-NG")
-                    : "N/A"}
-                </td>
-
-                <td className="px-6 py-4 font-black text-primary whitespace-nowrap">
-                  ₦{displayPrice}
-                </td>
-
-                {/* Status Badge Component */}
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <BookingStatusBadge status={booking.status} />
-                </td>
-
-                {/* Action Dropdown Options Column */}
-                <td
-                  className="px-6 py-4 text-right whitespace-nowrap"
-                  onClick={(e) => e.stopPropagation()}
+                Change status
+              </label>
+              <div className="relative">
+                <select
+                  id={`status-${booking.id}`}
+                  value={booking.status}
+                  onChange={(e) =>
+                    void onUpdateStatus(
+                      booking.id,
+                      e.target.value as BookingStatus,
+                    )
+                  }
+                  className={`h-9 cursor-pointer appearance-none rounded-full border pl-3.5 pr-8 text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${selectTheme[booking.status]}`}
                 >
-                  <div className="relative inline-block text-left group">
-                    <button
-                      type="button"
-                      className={`inline-flex items-center justify-between gap-2 px-3 py-1.5 text-xs font-bold rounded-xl border transition-all shadow-sm ${booking.status === "CONFIRMED" ? "border-emerald-500/30 bg-emerald-500/5 text-emerald-600" : booking.status === "PENDING" ? "border-amber-500/30 bg-amber-500/5 text-amber-600" : "border-primary/30 bg-primary/5 text-primary"}`}
-                    >
-                      <span>{booking.status}</span>
-                      <svg
-                        className="w-3 h-3 transition-transform duration-200 group-hover:rotate-180"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </button>
-                    <div className="absolute right-0 mt-2 w-36 rounded-xl bg-card border border-border shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 p-1">
-                      {(
-                        [
-                          "PENDING",
-                          "CONFIRMED",
-                          "COMPLETED",
-                          "NO_SHOW",
-                          "CANCELLED",
-                        ] as BookingStatus[]
-                      ).map((st) => (
-                        <button
-                          key={st}
-                          type="button"
-                          onClick={() => void onUpdateStatus(booking.id, st)}
-                          className={`w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg transition-colors text-left hover:bg-secondary/60 ${booking.status === st ? "text-primary bg-primary/5" : "text-muted-foreground"}`}
-                        >
-                          {(st.charAt(0) + st.slice(1).toLowerCase()).replace("_s", " s")}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+                  {STATUSES.map((st) => (
+                    <option key={st} value={st}>
+                      {BOOKING_STATUS_LABEL[st]}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2" />
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

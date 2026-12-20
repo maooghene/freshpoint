@@ -105,7 +105,7 @@ export default function FreshpointBookingsDashboard({
         if (res.status === 422 && data.message) {
           throw new Error(data.message);
         }
-        throw new Error(data.error || "Failed to alter status");
+        throw new Error(data.error || "Could not change the status");
       }
 
       setBookings((prev: Booking[]) =>
@@ -119,11 +119,11 @@ export default function FreshpointBookingsDashboard({
         return prev;
       });
 
-      toast.success(`Appointment status updated to ${status}!`);
+      toast.success(`Booking status changed!`);
     } catch (error: unknown) {
       console.error("Status alteration execution error:", error);
       toast.error(
-        error instanceof Error ? error.message : "Failed to update status",
+        error instanceof Error ? error.message : "Could not change the status",
       );
     }
   };
@@ -132,28 +132,28 @@ export default function FreshpointBookingsDashboard({
 
   const clientName: string = selectedBooking?.user?.firstName
     ? `${selectedBooking.user.firstName} ${selectedBooking.user.lastName || ""}`.trim()
-    : "Customer Profile";
+    : "Customer";
 
   return (
-    <div className="w-full flex flex-col space-y-6 h-[calc(100vh-140px)] relative overflow-hidden">
-      <div className="flex flex-col gap-1 shrink-0 bg-background pb-1">
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground whitespace-normal break-words leading-relaxed">
-          Appointment{" "}
-          <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Bookings
+    <div className="w-full flex flex-col gap-5 h-[calc(100dvh-140px)] relative overflow-hidden">
+      <div className="flex flex-col gap-1 shrink-0 fp-rise">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          Your{" "}
+          <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
+            bookings
           </span>
         </h1>
-        <p className="text-muted-foreground text-sm font-medium whitespace-normal break-words leading-relaxed">
-          Review and manage your daily operations, client agenda, and QR code
-          check-ins.
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          See who is coming, change a booking&apos;s status, and check customers in with their code.
         </p>
       </div>
 
-      <div className="flex-1 min-h-0 w-full">
+      <div className="flex-1 min-h-0 w-full overflow-y-auto">
         {bookings.length === 0 ? (
-          <div className="p-20 text-center border border-dashed border-primary/20 rounded-3xl bg-primary/5">
-            <p className="text-muted-foreground font-medium whitespace-normal break-words leading-relaxed">
-              No appointments scheduled yet.
+          <div className="rounded-3xl border border-dashed border-primary/20 bg-primary/5 px-6 py-16 text-center">
+            <p className="text-base font-bold text-foreground">No bookings yet</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              When a customer books you, it will show here.
             </p>
           </div>
         ) : (
@@ -179,39 +179,39 @@ export default function FreshpointBookingsDashboard({
               <div className="flex items-center gap-2 flex-1 min-w-0">
                 <QrCode className="size-5 text-primary shrink-0" />
                 <h2 className="text-xl font-black tracking-tight truncate">
-                  Appointment Details
+                  Booking details
                 </h2>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
+                aria-label="Close"
                 className="p-2 hover:bg-secondary rounded-xl text-muted-foreground cursor-pointer shrink-0"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="bg-primary/5 border border-primary/10 rounded-2xl p-5 flex flex-col items-center justify-center text-center space-y-3 mb-6 shadow-inner">
+            <div className="bg-primary/5 border border-primary/10 rounded-3xl p-5 flex flex-col items-center justify-center text-center space-y-3 mb-6 shadow-inner">
               <div className="bg-background p-3 rounded-xl border border-primary/20 shadow-sm">
                 <QrCode className="size-28 text-foreground" />
               </div>
               <div>
-                <span className="text-[10px] uppercase tracking-wider font-bold text-muted-foreground">
-                  Verification Pass Code
+                <span className="text-xs uppercase tracking-wider font-bold text-muted-foreground">
+                  Customer check-in code
                 </span>
                 <div className="text-lg font-mono font-black text-primary tracking-widest mt-0.5 select-all bg-background px-4 py-1.5 rounded-lg border border-border">
-                  {selectedBooking.queueCode || "NO-CODE-ASSIGNED"}
+                  {selectedBooking.queueCode || "No code yet"}
                 </div>
               </div>
-              <p className="text-[11px] text-muted-foreground max-w-[280px] whitespace-normal break-words leading-relaxed">
-                Match this code string with the client{"'"}s mobile QR ticket to
-                securely verify check-in attendance.
+              <p className="text-xs text-muted-foreground max-w-[280px] leading-relaxed">
+                Ask the customer to show their code, then check that it matches this one.
               </p>
             </div>
 
             <div className="space-y-4 flex-1">
               <div className="space-y-2">
                 <h4 className="text-xs uppercase tracking-wider font-bold text-muted-foreground">
-                  Customer Info
+                  Customer
                 </h4>
                 <div className="p-4 bg-secondary/30 rounded-xl border border-border/40 space-y-3.5">
                   <div className="font-bold text-base text-foreground whitespace-normal break-words leading-relaxed">
@@ -228,7 +228,7 @@ export default function FreshpointBookingsDashboard({
                   <div className="pt-0.5">
                     <ContactActionBar
                       phone={selectedBooking.customerPhone}
-                      label="Client"
+                      label="Customer"
                     />
                   </div>
                 </div>

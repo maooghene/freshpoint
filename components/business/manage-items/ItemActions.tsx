@@ -16,11 +16,14 @@ export function ItemActions({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="p-2 hover:bg-primary/10 rounded-full transition-colors">
+        <button
+          aria-label="More options"
+          className="flex size-9 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-primary/10"
+        >
           <MoreHorizontalIcon size={18} />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40 rounded-xl">
+      <DropdownMenuContent align="end" className="w-40 rounded-2xl">
         <DropdownMenuItem onClick={onEdit} className="gap-2 cursor-pointer">
           <Edit3Icon size={14} /> Edit
         </DropdownMenuItem>

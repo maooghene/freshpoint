@@ -2,8 +2,7 @@
 "use client";
 
 import React from "react";
-import { PackageIcon, Loader2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { PackageIcon, Loader2, MapPin, Truck, Store } from "lucide-react";
 import { ContactActionBar } from "@/components/business/ContactActionBar";
 
 type OrderStatus =
@@ -12,6 +11,22 @@ type OrderStatus =
   | "SHIPPED"
   | "DELIVERED"
   | "CANCELLED";
+
+export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
+  PENDING: "New",
+  PROCESSING: "Preparing",
+  SHIPPED: "On the way",
+  DELIVERED: "Delivered",
+  CANCELLED: "Cancelled",
+};
+
+const ACTION_LABEL: Record<OrderStatus, string> = {
+  PENDING: "Mark as new",
+  PROCESSING: "Start preparing",
+  SHIPPED: "Mark as sent out",
+  DELIVERED: "Mark as delivered",
+  CANCELLED: "Cancel order",
+};
 
 interface OrderItem {
   id: string;
@@ -27,7 +42,7 @@ interface BusinessOrderCardProps {
     status: OrderStatus;
     totalAmount: number;
     createdAt: string;
-    customerPhone: string | null; // Added interface extension property support
+    customerPhone: string | null;
     isDelivery: boolean;
     deliveryAddress: string | null;
     deliveryFee: number;
@@ -38,6 +53,7 @@ interface BusinessOrderCardProps {
   statusTransitions: Record<OrderStatus, OrderStatus[]>;
   updatingId: string | null;
   onStatusUpdate: (orderId: string, status: OrderStatus) => Promise<void>;
+  index?: number;
 }
 
 export function BusinessOrderCard({
@@ -46,87 +62,91 @@ export function BusinessOrderCard({
   statusTransitions,
   updatingId,
   onStatusUpdate,
+  index = 0,
 }: BusinessOrderCardProps) {
   const formattedDate = new Date(order.createdAt).toLocaleDateString("en-NG", {
     day: "numeric",
     month: "short",
     year: "numeric",
   });
+  const name =
+    `${order.user.firstName ?? ""} ${order.user.lastName ?? ""}`.trim() ||
+    "Customer";
+  const next = statusTransitions[order.status];
+  const busy = updatingId === order.id;
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-6 space-y-4 hover:border-primary/20 transition-all">
-      {/* CARD HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="flex items-center gap-2 flex-wrap">
-            <p className="text-xs font-mono font-black text-foreground bg-muted border border-border/80 px-2 py-0.5 rounded-lg shadow-2xs">
+    <div
+      className="fp-reveal rounded-3xl border border-border bg-card p-4 sm:p-5 shadow-sm transition-shadow hover:shadow-md space-y-4"
+      style={{ ["--i" as string]: Math.min(index, 8) }}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-xs font-bold text-foreground">
               {order.code ? order.code : `#${order.id.slice(-8).toUpperCase()}`}
-            </p>
-
-            <Badge
-              className={`text-[10px] font-bold px-2 border ${statusStyles[order.status]}`}
-            >
-              {order.status}
-            </Badge>
-          </div>
-          <p className="text-sm font-bold text-foreground">
-            {order.user.firstName} {order.user.lastName}
-            <span className="text-muted-foreground font-normal ml-2 text-xs">
-              {order.user.email}
             </span>
+            <span
+              className={`rounded-full border px-2.5 py-1 text-xs font-bold ${statusStyles[order.status]}`}
+            >
+              {ORDER_STATUS_LABEL[order.status]}
+            </span>
+          </div>
+          <p className="truncate text-base font-bold text-foreground">{name}</p>
+          <p className="truncate text-xs text-muted-foreground">
+            {order.user.email}
           </p>
         </div>
-
-        <div className="text-right shrink-0">
+        <div className="shrink-0 text-right">
+          <p className="text-lg font-black text-primary">
+            ₦{Number(order.totalAmount).toLocaleString()}
+          </p>
           <p
-            className="text-xs text-muted-foreground font-medium"
+            className="text-xs text-muted-foreground"
             suppressHydrationWarning
           >
             {formattedDate}
           </p>
-          <p className="text-lg font-black text-foreground">
-            ₦{Number(order.totalAmount).toLocaleString()}{" "}
-          </p>{" "}
-          <Badge
-            className={`text-[9px] font-bold mt-1 ${order.isDelivery ? "bg-sky-500/10 text-sky-600 border-sky-500/20" : "bg-slate-500/10 text-slate-600 border-slate-500/20"}`}
-          >
-            {order.isDelivery ? "Home Delivery" : "Pickup"}{" "}
-          </Badge>
+          <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground">
+            {order.isDelivery ? (
+              <Truck className="size-3.5" />
+            ) : (
+              <Store className="size-3.5" />
+            )}
+            {order.isDelivery ? "Delivery" : "Pickup"}
+          </span>
         </div>
       </div>
 
-      {/* EMERGENCY DISPATCH AND RE-VERIFICATION COMMUNICATION BAR BLOCK */}
-      <div className="max-w-xs pt-1">
+      <div className="max-w-xs">
         <ContactActionBar phone={order.customerPhone} label="Customer" />
       </div>
 
-      {/* ITEMS MAP LOOP */}
-      <div className="border-t border-border pt-4 space-y-2">
+      <ul className="space-y-2 rounded-2xl bg-secondary/40 p-3">
         {order.items.map((orderItem) => (
-          <div
+          <li
             key={orderItem.id}
-            className="flex items-center justify-between text-sm gap-4"
+            className="flex items-center justify-between gap-3 text-sm"
           >
-            <div className="flex items-center gap-2 min-w-0">
-              <PackageIcon className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-              <span className="text-foreground font-medium truncate">
+            <span className="flex min-w-0 items-center gap-2">
+              <PackageIcon className="size-4 shrink-0 text-muted-foreground" />
+              <span className="truncate font-medium text-foreground">
                 {orderItem.item.name}
               </span>
-              <span className="text-muted-foreground shrink-0">
+              <span className="shrink-0 text-muted-foreground">
                 × {orderItem.quantity}
               </span>
-            </div>
-            <span className="font-bold text-foreground shrink-0">
+            </span>
+            <span className="shrink-0 font-bold text-foreground">
               ₦{Number(orderItem.price * orderItem.quantity).toLocaleString()}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      {/* PRICE BREAKDOWN */}
-      <div className="border-t border-border pt-3 space-y-1 text-xs">
+      <div className="space-y-1 text-sm">
         <div className="flex justify-between text-muted-foreground">
-          <span>Items subtotal</span>
+          <span>Items</span>
           <span>
             ₦
             {Number(
@@ -140,41 +160,36 @@ export function BusinessOrderCard({
             <span>₦{Number(order.deliveryFee).toLocaleString()}</span>
           </div>
         )}
-        <div className="flex justify-between font-bold text-foreground pt-1 border-t border-border/50">
+        <div className="flex justify-between border-t border-border pt-2 font-bold text-foreground">
           <span>Total</span>
           <span>₦{Number(order.totalAmount).toLocaleString()}</span>
         </div>
         {order.isDelivery && order.deliveryAddress && (
-          <p className="text-muted-foreground pt-1 truncate">
-            📍 {order.deliveryAddress}
+          <p className="flex items-start gap-1.5 pt-1 text-xs text-muted-foreground">
+            <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
+            <span>{order.deliveryAddress}</span>
           </p>
         )}
       </div>
 
-      {/* MUTATION TRIGGERS CONTROLS */}
-      {statusTransitions[order.status].length > 0 ? (
-        <div className="border-t border-border pt-4 flex flex-wrap gap-2 items-center">
-          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mr-1">
-            Update status:
-          </span>
-          {statusTransitions[order.status].map((newStatus) => (
+      {next.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+          {next.map((newStatus) => (
             <button
               key={newStatus}
               onClick={() => onStatusUpdate(order.id, newStatus)}
-              disabled={updatingId === order.id}
-              className={`text-[10px] font-bold px-3 py-1.5 rounded-lg border transition-all cursor-pointer hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 ${statusStyles[newStatus]}`}
+              disabled={busy}
+              className={`flex h-10 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-xs font-bold transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50 ${statusStyles[newStatus]}`}
             >
-              {updatingId === order.id && (
-                <Loader2 className="w-3 h-3 animate-spin" />
-              )}
-              Mark {newStatus.charAt(0) + newStatus.slice(1).toLowerCase()}
+              {busy && <Loader2 className="size-3.5 animate-spin" />}
+              {ACTION_LABEL[newStatus]}
             </button>
           ))}
         </div>
       ) : (
         <div className="border-t border-border pt-4">
           <span
-            className={`text-[10px] font-bold px-3 py-1.5 rounded-lg border inline-flex items-center gap-1 ${statusStyles[order.status]}`}
+            className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-bold ${statusStyles[order.status]}`}
           >
             {order.status === "DELIVERED" ? "✓ Delivered" : "✗ Cancelled"}
           </span>
