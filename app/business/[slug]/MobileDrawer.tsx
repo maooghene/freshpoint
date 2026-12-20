@@ -47,7 +47,7 @@ export default function MobileDrawer({
             type="button"
             onClick={() => setIsOpen(false)}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border text-muted-foreground transition-colors hover:bg-muted"
-            aria-label="Close navigation panel"
+            aria-label="Close menu"
           >
             <XIcon className="h-5 w-5" />
           </button>
@@ -63,9 +63,9 @@ export default function MobileDrawer({
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
+                className={`flex items-center gap-3 rounded-full px-4 py-3 text-sm font-semibold transition-all ${
                   isActive
-                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10"
+                    ? "bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-md shadow-primary/20"
                     : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                 }`}
               >
@@ -84,7 +84,7 @@ export default function MobileDrawer({
               type="button"
               onClick={() => setTheme(isDark ? "light" : "dark")}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-foreground bg-secondary/20"
-              aria-label="Toggle dark mode layout"
+              aria-label="Switch light or dark mode"
             >
               {hasMounted ? (
                 isDark ? (
@@ -105,8 +105,8 @@ export default function MobileDrawer({
                 setIsOpen(false);
                 window.location.href = "/";
               }}
-              className="flex-1 inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-foreground bg-secondary/20 px-2 text-[10px] sm:text-xs font-bold min-w-0"
-              aria-label="Exit current workspace and browse providers"
+              className="flex-1 inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-foreground bg-secondary/20 px-2 text-xs font-semibold min-w-0"
+              aria-label="Leave the dashboard and go to the main site"
             >
               <ArrowRightIcon className="h-3 w-3 shrink-0" />
               <span className="truncate">Exit</span>
@@ -120,8 +120,8 @@ export default function MobileDrawer({
               <span className="truncate text-xs font-bold text-foreground">
                 {user?.firstName || "Store"}
               </span>
-              <span className="truncate text-[10px] text-muted-foreground font-medium">
-                Business Owner
+              <span className="truncate text-xs text-muted-foreground font-medium">
+                Business owner
               </span>
             </div>
           </div>
