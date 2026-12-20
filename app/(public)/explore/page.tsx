@@ -18,6 +18,9 @@ import { Badge } from "@/components/ui/badge";
 import BusinessesGrid, { GridItem } from "./BusinessesGrid";
 import { getBusinessCategories } from "@/lib/actions/admin-categories"; // CHANGED: was static import from "@/lib/categories"
 import { compareTierRank, isSponsoredTier } from "@/lib/subscription-tiers";
+import { getVisitorLocation } from "@/lib/visitor-location";
+import { byDistance, distanceFromVisitor } from "@/lib/near-me";
+import { NearMeButton } from "@/components/NearMeButton";
 
 export const dynamic = "force-dynamic";
 
@@ -41,6 +44,7 @@ export default async function ExplorePage({ searchParams }: PageProps) {
   const selectedCategory = resolvedParams.category?.trim().toUpperCase() || "";
 
   // ADDED: pull live, active categories set by admin instead of the static array
+  const visitor = await getVisitorLocation();
   const businessCategories = await getBusinessCategories();
   const activeCategories = businessCategories
     .filter((c) => c.isActive)
@@ -98,9 +102,16 @@ export default async function ExplorePage({ searchParams }: PageProps) {
       status: true,
       categories: true,
       subscriptionTier: true,
+      latitude: true,
+      longitude: true,
     },
     orderBy: { createdAt: "desc" },
   });
+
+  // Straight-line distance from the visitor, or null when we do not know it
+  // (no shared location, or the shop never set its pin).
+  const distanceOf = (b: { latitude: number; longitude: number }) =>
+    visitor ? distanceFromVisitor(visitor, b) : null;
 
   // Placement: Growth/Pro businesses rank above Starter, then by
   // original createdAt-desc order within each tier group. Done in
@@ -119,6 +130,7 @@ export default async function ExplorePage({ searchParams }: PageProps) {
   const sortedBusinesses = [...matchingBusinesses].sort(
     (a, b) =>
       (selectedCategory ? Number(isMain(b)) - Number(isMain(a)) : 0) ||
+      (visitor ? byDistance(distanceOf(a), distanceOf(b)) : 0) ||
       compareTierRank(
         a.subscriptionTier as SubscriptionTier,
         b.subscriptionTier as SubscriptionTier,
@@ -150,6 +162,7 @@ export default async function ExplorePage({ searchParams }: PageProps) {
       alsoOffers:
         selectedCategory && !isMain(b) ? selectedCategoryLabel : null,
       isSponsored: isSponsoredTier(b.subscriptionTier as SubscriptionTier),
+      distanceKm: distanceOf(b),
     };
   });
 
@@ -188,9 +201,11 @@ export default async function ExplorePage({ searchParams }: PageProps) {
             Explore Providers & Products
           </h1>
           <p className="text-muted-foreground font-medium text-sm md:text-base leading-relaxed">
-            Browse verified marketplace workspaces near you. Book treatments and
-            order products instantly.
+            {visitor
+              ? "Showing the closest places first. Book services and order products online."
+              : "Find salons, spas, barbershops and clinics. Book services and order products online."}
           </p>
+          <NearMeButton active={!!visitor} className="pt-1" />
         </div>
 
         <ScrollableChips>
