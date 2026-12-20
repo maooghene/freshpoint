@@ -19,6 +19,13 @@ import { useDeliveryFeeCalculation } from "@/hooks/useDeliveryFeeCalculation";
 import { DeliveryMethodToggle } from "@/components/checkout/DeliveryMethodToggle";
 import { DeliveryAddressField } from "@/components/checkout/DeliveryAddressField";
 import { OrderSummaryCard } from "@/components/checkout/OrderSummaryCard";
+import {
+  LoadingState,
+  PageContainer,
+  PageHeader,
+  PageShell,
+} from "@/components/shell/page";
+import { BackButton } from "@/components/shell/BackButton";
 
 // Modular sub-components
 import { CheckoutStockAlert } from "@/components/checkout/CheckoutStockAlert";
@@ -42,13 +49,7 @@ type StockCheckStatus = "checking" | "ok" | "issues" | "error";
 
 export default function ProductCheckoutPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
-          <Loader2 className="animate-spin w-6 h-6 text-primary" />
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingState text="Loading checkout..." />}>
       <ProductCheckoutContent />
     </Suspense>
   );
@@ -247,10 +248,10 @@ function ProductCheckoutContent() {
       return (
         <Button
           disabled
-          className="w-full py-5 rounded-xl text-xs font-bold opacity-50 flex items-center justify-center gap-2 bg-muted text-muted-foreground"
+          className="h-12 w-full rounded-full text-sm font-semibold opacity-60 flex items-center justify-center gap-2 bg-muted text-muted-foreground"
         >
           <Loader2 className="animate-spin h-4 w-4" />
-          Checking stock availability...
+          Checking stock...
         </Button>
       );
     }
@@ -263,10 +264,10 @@ function ProductCheckoutContent() {
             setStockCheckStatus("checking");
             router.refresh();
           }}
-          className="w-full py-5 rounded-xl text-xs font-bold flex items-center justify-center gap-2"
+          className="h-12 w-full rounded-full text-sm font-semibold flex items-center justify-center gap-2"
         >
           <AlertTriangleIcon className="h-4 w-4" />
-          Couldn&apos;t verify stock — Click to retry
+          We could not check stock. Tap to try again
         </Button>
       );
     }
@@ -283,24 +284,24 @@ function ProductCheckoutContent() {
           onChange={setTermsAccepted}
         />
         {termsAccepted ? (
-      <PaystackButton
-        amount={absoluteFinalTotal}
-        email={
-          user?.emailAddresses?.[0]?.emailAddress || "customer@example.com"
-        }
-        name={user?.fullName || "Customer"}
-        metadata={{
-          userId,
-          businessId: businessId ?? "",
-          orderType: "PRODUCT",
-        }}
-        onSuccess={handleSuccess}
-        onClose={() => {}}
-      />
+          <PaystackButton
+            amount={absoluteFinalTotal}
+            email={
+              user?.emailAddresses?.[0]?.emailAddress || "customer@example.com"
+            }
+            name={user?.fullName || "Customer"}
+            metadata={{
+              userId,
+              businessId: businessId ?? "",
+              orderType: "PRODUCT",
+            }}
+            onSuccess={handleSuccess}
+            onClose={() => {}}
+          />
         ) : (
           <Button
             disabled
-            className="w-full py-6 rounded-xl font-bold bg-muted text-muted-foreground opacity-60 cursor-not-allowed select-none"
+            className="h-12 w-full rounded-full font-semibold bg-muted text-muted-foreground opacity-60 cursor-not-allowed select-none"
           >
             Tick the box above to pay
           </Button>
@@ -310,43 +311,50 @@ function ProductCheckoutContent() {
   }
 
   return (
-    <div className="max-w-md mx-auto p-6 pt-24 min-h-screen space-y-6 bg-background text-foreground">
-      <h1 className="text-xl font-black tracking-tight border-b border-border pb-2 text-foreground">
-        Checkout Manifest
-      </h1>
+    <PageShell>
+      <PageContainer narrow className="max-w-lg space-y-6">
+        <div>
+          <BackButton fallbackHref="/cart">Back to cart</BackButton>
+          <PageHeader
+            eyebrow="Checkout"
+            title="Check and pay"
+            description="Choose how you want to get your order, then pay safely online."
+          />
+        </div>
 
-      <DeliveryMethodToggle
-        isDelivery={isDelivery}
-        onChange={(val) => setIsDelivery(val)}
-      />
-
-      {isDelivery && (
-        <DeliveryAddressField
-          address={address}
-          onChange={setAddress}
-          calculatingFee={calculatingFee}
-          estimatedDistance={estimatedDistance}
-          fallbackMessage={fallbackMessage}
-          outsideDeliveryZone={outsideDeliveryZone}
+        <DeliveryMethodToggle
+          isDelivery={isDelivery}
+          onChange={(val) => setIsDelivery(val)}
         />
-      )}
 
-      <CheckoutContactField
-        value={customerPhone}
-        onChange={setCustomerPhone}
-        variant="order"
-      />
-      <OrderSummaryCard
-        currency={currency}
-        cartSubtotal={cartSubtotal}
-        isDelivery={isDelivery}
-        deliveryFee={deliveryFee}
-        absoluteFinalTotal={absoluteFinalTotal}
-        canPay={isFormValid}
-        calculatingFee={calculatingFee}
-        outsideDeliveryZone={outsideDeliveryZone}
-        payButton={renderPayButton()}
-      />
-    </div>
+        {isDelivery && (
+          <DeliveryAddressField
+            address={address}
+            onChange={setAddress}
+            calculatingFee={calculatingFee}
+            estimatedDistance={estimatedDistance}
+            fallbackMessage={fallbackMessage}
+            outsideDeliveryZone={outsideDeliveryZone}
+          />
+        )}
+
+        <CheckoutContactField
+          value={customerPhone}
+          onChange={setCustomerPhone}
+          variant="order"
+        />
+        <OrderSummaryCard
+          currency={currency}
+          cartSubtotal={cartSubtotal}
+          isDelivery={isDelivery}
+          deliveryFee={deliveryFee}
+          absoluteFinalTotal={absoluteFinalTotal}
+          canPay={isFormValid}
+          calculatingFee={calculatingFee}
+          outsideDeliveryZone={outsideDeliveryZone}
+          payButton={renderPayButton()}
+        />
+      </PageContainer>
+    </PageShell>
   );
 }

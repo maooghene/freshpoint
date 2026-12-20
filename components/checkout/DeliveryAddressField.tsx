@@ -20,28 +20,32 @@ export function DeliveryAddressField({
 }: DeliveryAddressFieldProps) {
   return (
     <div className="space-y-2">
+      <label htmlFor="delivery-address" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        Delivery address
+      </label>
       <input
+        id="delivery-address"
         type="text"
         value={address}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Enter complete shipping street address..."
-        className="w-full bg-muted/40 border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 text-foreground placeholder:text-muted-foreground"
+        placeholder="House number, street and area"
+        className="h-11 w-full rounded-xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 sm:text-sm"
       />
       {calculatingFee && (
-        <p className="text-[11px] text-muted-foreground flex items-center gap-1">
-          <Loader2 className="animate-spin w-3 h-3 text-primary" /> Mapping
-          route distance metrics...
+        <p className="text-xs text-muted-foreground flex items-center gap-1">
+          <Loader2 className="animate-spin w-3 h-3 text-primary" /> Working out
+          the delivery fee...
         </p>
       )}
       {estimatedDistance > 0 && !calculatingFee && !outsideDeliveryZone && (
-        <p className="text-[11px] text-emerald-500 font-medium flex items-center gap-1">
-          <MapPin className="w-3 h-3" /> Estimated Distance: {estimatedDistance}{" "}
-          km from storefront workspace.
+        <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+          <MapPin className="w-3 h-3" /> About {estimatedDistance} km from the
+          shop.
         </p>
       )}
       {fallbackMessage && !calculatingFee && (
         <p
-          className={`text-[11px] font-medium flex items-center gap-1 ${
+          className={`text-xs font-medium flex items-center gap-1 ${
             outsideDeliveryZone ? "text-destructive" : "text-amber-500"
           }`}
         >

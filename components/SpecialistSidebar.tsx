@@ -23,13 +23,13 @@ export function SpecialistSidebar({
   evaluatedStaffRoster,
 }: SpecialistSidebarProps) {
   return (
-    <div className="bg-card border border-border rounded-[2rem] p-6 space-y-5 shadow-xs">
+    <div className="rounded-3xl border border-border bg-card p-5 space-y-5 shadow-sm sm:p-6">
       <div className="space-y-1">
         <h3 className="font-extrabold text-lg tracking-tight text-foreground">
-          Select Specialist
+          Who do you want?
         </h3>
-        <p className="text-[11px] text-muted-foreground font-medium">
-          Choose a provider for your appointment
+        <p className="text-xs text-muted-foreground font-medium">
+          Pick a team member, or let us choose
         </p>
       </div>
 
@@ -58,10 +58,10 @@ export function SpecialistSidebar({
           </div>
           <div className="flex-1 min-w-0">
             <span className="text-xs font-bold text-foreground block">
-              Any Professional
+              Anyone available
             </span>
-            <span className="text-[10px] text-muted-foreground">
-              Auto-assign best available
+            <span className="text-xs text-muted-foreground">
+              We pick for you
             </span>
           </div>
           {selectedStaff === "any" && (
@@ -72,7 +72,7 @@ export function SpecialistSidebar({
         {evaluatedStaffRoster.length === 0 ? (
           <div className="p-4 bg-muted/50 border border-border rounded-2xl text-center">
             <p className="text-[11px] font-bold text-muted-foreground">
-              No specialists registered yet.
+              No team members added yet.
             </p>
           </div>
         ) : (
@@ -124,8 +124,8 @@ export function SpecialistSidebar({
                     {member.name}
                   </span>
                   {!member.isOffDutyToday && (
-                    <span className="text-[10px] text-muted-foreground">
-                      Available today
+                    <span className="text-xs text-muted-foreground">
+                      Working today
                     </span>
                   )}
                 </div>
@@ -136,7 +136,7 @@ export function SpecialistSidebar({
                 <div className="flex items-center gap-1.5 bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/20 dark:border-orange-500/30 text-orange-600 dark:text-orange-400 px-2.5 py-1 rounded-lg shrink-0">
                   <MoonIcon size={10} className="shrink-0" />
                   <span className="text-[9px] font-black uppercase tracking-wider">
-                    Off Today
+                    Off today
                   </span>
                 </div>
               )}

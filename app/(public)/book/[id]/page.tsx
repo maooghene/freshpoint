@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { withSalePricing } from "@/lib/pricing";
 import BookingWizardClient from "@/components/public/booking/BookingWizardClient";
+import { BackLink, PageContainer, PageShell } from "@/components/shell/page";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -32,8 +33,11 @@ export default async function BookingWizardPage({ params }: PageProps) {
   }
 
   return (
-    <div className="relative min-h-screen pt-12 bg-background text-foreground">
-      <div className="max-w-5xl mx-auto px-6 w-full">
+    <PageShell>
+      <PageContainer className="max-w-5xl">
+        <BackLink href={`/explore/${item.business.slug}`}>
+          {item.business.name}
+        </BackLink>
         <BookingWizardClient
           item={
             withSalePricing(item) as unknown as Parameters<
@@ -41,7 +45,7 @@ export default async function BookingWizardPage({ params }: PageProps) {
             >[0]["item"]
           }
         />
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }

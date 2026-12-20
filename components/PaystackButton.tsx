@@ -141,7 +141,7 @@ export default function PaystackBtn({
   return (
     <PaystackButton
       {...componentProps}
-      className="w-full h-14 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-2xl text-lg transition-colors cursor-pointer shadow-md hover:shadow-lg"
+      className="fp-press h-12 w-full cursor-pointer rounded-full bg-primary text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
     />
   );
 }

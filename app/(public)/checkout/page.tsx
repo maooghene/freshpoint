@@ -6,7 +6,15 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
-import { CreditCard, ArrowLeft, Loader2, AlertTriangle } from "lucide-react";
+import {
+  EmptyState,
+  LoadingState,
+  PageContainer,
+  PageHeader,
+  PageShell,
+} from "@/components/shell/page";
+import { BackButton } from "@/components/shell/BackButton";
+import { ArrowLeft, CalendarX, AlertTriangle } from "lucide-react";
 
 import { TreatmentSummary } from "@/components/checkout/TreatmentSummary";
 import { TotalAmountCard } from "@/components/checkout/TotalAmountCard";
@@ -159,146 +167,143 @@ function CheckoutContent() {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen pt-24 flex items-center justify-center">
-        <Loader2 className="animate-spin text-primary size-7" />
-      </div>
-    );
-  }
+  if (loading) return <LoadingState text="Loading your booking..." />;
 
   if (!item || !date || !time24) {
     return (
-      <div className="min-h-screen pt-24 flex items-center justify-center px-6 bg-background text-foreground">
-        <div className="text-center space-y-4 max-w-sm">
-          <p className="text-destructive font-medium text-lg">
-            Missing booking details. Please start again.
-          </p>
-          <Button
-            onClick={() => router.back()}
-            variant="outline"
-            className="rounded-xl font-semibold w-full"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Go Back
-          </Button>
-        </div>
-      </div>
+      <PageShell>
+        <PageContainer>
+          <EmptyState
+            icon={<CalendarX className="size-6" aria-hidden />}
+            title="Some booking details are missing"
+            text="Please start again and pick your service and time."
+            action={
+              <Button
+                onClick={() => router.back()}
+                variant="outline"
+                className="rounded-full"
+              >
+                <ArrowLeft className="mr-2 size-4" />
+                Go back
+              </Button>
+            }
+          />
+        </PageContainer>
+      </PageShell>
     );
   }
 
   const isContactValid = isValidNigerianPhone(customerPhone);
 
   return (
-    <div className="max-w-2xl mx-auto p-6 pt-24 min-h-screen bg-background text-foreground w-full">
-      <div className="flex items-center gap-3 mb-8 border-b border-border pb-4">
-        <CreditCard className="w-7 h-7 text-primary" />
-        <h1 className="text-3xl font-extrabold tracking-tight">Checkout</h1>
-      </div>
-
-      <TreatmentSummary
-        item={item}
-        formattedDate={formattedDate}
-        decodedTime={displayTime}
-      />
-      <TotalAmountCard price={Number(item.price)} />
-
-      {/* Embedded WhatsApp/Emergency Input Box Field */}
-      <div className="my-6">
-        <CheckoutContactField
-          value={customerPhone}
-          onChange={setCustomerPhone}
-          variant="booking"
-        />
-      </div>
-
-      {bookingFailure && (
-        <div className="mb-6 rounded-xl border border-destructive/20 bg-destructive/5 p-4 flex items-start gap-3">
-          <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="text-sm font-semibold text-destructive">
-              {bookingFailure.message}
-            </p>
-            {bookingFailure.refunded === true && (
-              <p className="text-xs text-muted-foreground">
-                Your payment has been automatically refunded. It may take a few
-                business days to reflect, depending on your bank.
-              </p>
-            )}
-            {bookingFailure.refunded === false && (
-              <p className="text-xs font-medium text-destructive">
-                We were unable to process an automatic refund. Please contact
-                support with your payment reference so we can resolve this
-                manually.
-              </p>
-            )}
-            {bookingFailure.refunded === null && (
-              <p className="text-xs text-muted-foreground">
-                If you were charged, please contact support with your payment
-                reference so we can confirm the status of your refund.
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {isContactValid && (
-        <div className="mb-4">
-          <PaymentPolicyNotice
-            kind="booking"
-            accepted={termsAccepted}
-            onChange={setTermsAccepted}
+    <PageShell>
+      <PageContainer narrow>
+        <div className="mb-6">
+          <BackButton>Back</BackButton>
+          <PageHeader
+            eyebrow="Checkout"
+            title="Check and pay"
+            description="Make sure your booking is right, then pay safely online."
           />
         </div>
-      )}
 
-      {isContactValid && termsAccepted ? (
-        <PaymentSection
-          paying={paying}
-          price={Number(item.price)}
-          email={
-            user?.emailAddresses?.[0]?.emailAddress || "customer@example.com"
-          }
-          name={user?.fullName || item.business.name}
-          metadata={{
-            itemId: item.id,
-            date: date,
-            time: time24,
-            businessId: businessId,
-            userId: userId ?? null,
-            staffId,
-          }}
-          onSuccess={handlePaymentSuccess}
-          onClose={() => setPaying(false)}
+        <TreatmentSummary
+          item={item}
+          formattedDate={formattedDate}
+          decodedTime={displayTime}
         />
-      ) : (
-        <Button
-          disabled
-          className="w-full py-6 rounded-xl font-bold bg-muted text-muted-foreground opacity-60 flex items-center justify-center gap-2 cursor-not-allowed select-none"
-        >
-          {isContactValid
-            ? "Tick the box above to pay"
-            : "Provide WhatsApp Contact to Pay"}
-        </Button>
-      )}
+        <TotalAmountCard price={Number(item.price)} />
 
-      <p className="text-center text-[11px] text-muted-foreground mt-6 font-medium">
-        Secured encrypted by Paystack • Your appointment will be confirmed
-        instantly.
-      </p>
-    </div>
+        <div className="my-6">
+          <CheckoutContactField
+            value={customerPhone}
+            onChange={setCustomerPhone}
+            variant="booking"
+          />
+        </div>
+
+        {bookingFailure && (
+          <div className="mb-6 rounded-2xl border border-destructive/20 bg-destructive/5 p-4 flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-destructive">
+                {bookingFailure.message}
+              </p>
+              {bookingFailure.refunded === true && (
+                <p className="text-xs text-muted-foreground">
+                  Your payment has been automatically refunded. It may take a
+                  few business days to reflect, depending on your bank.
+                </p>
+              )}
+              {bookingFailure.refunded === false && (
+                <p className="text-xs font-medium text-destructive">
+                  We were unable to process an automatic refund. Please contact
+                  support with your payment reference so we can resolve this
+                  manually.
+                </p>
+              )}
+              {bookingFailure.refunded === null && (
+                <p className="text-xs text-muted-foreground">
+                  If you were charged, please contact support with your payment
+                  reference so we can confirm the status of your refund.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {isContactValid && (
+          <div className="mb-4">
+            <PaymentPolicyNotice
+              kind="booking"
+              accepted={termsAccepted}
+              onChange={setTermsAccepted}
+            />
+          </div>
+        )}
+
+        {isContactValid && termsAccepted ? (
+          <PaymentSection
+            paying={paying}
+            price={Number(item.price)}
+            email={
+              user?.emailAddresses?.[0]?.emailAddress || "customer@example.com"
+            }
+            name={user?.fullName || item.business.name}
+            metadata={{
+              itemId: item.id,
+              date: date,
+              time: time24,
+              businessId: businessId,
+              userId: userId ?? null,
+              staffId,
+            }}
+            onSuccess={handlePaymentSuccess}
+            onClose={() => setPaying(false)}
+          />
+        ) : (
+          <Button
+            disabled
+            className="h-12 w-full rounded-full font-semibold bg-muted text-muted-foreground opacity-60 flex items-center justify-center gap-2 cursor-not-allowed select-none"
+          >
+            {isContactValid
+              ? "Tick the box above to pay"
+              : "Add your phone number to pay"}
+          </Button>
+        )}
+
+        <p className="mt-6 text-center text-xs font-medium text-muted-foreground">
+          Payment is secured by Paystack. Your booking is confirmed straight
+          away.
+        </p>
+      </PageContainer>
+    </PageShell>
   );
 }
 
 export default function CheckoutPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen pt-24 flex items-center justify-center">
-          <Loader2 className="animate-spin text-primary size-7" />
-        </div>
-      }
-    >
+    <Suspense fallback={<LoadingState text="Loading checkout..." />}>
       <CheckoutContent />
     </Suspense>
   );

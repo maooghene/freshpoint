@@ -10,10 +10,10 @@ const PaystackBtn = dynamic(() => import("@/components/PaystackButton"), {
   loading: () => (
     <Button
       disabled
-      className="w-full py-6 rounded-xl font-bold text-base flex items-center justify-center gap-2"
+      className="h-12 w-full rounded-full text-base font-semibold flex items-center justify-center gap-2"
     >
       <Loader2 className="animate-spin h-5 w-5" />
-      Loading Payment...
+      Loading payment...
     </Button>
   ),
 });
@@ -49,10 +49,10 @@ export function PaymentSection({
       {paying ? (
         <Button
           disabled
-          className="w-full py-6 rounded-xl font-bold text-base flex items-center justify-center gap-2"
+          className="h-12 w-full rounded-full text-base font-semibold flex items-center justify-center gap-2"
         >
           <Loader2 className="animate-spin h-5 w-5" />
-          Securing Reservation...
+          Confirming your booking...
         </Button>
       ) : (
         <PaystackBtn
