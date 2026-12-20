@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import ReceiptCard from "@/components/receipt/ReceiptCard";
 import { OrderData } from "@/components/receipt/types";
 import ReceiptSkeleton from "@/components/receipt/ReceiptSkeleton";
+import { EmptyState, PageContainer, PageShell } from "@/components/shell/page";
 
 // Define strict typing envelope matching the backend route delivery format
 interface OrderApiResponsePayload {
@@ -87,76 +88,69 @@ function OrderSuccessContent() {
 
   if (error || !reference) {
     return (
-      <div className="min-h-screen pt-24 flex flex-col items-center justify-center text-center px-6 max-w-md mx-auto bg-background text-foreground">
-        <div className="w-20 h-20 bg-destructive/10 text-destructive rounded-full flex items-center justify-center mb-6 ring-8 ring-destructive/5">
-          <Receipt className="w-10 h-10" />
-        </div>
-        <h2 className="text-3xl font-extrabold tracking-tight mb-3">
-          Could Not Load Receipt
-        </h2>
-        <p className="text-muted-foreground text-sm font-medium mb-8 leading-relaxed">
-          {error || "Missing reference token."}
-        </p>
-        <Button
-          asChild
-          size="lg"
-          className="rounded-xl w-full font-bold shadow-md"
-        >
-          <Link href="/explore">Return to Platform Explore</Link>
-        </Button>
-      </div>
+      <PageShell>
+        <PageContainer>
+          <EmptyState
+            icon={<Receipt className="size-6" aria-hidden />}
+            title="We could not load this receipt"
+            text={
+              error &&
+              error !==
+                "Missing valid checkout identification reference string."
+                ? "We could not find this order. If you just paid, wait a moment and refresh the page."
+                : "The link is missing its order reference."
+            }
+            action={
+              <Button
+                asChild
+                className="fp-press h-11 rounded-full px-6 font-semibold"
+              >
+                <Link href="/orders/history">See my orders</Link>
+              </Button>
+            }
+          />
+        </PageContainer>
+      </PageShell>
     );
   }
 
   return (
-    <div className="min-h-screen pt-16 pb-24 px-4 bg-background text-foreground transition-colors duration-200">
-      <div className="max-w-xl mx-auto space-y-6">
-        <div className="bg-card border border-border p-8 rounded-2xl shadow-xs text-center flex flex-col items-center">
-          <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 ring-8 ring-primary/5">
-            <CheckCircleIcon className="w-10 h-10 text-primary" />
+    <PageShell>
+      <PageContainer narrow className="max-w-xl space-y-6">
+        <div className="fp-pop flex flex-col items-center rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+          <div className="mb-5 flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-emerald-500 text-primary-foreground shadow-md">
+            <CheckCircleIcon className="size-9" aria-hidden />
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-card-foreground mb-3">
-            Order Confirmed!
+          <h1 className="mb-2 text-3xl font-extrabold tracking-tight">
+            Order confirmed
           </h1>
-          <p className="text-muted-foreground text-sm font-medium max-w-sm leading-relaxed">
-            Your transaction processed smoothly. The business manager dashboard
-            has been notified.
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Thank you. Your payment went through and the seller has been told
+            about your order.
           </p>
         </div>
 
         {order && <ReceiptCard order={order} />}
 
-        <div className="flex flex-col gap-3 pt-2 w-full">
+        <div className="flex w-full flex-col gap-3 pt-2">
           <Button
             asChild
             size="lg"
-            className="w-full rounded-xl font-bold shadow-md transition-transform active:scale-[0.98]"
+            className="fp-press h-12 w-full rounded-full text-base font-semibold shadow-sm"
           >
-            <Link href="/explore">Continue Shopping</Link>
+            <Link href="/orders/history">See all my orders</Link>
           </Button>
-
-          <div className="grid grid-cols-2 gap-3">
-            <Button
-              asChild
-              variant="secondary"
-              size="lg"
-              className="rounded-xl font-bold border border-border shadow-2xs hover:bg-muted transition-colors"
-            >
-              <Link href="/orders/history">View Order History</Link>
-            </Button>
-
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="rounded-xl font-semibold bg-card text-card-foreground border-border hover:bg-muted/50 transition-colors"
-            >
-              <Link href="/">Back to Home</Link>
-            </Button>
-          </div>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-12 w-full rounded-full font-semibold"
+          >
+            <Link href="/explore">Keep shopping</Link>
+          </Button>
         </div>
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }
 

@@ -62,14 +62,14 @@ export function OrderCard({ order }: OrderCardProps) {
     order.status.toUpperCase() === "SHIPPED";
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-sm transition-all duration-200">
-      <div className="p-4 px-5 bg-muted/20 border-b border-border flex flex-wrap justify-between items-center gap-3">
+    <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 px-5 py-4">
         <div className="flex items-center gap-3 text-xs text-muted-foreground font-medium">
           <span className="flex items-center gap-1" suppressHydrationWarning>
             <Calendar className="w-3.5 h-3.5" /> {formattedDate}
           </span>
           <span className="text-border">•</span>
-          <span className="font-mono text-foreground font-black text-sm bg-background border border-border px-2.5 py-0.5 rounded-lg">
+          <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
             {order.code
               ? order.code
               : `ID: #${order.id.slice(-8).toUpperCase()}`}
@@ -78,18 +78,18 @@ export function OrderCard({ order }: OrderCardProps) {
 
         <div className="flex items-center gap-2">
           {order.isDelivery ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-black bg-primary/10 text-primary border border-primary/20">
-              <Home className="w-3 h-3" /> Delivery
+            <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">
+              <Home className="size-3" aria-hidden /> Delivery
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-black bg-secondary text-secondary-foreground border border-border">
-              <Store className="w-3 h-3" /> Pickup
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary px-2.5 py-1 text-xs font-bold text-secondary-foreground">
+              <Store className="size-3" aria-hidden /> Pick up
             </span>
           )}
           <span
-            className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase border ${isFulfilled ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : isProcessing ? "bg-amber-500/10 text-amber-600 border-amber-500/20" : "bg-muted text-muted-foreground border-border"}`}
+            className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold capitalize ${isFulfilled ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" : isProcessing ? "bg-amber-500/10 text-amber-600 border-amber-500/20" : "bg-muted text-muted-foreground border-border"}`}
           >
-            {order.status.toLowerCase()}
+            {order.status.toLowerCase().replace(/_/g, " ")}
           </span>
         </div>
       </div>
@@ -97,8 +97,8 @@ export function OrderCard({ order }: OrderCardProps) {
       <div className="p-5 space-y-4">
         <div className="flex flex-wrap justify-between items-start gap-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
-              <ShoppingBag className="w-3 h-3" /> Vendor Shop
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+              <ShoppingBag className="size-3" aria-hidden /> Sold by
             </p>
             <h4 className="font-bold text-foreground tracking-tight">
               {order.business.name}
@@ -106,8 +106,8 @@ export function OrderCard({ order }: OrderCardProps) {
           </div>
           {order.isDelivery && order.deliveryAddress && (
             <div className="space-y-1 text-left sm:text-right max-w-xs">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex sm:justify-end items-center gap-1">
-                <MapPin className="w-3 h-3" /> Destination
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex sm:justify-end items-center gap-1">
+                <MapPin className="size-3" aria-hidden /> Delivering to
               </p>
               <p className="text-xs text-muted-foreground font-medium truncate">
                 {order.deliveryAddress}
@@ -116,20 +116,20 @@ export function OrderCard({ order }: OrderCardProps) {
           )}
         </div>
 
-        <div className="divide-y divide-border/60 border border-border/80 rounded-xl bg-background/40 overflow-hidden">
+        <div className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/80 bg-background/40">
           {order.items.map((lineItem) => (
             <div
               key={lineItem.id}
               className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 gap-3 text-sm"
             >
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <div className="w-10 h-10 relative bg-muted rounded-xl overflow-hidden border shrink-0 border-border">
+                <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
                   <ImageWithFallback
                     src={lineItem.image}
                     alt={lineItem.name}
                     icon={Package}
                     label=""
-                    sizes="40px"
+                    sizes="48px"
                   />
                 </div>
                 <div className="min-w-0">
@@ -144,7 +144,7 @@ export function OrderCard({ order }: OrderCardProps) {
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-2 sm:pt-0 shrink-0">
-                <span className="font-black text-foreground">
+                <span className="font-extrabold text-foreground">
                   {currency}
                   {(lineItem.price * lineItem.quantity).toLocaleString()}
                 </span>
@@ -155,9 +155,9 @@ export function OrderCard({ order }: OrderCardProps) {
                       setActiveReviewItem(lineItem);
                       setModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase text-primary bg-primary/5 hover:bg-primary/15 px-3 py-1.5 rounded-xl border border-primary/10 transition-all cursor-pointer"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-primary/10 bg-primary/5 px-3.5 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-primary/15"
                   >
-                    <MessageSquare className="w-3.5 h-3.5" /> Rate Item
+                    <MessageSquare className="size-3.5" aria-hidden /> Rate this item
                   </button>
                 )}
               </div>
@@ -167,25 +167,24 @@ export function OrderCard({ order }: OrderCardProps) {
 
         <div className="pt-3 border-t border-border/40 flex items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-black uppercase text-muted-foreground block">
-              Total Amount Settled
+            <span className="text-xs font-bold uppercase text-muted-foreground block">
+              Total paid
             </span>
-            <span className="text-lg font-black text-foreground">
+            <span className="text-lg font-extrabold text-primary">
               {currency}
               {order.totalAmount.toLocaleString()}
             </span>
           </div>
           <Button
             asChild
-            size="sm"
             variant="outline"
-            className="rounded-lg font-bold text-xs bg-card border-border shadow-2xs"
+            className="fp-press h-10 rounded-full border-border bg-card px-4 text-sm font-semibold"
           >
             <Link
-              href={`/orders/success?reference=${encodeURIComponent(order.id)}`}
+              href={`/orders/success?reference=${encodeURIComponent(order.code || order.id)}`}
               className="flex items-center gap-1"
             >
-              View Receipt <ArrowUpRight className="w-3.5 h-3.5" />
+              See receipt <ArrowUpRight className="size-3.5" aria-hidden />
             </Link>
           </Button>
         </div>

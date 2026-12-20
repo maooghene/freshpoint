@@ -6,7 +6,16 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import axios, { AxiosError } from "axios";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Calendar, ArrowRight, Loader2 } from "lucide-react";
+import {
+  CheckCircle,
+  Calendar,
+  ArrowRight,
+  Loader2,
+  Store,
+  ConciergeBell,
+  User,
+} from "lucide-react";
+import { PageContainer, PageShell } from "@/components/shell/page";
 import Link from "next/link";
 
 interface SuccessBookingDetails {
@@ -65,111 +74,103 @@ export function BookingSuccessContent() {
     fetchConfirmedBooking();
   }, [reference, getToken]);
 
+  const rows = bookingDetails
+    ? [
+        { icon: Store, label: "Place", value: bookingDetails.business.name },
+        {
+          icon: ConciergeBell,
+          label: "Service",
+          value: bookingDetails.item.name,
+        },
+        {
+          icon: User,
+          label: "With",
+          value: bookingDetails.staffName || "Anyone available",
+        },
+        {
+          icon: Calendar,
+          label: "When",
+          value: new Date(bookingDetails.startTime).toLocaleString(undefined, {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
+        },
+      ]
+    : [];
+
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 py-12">
-      <div className="max-w-md w-full text-center">
-        {/* SUCCESS BADGE VECTOR */}
-        <div className="mx-auto w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6">
-          <CheckCircle className="w-12 h-12 text-primary" />
+    <PageShell>
+      <PageContainer narrow className="max-w-md space-y-6 text-center">
+        <div className="fp-pop mx-auto flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-primary to-emerald-500 text-primary-foreground shadow-md">
+          <CheckCircle className="size-9" aria-hidden />
         </div>
 
-        <h1 className="text-4xl font-bold text-foreground tracking-tight mb-2">
-          Booking Confirmed!
-        </h1>
-        <p className="text-muted-foreground mb-8">
-          Your self-care appointment has been successfully reserved and
-          verified.
-        </p>
+        <div className="space-y-2">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Booking confirmed
+          </h1>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Thank you. Your payment went through and your time is booked.
+          </p>
+        </div>
 
-        {/* LOADING ANCHOR INDICATOR */}
         {loading && (
-          <div className="flex justify-center py-6">
-            <Loader2 className="animate-spin text-primary size-6" />
+          <div role="status" className="flex justify-center py-6">
+            <Loader2 className="size-6 animate-spin text-primary motion-reduce:animate-none" />
           </div>
         )}
 
-        {/* COMPREHENSIVE TRANSACTION CARD */}
         {!loading && bookingDetails && (
-          <div className="bg-card border border-border rounded-2xl p-6 mb-8 text-left space-y-4 shadow-sm text-card-foreground">
-            <div>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-0.5">
-                Provider Venue
-              </p>
-              <p className="font-semibold text-foreground text-sm">
-                {bookingDetails.business.name}
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-0.5">
-                Treatment / Service
-              </p>
-              <p className="font-semibold text-foreground text-sm">
-                {bookingDetails.item.name}
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-0.5">
-                Your Specialist{" "}
-              </p>{" "}
-              <p className="font-semibold text-foreground text-sm">
-                {bookingDetails.staffName || "Any Available Professional"}{" "}
-              </p>{" "}
-            </div>
-            <div>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-0.5">
-                Scheduled Block
-              </p>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-0.5">
-                Scheduled Block
-              </p>
-              <p className="font-semibold text-foreground text-sm flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-primary" />
-                {new Date(bookingDetails.startTime).toLocaleString(undefined, {
-                  dateStyle: "medium",
-                  timeStyle: "short",
-                })}
-              </p>
-            </div>
-          </div>
+          <ul className="space-y-1 rounded-3xl border border-border bg-card p-3 text-left shadow-sm">
+            {rows.map(({ icon: Icon, label, value }) => (
+              <li
+                key={label}
+                className="flex items-center gap-3 rounded-2xl px-3 py-3"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="size-4" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    {label}
+                  </span>
+                  <span className="block text-sm font-semibold">{value}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
 
-        {/* REFERENCE FALLBACK STRIP */}
         {reference && !bookingDetails && !loading && (
-          <div className="bg-card border border-border rounded-2xl p-6 mb-8 text-left shadow-sm text-card-foreground">
-            <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground mb-1">
-              Transaction Reference
+          <div className="rounded-3xl border border-border bg-card p-5 text-left shadow-sm">
+            <p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Payment reference
             </p>
-            <p className="font-mono text-xs break-all text-foreground/90">
-              {reference}
-            </p>
+            <p className="break-all font-mono text-xs">{reference}</p>
           </div>
         )}
 
-        {/* WORKSPACE NAVIGATION CONTROLS */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           <Button
             asChild
             size="lg"
-            className="w-full font-semibold rounded-xl shadow-sm bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
+            className="fp-press h-12 w-full rounded-full text-base font-semibold shadow-sm"
           >
             <Link href="/bookings">
-              View My Appointments
-              <ArrowRight className="ml-2 h-4 w-4" />
+              See my bookings
+              <ArrowRight className="ml-2 size-4" aria-hidden />
             </Link>
           </Button>
-
           <Button
             variant="outline"
             size="lg"
-            onClick={() => router.push("/")}
-            className="w-full font-semibold rounded-xl border border-border hover:bg-muted/40 text-foreground transition-colors cursor-pointer"
+            onClick={() => router.push("/explore")}
+            className="h-12 w-full cursor-pointer rounded-full font-semibold"
           >
-            Return to Marketplace
+            Find more places
           </Button>
         </div>
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }

@@ -26,7 +26,7 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
       <div className="p-8 border border-dashed border-border rounded-2xl text-center bg-muted/20">
         <ReceiptIcon className="w-6 h-6 text-primary mx-auto mb-2 animate-pulse" />
         <p className="text-xs font-semibold text-muted-foreground">
-          Loading order details...
+          Loading your order...
         </p>
       </div>
     );
@@ -40,7 +40,7 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
     ) || 0;
 
   return (
-    <div className="bg-card border border-border rounded-[2rem] shadow-xl overflow-hidden transition-all duration-200">
+    <div className="fp-pop overflow-hidden rounded-3xl border border-border bg-card shadow-lg shadow-primary/5">
       <ReceiptHeader orderId={order.id} orderCode={order.code} />
 
       <div className="p-6 space-y-6">
@@ -55,11 +55,11 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
             <ShoppingBagIcon className="w-5 h-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0 space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Sold by
             </p>
             <h3 className="text-base font-black text-foreground tracking-tight truncate">
-              {order.business?.name || "Unknown Provider"}
+              {order.business?.name || "Seller"}
             </h3>
             <div className="flex flex-col gap-1 pt-1">
               {order.business?.address && (
@@ -82,7 +82,7 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
           <div className="flex items-center gap-2">
             <PackageIcon className="w-4 h-4 text-muted-foreground" />
             <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-              Items Purchased
+              What you bought
             </p>
           </div>
 
@@ -141,14 +141,6 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
             </span>
           </div>
 
-          <div className="flex justify-between items-center text-sm">
-            <span className="text-muted-foreground font-medium">Subtotal</span>
-            <span className="font-bold text-foreground">
-              {currency}
-              {subtotal.toLocaleString()}
-            </span>
-          </div>
-
           {order.isDelivery && (
             <div className="flex justify-between items-center text-sm">
               <span className="text-muted-foreground font-medium">
@@ -164,7 +156,7 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
           <div className="flex justify-between items-center text-sm">
             <span className="text-muted-foreground font-medium flex items-center gap-1.5">
               <CreditCardIcon className="w-3.5 h-3.5 text-muted-foreground/60" />
-              Payment method
+              Paid with
             </span>
             <span className="text-xs font-bold text-foreground bg-muted px-2.5 py-1 rounded-lg">
               Paystack
@@ -173,7 +165,7 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
 
           <div className="flex justify-between items-center text-sm">
             <span className="text-muted-foreground font-medium">
-              Order status
+              Status
             </span>
             <span className="text-xs font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
               {order.status?.toLowerCase() || "processing"}
@@ -183,25 +175,25 @@ export default function ReceiptCard({ order }: ReceiptCardProps) {
 
         <div className="flex items-center justify-between p-5 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20">
           <div className="space-y-0.5">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-              Total Paid
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              Total paid
             </p>
-            <p className="text-[10px] text-muted-foreground font-medium">
-              Inclusive of all charges
+            <p className="text-xs text-muted-foreground font-medium">
+              Includes all charges
             </p>
           </div>
-          <span className="text-3xl font-black text-primary tracking-tight">
+          <span className="text-3xl font-extrabold text-primary tracking-tight">
             {currency}
             {Number(order.totalAmount || 0).toLocaleString()}
           </span>
         </div>
 
         <div className="text-center pt-2 border-t border-border/50 space-y-1">
-          <p className="text-[10px] text-muted-foreground/50 font-mono text-sm tracking-tight break-all">
-            Reference Tracking ID: {order.id}
+          <p className="text-xs text-muted-foreground font-mono tracking-tight break-all">
+            Reference: {order.id}
           </p>
-          <p className="text-[10px] text-muted-foreground/40 font-medium">
-            Powered by FreshPoint • Secured by Paystack
+          <p className="text-xs text-muted-foreground font-medium">
+            FreshPoint. Payments by Paystack.
           </p>
         </div>
       </div>

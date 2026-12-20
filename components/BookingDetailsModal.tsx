@@ -82,33 +82,40 @@ export default function BookingDetailsModal({
   const primaryItemName = bookingData.items?.[0]?.item?.name || "Service";
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-background border border-border max-w-sm w-full rounded-2xl p-6 shadow-2xl relative animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-200">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Booking details"
+        className="relative max-h-[92vh] w-full max-w-sm overflow-y-auto rounded-3xl border border-border bg-background p-6 shadow-2xl animate-in zoom-in-95 duration-200"
+      >
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+          aria-label="Close"
+          className="absolute top-4 right-4 cursor-pointer rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <X className="size-5" />
         </button>
 
         <div className="text-center pb-4 border-b border-muted/60">
           <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
-            {bookingData.business?.name || "Wellness Provider"}
+            {bookingData.business?.name || "Business"}
           </p>
-          <h2 className="text-xl font-bold mt-1 text-foreground">
+          <h2 className="text-xl font-extrabold mt-1 tracking-tight text-foreground">
             {primaryItemName}
           </h2>
           <p className="text-xs text-muted-foreground font-medium mt-1 flex items-center justify-center gap-1">
             <User className="size-3" /> with{" "}
-            {bookingData.staffName || "Any available professional"}
+            {bookingData.staffName || "anyone available"}
           </p>
         </div>
 
-        <div className="my-6 p-4 rounded-xl bg-muted/50 border border-dashed border-border flex flex-col items-center justify-center text-center">
+        <div className="my-6 p-4 rounded-2xl bg-muted/50 border border-dashed border-border flex flex-col items-center justify-center text-center">
           <span className="text-xs font-medium text-muted-foreground mb-1">
-            Check-in Sequence Pass
+            Show this code when you arrive
           </span>
-          <h3 className="text-4xl font-extrabold tracking-wider font-mono text-primary animate-pulse">
+          <h3 className="text-4xl font-extrabold tracking-wider font-mono text-primary">
             {bookingData.queueCode || "FP-TBD"}
           </h3>
 
@@ -120,12 +127,12 @@ export default function BookingDetailsModal({
             {isVerified ? (
               <span className="text-emerald-500 flex items-center gap-1">
                 <CheckCircle className="size-3.5 fill-emerald-500/10" /> Checked
-                In & Confirmed
+                in
               </span>
             ) : (
               <span className="text-amber-500 flex items-center gap-1">
-                <ShieldAlert className="size-3.5 animate-bounce" /> Awaiting
-                Provider Scan
+                <ShieldAlert className="size-3.5" /> Waiting for the business to
+                check you in
               </span>
             )}
           </div>
@@ -142,7 +149,7 @@ export default function BookingDetailsModal({
           </div>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground flex items-center gap-1.5">
-              <Clock className="size-4" /> Appointment Window
+              <Clock className="size-4" /> Time
             </span>
             <span className="font-semibold text-foreground">
               {formattedTime}
@@ -150,7 +157,7 @@ export default function BookingDetailsModal({
           </div>
           <div className="flex items-center justify-between pt-1 text-base font-bold text-foreground">
             <span className="flex items-center gap-1.5 font-medium text-muted-foreground text-sm">
-              <Receipt className="size-4" /> Price Settled
+              <Receipt className="size-4" /> Paid
             </span>
             <span>₦{(bookingData.totalAmount || 0).toLocaleString()}</span>
           </div>
@@ -161,7 +168,7 @@ export default function BookingDetailsModal({
             <Button
               onClick={handleStaffVerificationToggle}
               disabled={loading}
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl"
+              className="h-11 w-full cursor-pointer rounded-full bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
             >
               {loading ? "Verifying..." : "Simulate Provider Scan"}
             </Button>
@@ -169,9 +176,9 @@ export default function BookingDetailsModal({
           <Button
             variant="outline"
             onClick={onClose}
-            className="w-full rounded-xl font-medium"
+            className="h-11 w-full cursor-pointer rounded-full font-semibold"
           >
-            Dismiss Details
+            Close
           </Button>
         </div>
       </div>

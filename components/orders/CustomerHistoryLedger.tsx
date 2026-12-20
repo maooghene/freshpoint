@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Package, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { OrderTableRow } from "./OrderTableRow";
+import { OrderCard } from "./OrderCard";
+import { EmptyState } from "@/components/shell/page";
+import { step } from "@/components/landing/styles";
 
 interface HistoryItem {
   id: string;
@@ -129,84 +131,60 @@ export default function CustomerHistoryLedger({
 
   if (initialOrders.length === 0) {
     return (
-      <div className="text-center py-16 border border-dashed border-border rounded-3xl bg-card">
-        <Package className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
-        <h3 className="text-lg font-bold text-foreground">
-          No transaction lines found
-        </h3>
-        <p className="text-sm text-muted-foreground max-w-xs mx-auto mt-1 mb-6">
-          You haven&apos;t completed any product checkouts on the Freshpoint
-          marketplace platform yet.
-        </p>
-        <Button
-          asChild
-          className="rounded-xl font-bold shadow-md cursor-pointer"
-        >
-          <Link href="/explore">Start Shopping Now</Link>
-        </Button>
-      </div>
+      <EmptyState
+        icon={<Package className="size-6" aria-hidden />}
+        title="No orders yet"
+        text="When you buy a product, your order and receipt will show here."
+        action={
+          <Button
+            asChild
+            className="fp-press h-11 rounded-full px-6 font-semibold"
+          >
+            <Link href="/explore">Find products</Link>
+          </Button>
+        }
+      />
     );
   }
 
   return (
-    <div className="space-y-4">
-      {/* Real-time search filter row controls */}
+    <div className="space-y-5">
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <label htmlFor="order-search" className="sr-only">
+          Search your orders
+        </label>
+        <Search
+          aria-hidden
+          className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+        />
         <input
-          type="text"
+          id="order-search"
+          type="search"
           value={searchQuery}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setSearchQuery(e.target.value)
           }
-          placeholder="Search by vendor, month (e.g. July), day (e.g. 6), or weekday..."
-          className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
+          placeholder="Search by shop, month or day"
+          className="h-12 w-full rounded-full border border-border bg-card pl-11 pr-4 text-base text-foreground shadow-sm placeholder:text-muted-foreground transition-all focus:border-primary/40 focus:outline-none focus:ring-4 focus:ring-primary/10 sm:text-sm"
         />
       </div>
 
       {filteredOrders.length === 0 ? (
-        <p className="text-center py-8 text-sm text-muted-foreground font-medium">
-          No records match your active search filters.
+        <p className="py-8 text-center text-sm font-medium text-muted-foreground">
+          No orders match your search.
         </p>
       ) : (
-        /* Bounded Grid Mesh Table Frame */
-        <div className="rounded-xl border border-border overflow-hidden table-mesh bg-card w-full overflow-x-auto">
-          <table className="w-full text-sm text-left border-collapse min-w-[950px]">
-            <thead className="bg-muted/50 border-b border-border select-none">
-              <tr>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4 w-[140px]">
-                  Order Code
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4">
-                  Vendor Partner
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4">
-                  Quantity
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4">
-                  Lifecycle Timeline
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4 text-center">
-                  Total Paid
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4">
-                  Distribution
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4">
-                  Status
-                </th>
-                <th className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-6 py-4 text-right pr-12">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {filteredOrders.map((order) => (
-                <OrderTableRow key={order.id} order={order} />
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="space-y-4">
+          {filteredOrders.map((order, index) => (
+            <li
+              key={order.id}
+              style={step("--i", index % 4)}
+              className="fp-reveal"
+            >
+              <OrderCard order={order} />
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
