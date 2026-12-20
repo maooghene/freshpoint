@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useUser } from "@clerk/nextjs";
 import { getGreetingFragment } from "@/lib/greetings";
-import { nameGradient } from "./styles";
+import { nameGradient, step } from "./styles";
 
 // The hour never changes while the page is open, so there is nothing to watch.
 const subscribeNever = () => () => {};
@@ -45,7 +45,7 @@ export function HeroTitle(): React.JSX.Element {
         : "text-[3.25rem] sm:text-7xl";
 
     return (
-      <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
+      <div className="fp-rise flex flex-col gap-3">
         <h1
           id="hero-title"
           className="flex flex-col font-black leading-[1.02] tracking-tight"
@@ -53,7 +53,10 @@ export function HeroTitle(): React.JSX.Element {
           <span className="text-3xl text-foreground sm:text-5xl">
             {greeting},
           </span>
-          <span className={`${nameGradient} ${nameSize} w-fit max-w-full break-words`}>
+          <span
+            style={step("--d", 3)}
+            className={`${nameGradient} ${nameSize} fp-wipe w-fit max-w-full break-words`}
+          >
             {firstName}
           </span>
         </h1>
@@ -65,7 +68,7 @@ export function HeroTitle(): React.JSX.Element {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div style={step("--d", 1)} className="fp-rise flex flex-col gap-3">
       <h1
         id="hero-title"
         className="text-balance text-[2.4rem] font-black leading-[1.04] tracking-tight sm:text-6xl lg:text-[3.5rem]"

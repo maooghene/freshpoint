@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { HeroTitle } from "./HeroTitle";
 import { ListBusinessLink } from "./ListBusinessLink";
-import { container, gutter } from "./styles";
+import { container, gutter, step } from "./styles";
 
 const QUICK_CATEGORIES = [
   { label: "Salon", value: "SALON" },
@@ -48,12 +48,23 @@ export function LandingHero(): React.JSX.Element {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50rem_30rem_at_100%_-10%,#10b98124,transparent_60%),radial-gradient(40rem_26rem_at_-10%_40%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_60%)]"
       />
+      {/* Two soft blobs that drift slowly. Decorative. */}
+      <div
+        aria-hidden
+        className="fp-drift pointer-events-none absolute -top-24 right-[-6rem] -z-10 size-72 rounded-full bg-emerald-400/20 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="fp-drift pointer-events-none absolute bottom-0 left-[-6rem] -z-10 size-64 rounded-full bg-primary/10 blur-3xl [animation-delay:-8s]"
+      />
 
       <div
         className={`${container} ${gutter} grid grid-cols-1 gap-8 pt-6 pb-8 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-14 lg:pb-14`}
       >
         <div className="flex min-w-0 flex-col gap-5 lg:col-span-6">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <p
+            style={step("--d", 0)}
+            className="fp-rise inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             <span aria-hidden className="size-1.5 rounded-full bg-emerald-500" />
             Salons · Spas · Barbers · Clinics
           </p>
@@ -64,7 +75,8 @@ export function LandingHero(): React.JSX.Element {
             action="/explore"
             method="get"
             role="search"
-            className="flex h-12 w-full max-w-xl items-center gap-1 rounded-full border border-border bg-card p-1 shadow-sm shadow-primary/5 transition-shadow focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10"
+            style={step("--d", 3)}
+            className="fp-rise flex h-12 w-full max-w-xl items-center gap-1 rounded-full border border-border bg-card p-1 shadow-sm shadow-primary/5 transition-shadow focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10"
           >
             <label htmlFor="hero-search" className="sr-only">
               Search for a place or a service
@@ -91,7 +103,9 @@ export function LandingHero(): React.JSX.Element {
           </form>
 
           {/* Quick picks: one tap to a category. Swipes sideways on phones. */}
-          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+          <ul
+            style={step("--d", 4)}
+            className="fp-rise -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
             {QUICK_CATEGORIES.map((c) => (
               <li key={c.value} className="shrink-0">
                 <Link
@@ -104,7 +118,10 @@ export function LandingHero(): React.JSX.Element {
             ))}
           </ul>
 
-          <p className="text-sm text-muted-foreground">
+          <p
+            style={step("--d", 5)}
+            className="fp-rise text-sm text-muted-foreground"
+          >
             Own a business?{" "}
             <ListBusinessLink className="inline-flex items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline">
               List it on FreshPoint
@@ -115,7 +132,9 @@ export function LandingHero(): React.JSX.Element {
 
         {/* Photo: an arch on large screens, a soft rounded card on phones. */}
         <div className="min-w-0 lg:col-span-6">
-          <div className="relative mx-auto max-w-md sm:max-w-lg lg:max-w-md lg:pr-4">
+          <div
+            style={step("--d", 2)}
+            className="fp-pop relative mx-auto max-w-md sm:max-w-lg lg:max-w-md lg:pr-4">
             <div
               aria-hidden
               className="absolute -inset-3 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary/15 via-transparent to-emerald-500/20 blur-2xl"
@@ -135,13 +154,19 @@ export function LandingHero(): React.JSX.Element {
               />
             </div>
 
-            <p className={`${CHIP} left-3 bottom-5 lg:-left-5 lg:bottom-14`}>
+            <p
+              style={step("--d", 0)}
+              className={`${CHIP} fp-float left-3 bottom-5 lg:-left-5 lg:bottom-14`}
+            >
               <span aria-hidden className={CHIP_ICON}>
                 <CalendarCheck className="size-3.5" />
               </span>
               Pick your time
             </p>
-            <p className={`${CHIP} right-3 top-5 lg:-right-2 lg:top-24`}>
+            <p
+              style={step("--d", 1)}
+              className={`${CHIP} fp-float right-3 top-5 lg:-right-2 lg:top-24`}
+            >
               <span aria-hidden className={CHIP_ICON}>
                 <ShieldCheck className="size-3.5" />
               </span>
@@ -152,7 +177,9 @@ export function LandingHero(): React.JSX.Element {
       </div>
 
       <div className={`${container} ${gutter} pb-6 lg:pb-10`}>
-        <ul className="grid grid-cols-3 gap-2 rounded-2xl border border-border bg-card/60 p-2 text-center sm:gap-4 sm:p-3">
+        <ul
+          style={step("--d", 6)}
+          className="fp-rise grid grid-cols-3 gap-2 rounded-2xl border border-border bg-card/60 p-2 text-center sm:gap-4 sm:p-3">
           {TRUST.map(({ icon: Icon, label }) => (
             <li
               key={label}

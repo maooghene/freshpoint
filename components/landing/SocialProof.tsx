@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Lock, ShieldCheck, Star } from "lucide-react";
-import { container, gutter, iconTile } from "./styles";
+import { container, gutter, iconTile, step } from "./styles";
 import { SectionHeading } from "./SectionHeading";
 import { getSocialProof, type LandingReview, type LandingStats } from "./data";
 
@@ -80,10 +80,11 @@ export function SocialProofView({
 
         {reviews.length > 0 && (
           <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
-            {reviews.map((r) => (
+            {reviews.map((r, i) => (
               <li
                 key={r.id}
-                className="fp-reveal flex flex-col gap-3 rounded-3xl border border-border bg-card p-5"
+                style={step("--i", i)}
+                className="fp-reveal flex flex-col gap-3 rounded-3xl border border-border bg-card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
               >
                 <p
                   className="flex gap-0.5 text-amber-600 dark:text-amber-400"
@@ -116,10 +117,11 @@ export function SocialProofView({
         )}
 
         <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
-          {TRUST_POINTS.map(({ icon: Icon, title, body }) => (
+          {TRUST_POINTS.map(({ icon: Icon, title, body }, i) => (
             <li
               key={title}
-              className="fp-reveal flex gap-4 rounded-3xl border border-border bg-card p-4"
+              style={step("--i", i)}
+              className="fp-reveal flex gap-4 rounded-3xl border border-border bg-card p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
             >
               <span aria-hidden className={`${iconTile} size-10`}>
                 <Icon className="size-[1.1rem]" />

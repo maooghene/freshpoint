@@ -1,3 +1,5 @@
+import type * as React from "react";
+
 // Shared class strings for the landing page. Colours come from the app's
 // theme tokens (primary, card, border, ...) so light and dark mode both work.
 
@@ -26,3 +28,10 @@ export const iconTile =
 export const gutter = "px-4 sm:px-6";
 
 export const container = "mx-auto w-full max-w-7xl";
+
+/**
+ * Sets a stagger step for the motion classes in globals.css. The classes read
+ * `--d` (entrance delay) or `--i` (scroll-reveal stagger).
+ */
+export const step = (name: "--d" | "--i", n: number): React.CSSProperties =>
+  ({ [name]: n }) as React.CSSProperties;
