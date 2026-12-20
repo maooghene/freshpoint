@@ -1,6 +1,6 @@
 import * as React from "react";
 import { CalendarCheck, CreditCard, Search } from "lucide-react";
-import { container, gutter, iconTile } from "./styles";
+import { container, gutter, iconTile, step } from "./styles";
 import { SectionHeading } from "./SectionHeading";
 
 const STEPS = [
@@ -39,7 +39,8 @@ export function HowItWorksSteps(): React.JSX.Element {
           {STEPS.map(({ icon: Icon, title, body }, i) => (
             <li
               key={title}
-              className="fp-reveal relative flex items-start gap-4 overflow-hidden rounded-3xl border border-border bg-card p-5 md:flex-col md:gap-5 md:p-6"
+              style={step("--i", i)}
+              className="fp-reveal relative flex items-start gap-4 overflow-hidden rounded-3xl border border-border bg-card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10 md:flex-col md:gap-5 md:p-6"
             >
               {/* Big faint number in the corner. Decorative. */}
               <span

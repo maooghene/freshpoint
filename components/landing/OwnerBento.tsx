@@ -1,12 +1,11 @@
 import * as React from "react";
 import Image from "next/image";
 import { CalendarCheck, ShoppingBag, Users, Wallet } from "lucide-react";
-import { ListBusinessLink } from "./ListBusinessLink";
-import { btnPrimary, container, gutter, iconTile } from "./styles";
+import { container, gutter, iconTile, step } from "./styles";
 import { SectionHeading } from "./SectionHeading";
 
 const TILE =
-  "fp-reveal flex flex-col gap-3 rounded-3xl border border-border bg-card p-5";
+  "fp-reveal flex flex-col gap-3 rounded-3xl border border-border bg-card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10";
 
 /**
  * For business owners. A bento grid: one tall photo tile and three feature
@@ -17,7 +16,7 @@ export function OwnerBento(): React.JSX.Element {
     <section
       id="for-owners"
       aria-labelledby="owners-title"
-      className="scroll-mt-28 py-8 sm:py-12"
+      className="fp-owners-view scroll-mt-28 py-8 sm:py-12"
     >
       <div className={`${container} ${gutter} flex flex-col gap-6`}>
         <SectionHeading
@@ -54,7 +53,7 @@ export function OwnerBento(): React.JSX.Element {
             </div>
           </div>
 
-          <div className={TILE}>
+          <div style={step("--i", 0)} className={TILE}>
             <span aria-hidden className={`${iconTile} size-10`}>
               <Users className="size-5" />
             </span>
@@ -67,7 +66,7 @@ export function OwnerBento(): React.JSX.Element {
             </p>
           </div>
 
-          <div className={TILE}>
+          <div style={step("--i", 1)} className={TILE}>
             <span aria-hidden className={`${iconTile} size-10`}>
               <ShoppingBag className="size-5" />
             </span>
@@ -79,7 +78,7 @@ export function OwnerBento(): React.JSX.Element {
             </p>
           </div>
 
-          <div className={`${TILE} md:col-span-2`}>
+          <div style={step("--i", 2)} className={`${TILE} md:col-span-2`}>
             <span aria-hidden className={`${iconTile} size-10`}>
               <Wallet className="size-5" />
             </span>
@@ -91,12 +90,6 @@ export function OwnerBento(): React.JSX.Element {
               payouts in your dashboard.
             </p>
           </div>
-        </div>
-
-        <div className="fp-reveal">
-          <ListBusinessLink className={`${btnPrimary} w-full sm:w-auto`}>
-            Register your business
-          </ListBusinessLink>
         </div>
       </div>
     </section>
