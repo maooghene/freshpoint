@@ -1,10 +1,27 @@
 "use client";
 
 import { PriceTag } from "@/components/PriceTag";
+import { ImageWithFallback } from "@/components/ImageWithFallback";
+import {
+  BackLink,
+  EmptyState,
+  LoadingState,
+  PageContainer,
+  PageShell,
+} from "@/components/shell/page";
+import { step } from "@/components/landing/styles";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ChevronRightIcon, HomeIcon, Loader2, ArrowLeft } from "lucide-react";
+import {
+  Activity,
+  ArrowLeft,
+  CalendarCheck,
+  Clock,
+  CreditCard,
+  Store,
+  MapPin,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Aligned cleanly with your central Prisma Item configuration setup
@@ -69,123 +86,121 @@ export default function ServicePage() {
     fetchServiceDetails();
   }, [id]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen pt-20 flex flex-col items-center justify-center bg-background text-foreground">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
-          <p className="text-sm font-medium text-muted-foreground">
-            Loading session parameters...
-          </p>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <LoadingState text="Loading service..." />;
 
   if (error || !service) {
     return (
-      <div className="min-h-screen pt-20 flex items-center justify-center bg-background text-foreground px-4">
-        <div className="text-center space-y-4 max-w-sm">
-          <p className="text-destructive font-medium text-lg">
-            {error || "Service treatment profile unavailable."}
-          </p>
-          <Button
-            onClick={() => router.push("/explore")}
-            variant="outline"
-            className="w-full font-semibold rounded-xl border-border"
-          >
-            <ArrowLeft className="mr-2 size-4" /> Return to Explore
-          </Button>
-        </div>
-      </div>
+      <PageShell>
+        <PageContainer>
+          <EmptyState
+            icon={<Store className="size-6" aria-hidden />}
+            title="We could not find this service"
+            text="It may have been removed, or the link is old."
+            action={
+              <Button
+                onClick={() => router.push("/explore")}
+                variant="outline"
+                className="rounded-full"
+              >
+                <ArrowLeft className="mr-2 size-4" /> See all places
+              </Button>
+            }
+          />
+        </PageContainer>
+      </PageShell>
     );
   }
 
+  const nextSteps = [
+    { icon: CalendarCheck, title: "Pick a time", text: "Choose a day and time that suits you." },
+    { icon: CreditCard, title: "Pay online", text: "Pay safely. You get a confirmation." },
+    { icon: MapPin, title: "Show up", text: "Go to the place at your time." },
+  ];
+
   return (
-    <div className="relative min-h-screen overflow-hidden pt-20 bg-background text-foreground">
-      {/* BULLETPROOF BACKGROUND GRID PATTERNS */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
-        <div
-          className="absolute inset-0 
-          bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] 
-          dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] 
-          bg-[size:4rem_4rem] 
-          [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]"
-        />
-        <div className="absolute top-20 left-1/4 w-72 h-72 bg-primary/10 dark:bg-primary/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" />
-      </div>
+    <PageShell>
+      <PageContainer>
+        <BackLink
+          href={service.business ? `/explore/${service.business.slug}` : "/explore"}
+        >
+          {service.business ? service.business.name : "All places"}
+        </BackLink>
 
-      <div className="max-w-7xl mx-auto px-6 w-full">
-        {/* REBRANDED MULTI-TENANT BREADCRUMB MATRIX */}
-        <nav className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 mt-8 mb-10">
-          <Link
-            href="/"
-            className="hover:text-primary transition-colors flex items-center gap-1"
-          >
-            <HomeIcon size={12} /> Home
-          </Link>
-          <ChevronRightIcon size={12} className="text-muted-foreground/40" />
-          <Link
-            href="/explore"
-            className="hover:text-primary transition-colors"
-          >
-            Explore
-          </Link>
-          {service.business && (
-            <>
-              <ChevronRightIcon
-                size={12}
-                className="text-muted-foreground/40"
-              />
-              <Link
-                href={`/explore/${service.business.slug}`}
-                className="hover:text-primary transition-colors"
-              >
-                {service.business.name}
-              </Link>
-            </>
-          )}
-          <ChevronRightIcon size={12} className="text-muted-foreground/40" />
-          <span className="text-primary truncate max-w-[200px]">
-            {service.name}
-          </span>
-        </nav>
+        <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
+          <div className="fp-pop relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border bg-muted shadow-sm">
+            <ImageWithFallback
+              src={service.image}
+              alt={service.name}
+              icon={Activity}
+              label="Service"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </div>
 
-        {/* COMPREHENSIVE TEXT METADATA SHEET CONTAINER */}
-        <div className="bg-card/40 backdrop-blur-xl border border-border rounded-[2.5rem] p-8 md:p-12 shadow-xs">
-          {/* Make sure your child component at components/ServiceDescription accepts unified UnifiedItem types */}
-          <div className="space-y-4">
-            <h1 className="text-3xl font-extrabold tracking-tight">
-              {service.name}
-            </h1>
-            <p className="text-xl font-black text-primary">
-              <PriceTag
-                price={service.price}
-                originalPrice={service.originalPrice}
-              />
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed font-medium">
-              {service.description ||
-                "No structural profile summaries supplied yet by the workspace provider."}
-            </p>
-            {service.duration && (
-              <div className="text-xs font-semibold text-foreground bg-muted w-fit px-3 py-1.5 rounded-lg">
-                Session Length: {service.duration} minutes
-              </div>
-            )}
-            <div className="pt-6">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300"
+          <div className="flex flex-col gap-5">
+            <div className="space-y-3">
+              {service.business && (
+                <Link
+                  href={`/explore/${service.business.slug}`}
+                  style={step("--d", 0)}
+                  className="fp-rise inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary"
+                >
+                  <Store className="size-3.5" aria-hidden />
+                  {service.business.name}
+                </Link>
+              )}
+              <h1
+                style={step("--d", 1)}
+                className="fp-rise text-3xl font-extrabold tracking-tight text-balance sm:text-4xl"
               >
-                <Link href={`/book/${service.id}`}>Book Session Opening</Link>
-              </Button>
+                {service.name}
+              </h1>
+              <p
+                style={step("--d", 2)}
+                className="fp-rise text-2xl font-extrabold text-primary"
+              >
+                <PriceTag
+                  price={service.price}
+                  originalPrice={service.originalPrice}
+                />
+              </p>
+              {service.duration && (
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-xs font-semibold">
+                  <Clock className="size-3.5" aria-hidden />
+                  About {service.duration} minutes
+                </p>
+              )}
             </div>
+
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {service.description ||
+                "The provider has not added a description yet."}
+            </p>
+
+            <Button
+              asChild
+              size="lg"
+              className="fp-press h-12 w-full rounded-full text-base font-semibold shadow-sm sm:w-fit sm:px-10"
+            >
+              <Link href={`/book/${service.id}`}>Book now</Link>
+            </Button>
+
+            <ul className="grid gap-3 rounded-3xl border border-border bg-card p-4 shadow-sm sm:grid-cols-3">
+              {nextSteps.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-start gap-3 sm:flex-col">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-emerald-500 text-primary-foreground">
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-bold">{title}</span>
+                    <span className="block text-xs text-muted-foreground">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }

@@ -12,15 +12,20 @@ import {
   Tag,
   // ADDED: fallback icon for admin-created categories not in the map below,
   HeartPulse,
-  CompassIcon,
+  Search,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import BusinessesGrid, { GridItem } from "./BusinessesGrid";
 import { getBusinessCategories } from "@/lib/actions/admin-categories"; // CHANGED: was static import from "@/lib/categories"
 import { compareTierRank, isSponsoredTier } from "@/lib/subscription-tiers";
 import { getVisitorLocation } from "@/lib/visitor-location";
 import { byDistance, distanceFromVisitor } from "@/lib/near-me";
 import { NearMeButton } from "@/components/NearMeButton";
+import {
+  EmptyState,
+  PageContainer,
+  PageHeader,
+  PageShell,
+} from "@/components/shell/page";
 
 export const dynamic = "force-dynamic";
 
@@ -30,12 +35,12 @@ interface PageProps {
 
 // Icons for known/legacy categories. Anything not listed here falls back to <Tag />.
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  "": <Store className="w-3.5 h-3.5" />,
-  SALON: <Scissors className="w-3.5 h-3.5" />,
-  SPA: <Flower2 className="w-3.5 h-3.5" />,
-  CLINIC: <HeartPulse className="w-3.5 h-3.5" />,
-  WELLNESS: <Stethoscope className="w-3.5 h-3.5" />,
-  OTHER: <MoreHorizontal className="w-3.5 h-3.5" />,
+  "": <Store className="size-3.5" />,
+  SALON: <Scissors className="size-3.5" />,
+  SPA: <Flower2 className="size-3.5" />,
+  CLINIC: <HeartPulse className="size-3.5" />,
+  WELLNESS: <Stethoscope className="size-3.5" />,
+  OTHER: <MoreHorizontal className="size-3.5" />,
 };
 
 export default async function ExplorePage({ searchParams }: PageProps) {
@@ -186,27 +191,64 @@ export default async function ExplorePage({ searchParams }: PageProps) {
     );
   const regularBusinesses = normalizedBusinesses.filter((b) => !b.isSponsored);
 
-  return (
-    <div className="relative min-h-screen pt-5 sm:pt-8 pb-24 sm:pb-32 bg-background text-foreground overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
-      </div>
+  const total = normalizedBusinesses.length;
+  const hasFilters = Boolean(searchQuery || selectedCategory);
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full space-y-6 sm:space-y-10">
-        <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <Badge className="bg-primary/10 text-primary border-primary/20 font-bold px-3">
-            <CompassIcon className="w-3 h-3 mr-1" /> Discover Providers
-          </Badge>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
-            Explore Providers & Products
-          </h1>
-          <p className="text-muted-foreground font-medium text-sm md:text-base leading-relaxed">
-            {visitor
+  return (
+    <PageShell>
+      <PageContainer className="space-y-6 sm:space-y-8">
+        <PageHeader
+          eyebrow="Explore"
+          title={
+            searchQuery
+              ? `Results for "${searchQuery}"`
+              : selectedCategoryLabel
+                ? selectedCategoryLabel
+                : "Find a place to book"
+          }
+          description={
+            visitor
               ? "Showing the closest places first. Book services and order products online."
-              : "Find salons, spas, barbershops and clinics. Book services and order products online."}
-          </p>
-          <NearMeButton active={!!visitor} className="pt-1" />
-        </div>
+              : "Salons, spas, barbershops and clinics. Book a service or order a product online."
+          }
+        >
+          <div className="flex flex-col gap-4">
+            <form
+              action="/explore"
+              method="get"
+              role="search"
+              className="flex h-12 w-full max-w-xl items-center gap-1 rounded-full border border-border bg-card p-1 shadow-sm shadow-primary/5 transition-shadow focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10"
+            >
+              {selectedCategory && (
+                <input type="hidden" name="category" value={selectedCategory} />
+              )}
+              <label htmlFor="explore-search" className="sr-only">
+                Search for a place or a service
+              </label>
+              <Search
+                aria-hidden
+                className="ml-3 size-4 shrink-0 text-muted-foreground"
+              />
+              <input
+                id="explore-search"
+                name="search"
+                type="search"
+                defaultValue={searchQuery}
+                autoComplete="off"
+                enterKeyHint="search"
+                placeholder="Braids, haircut..."
+                className="h-full min-w-0 flex-1 bg-transparent px-1 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-sm"
+              />
+              <button
+                type="submit"
+                className="fp-press h-10 shrink-0 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                Search
+              </button>
+            </form>
+            <NearMeButton active={!!visitor} className="items-start" />
+          </div>
+        </PageHeader>
 
         <ScrollableChips>
           {CATEGORIES.map((cat) => {
@@ -220,47 +262,49 @@ export default async function ExplorePage({ searchParams }: PageProps) {
               <Link
                 key={cat.label}
                 href={finalHref}
-                className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold border whitespace-nowrap transition-all cursor-pointer ${
+                className={`fp-press flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-xs font-bold transition-colors ${
                   isSelected
-                    ? "border-primary bg-primary text-primary-foreground ring-4 ring-primary/10"
-                    : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground"
                 }`}
               >
-                {CATEGORY_ICONS[cat.value] ?? <Tag className="w-3.5 h-3.5" />}
-                <span>{cat.label}</span>
+                {CATEGORY_ICONS[cat.value] ?? <Tag className="size-3.5" />}
+                <span>{cat.value === "" ? "All places" : cat.label}</span>
               </Link>
             );
           })}
         </ScrollableChips>
 
-        {normalizedBusinesses.length === 0 ? (
-          <div className="text-center py-24 border border-dashed border-border rounded-2xl bg-muted/20 max-w-xl mx-auto space-y-3">
-            <Store className="mx-auto w-10 h-10 text-muted-foreground/30 animate-pulse" />
-            <h3 className="text-base font-bold text-foreground">
-              {searchQuery || selectedCategory
-                ? "No matches found"
-                : "No Providers Available"}
-            </h3>
-            <p className="text-sm text-muted-foreground max-w-xs mx-auto px-4 font-medium">
-              We couldn&apos;t find any verified providers matching your
-              selected parameters filters.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/explore"
-                className="text-xs font-bold text-primary underline underline-offset-4"
-              >
-                Reset all filters
-              </Link>
-            </div>
-          </div>
+        {total === 0 ? (
+          <EmptyState
+            icon={<Store className="size-6" aria-hidden />}
+            title={hasFilters ? "No places found" : "No places yet"}
+            text={
+              hasFilters
+                ? "Try a different word or pick another category."
+                : "New places are joining. Please check back soon."
+            }
+            action={
+              hasFilters ? (
+                <Link
+                  href="/explore"
+                  className="text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  Clear search and filters
+                </Link>
+              ) : undefined
+            }
+          />
         ) : (
           <div className="space-y-8 sm:space-y-12">
+            <p className="text-sm font-medium text-muted-foreground">
+              {total} {total === 1 ? "place" : "places"}
+            </p>
             {sponsoredBusinesses.length > 0 && (
               <section aria-labelledby="sponsored-heading" className="space-y-4">
                 <h2
                   id="sponsored-heading"
-                  className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                  className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
                 >
                   Sponsored
                 </h2>
@@ -272,9 +316,9 @@ export default async function ExplorePage({ searchParams }: PageProps) {
                 {sponsoredBusinesses.length > 0 && (
                   <h2
                     id="all-heading"
-                    className="text-xs font-black uppercase tracking-widest text-muted-foreground"
+                    className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
                   >
-                    All providers
+                    All places
                   </h2>
                 )}
                 <BusinessesGrid businesses={regularBusinesses} />
@@ -282,7 +326,7 @@ export default async function ExplorePage({ searchParams }: PageProps) {
             )}
           </div>
         )}
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }

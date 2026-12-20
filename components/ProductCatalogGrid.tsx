@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ShoppingBagIcon, ChevronDown, ChevronUp, Box } from "lucide-react";
 import { BusinessReviewList } from "@/components/BusinessReviewList";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
+import { step } from "@/components/landing/styles";
 
 const LOW_STOCK_THRESHOLD = 5;
 
@@ -47,10 +48,10 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
       <div className="text-center py-10 border border-dashed border-border rounded-xl bg-muted/30">
         <ShoppingBagIcon className="mx-auto w-8 h-8 text-muted-foreground/40 mb-2" />
         <h3 className="text-sm font-bold text-foreground mb-0.5">
-          No Products Listed Yet
+          No products yet
         </h3>
         <p className="text-xs text-muted-foreground font-medium">
-          This provider has not added any products yet.
+          This place has not added any products.
         </p>
       </div>
     );
@@ -58,7 +59,7 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 items-start">
-      {products.map((product) => {
+      {products.map((product, index) => {
         const isReviewsOpen = !!expandedReviews[product.id];
         const outOfStock = product.stock !== null && product.stock <= 0;
         const lowStock =
@@ -84,7 +85,8 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") router.push(`/products/${product.id}`);
             }}
-            className="group cursor-pointer flex flex-col overflow-hidden rounded-xl border border-border bg-card active:scale-[0.985] transition-all duration-150 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            style={step("--i", index % 5)}
+            className="fp-reveal group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             <div className="relative aspect-square w-full overflow-hidden bg-muted">
               <ImageWithFallback
@@ -115,7 +117,7 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
               </h3>
 
               <div className="flex flex-col">
-                <span className="text-[15px] font-black leading-tight text-foreground sm:text-base">
+                <span className="text-[15px] font-extrabold leading-tight text-primary sm:text-base">
                   ₦{product.price.toLocaleString()}
                 </span>
                 {discount !== null && (
@@ -136,7 +138,7 @@ export function ProductCatalogGrid({ products }: ProductCatalogGridProps) {
                 onClick={(e) => toggleReviewsExpansion(product.id, e)}
                 className="mt-1 flex w-full items-center justify-between border-t border-border/50 pt-1.5 text-[11px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
               >
-                <span>Reviews</span>
+                <span>See reviews</span>
                 {isReviewsOpen ? (
                   <ChevronUp className="h-3 w-3" />
                 ) : (

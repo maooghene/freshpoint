@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { step } from "@/components/landing/styles";
 import Link from "next/link";
 import Image from "next/image";
 import { formatDistance } from "@/lib/near-me";
@@ -34,7 +35,7 @@ export default function BusinessesGrid({
 }) {
   return (
     <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-6 sm:gap-x-5 sm:gap-y-8">
-      {businesses.map((business: GridItem) => {
+      {businesses.map((business: GridItem, index: number) => {
         const status = business.status?.trim().toLowerCase();
         const isApproved = status === "approved" || status === "verified";
 
@@ -42,10 +43,11 @@ export default function BusinessesGrid({
           <Link
             key={business.id}
             href={`/explore/${business.slug}`}
-            className="group flex flex-col gap-2.5 rounded-2xl active:scale-[0.99] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            style={step("--i", index % 4)}
+            className="fp-reveal group flex flex-col gap-3 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             {/* Image */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-muted ring-1 ring-border transition-shadow duration-300 group-hover:shadow-lg group-hover:shadow-primary/10">
               {business.image ? (
                 <Image
                   src={business.image}
@@ -64,7 +66,7 @@ export default function BusinessesGrid({
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
 
               {business.isSponsored && (
-                <span className="absolute left-2.5 top-2.5 rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-950 shadow-sm">
+                <span className="absolute left-2.5 top-2.5 rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-950 shadow-sm">
                   Sponsored
                 </span>
               )}
@@ -77,7 +79,7 @@ export default function BusinessesGrid({
             {/* Info */}
             <div className="min-w-0 space-y-0.5 px-0.5">
               <div className="flex items-center gap-1.5 min-w-0">
-                <h2 className="truncate text-base font-extrabold leading-tight text-foreground group-hover:text-primary transition-colors">
+                <h2 className="truncate text-base font-bold leading-tight tracking-tight text-foreground group-hover:text-primary transition-colors">
                   {business.name}
                 </h2>
                 {isApproved && (
@@ -90,7 +92,7 @@ export default function BusinessesGrid({
 
               <p className="line-clamp-1 text-[13px] font-medium text-muted-foreground">
                 {business.description ||
-                  "Services and products from a trusted local provider."}
+                  "Services and products"}
               </p>
 
               {business.alsoOffers && (
