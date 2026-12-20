@@ -58,13 +58,13 @@ export default function DesktopSidebar({
         {!isCollapsed && (
           <div className="flex items-center gap-2 pl-0 min-w-0 animate-in fade-in duration-200 mt-1">
             <span
-              className={`rounded-full border px-2 py-0.5 text-[9px] font-bold tracking-wide select-none ${
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-bold select-none ${
                 isApproved
                   ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                   : "border-amber-500/20 bg-amber-500/10 text-amber-600 dark:text-amber-400"
               }`}
             >
-              {isApproved ? "✓ Approved" : "● Pending"}
+              {isApproved ? "Live" : "Waiting for approval"}
             </span>
           </div>
         )}
@@ -80,15 +80,15 @@ export default function DesktopSidebar({
               key={item.name}
               href={item.href}
               title={isCollapsed ? item.name : undefined}
-              className={`flex items-center gap-3 ${isCollapsed ? "justify-center px-0 w-10 mx-auto" : "px-3.5"} rounded-xl py-2.5 text-sm font-bold transition-all ${
+              className={`flex items-center gap-3 ${isCollapsed ? "justify-center px-0 w-10 mx-auto" : "px-3.5"} rounded-full py-2.5 text-sm font-semibold transition-all ${
                 isActive
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10"
+                  ? "bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-md shadow-primary/20"
                   : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
               {!isCollapsed && (
-                <span className="truncate animate-in fade-in duration-200 text-xs">
+                <span className="truncate animate-in fade-in duration-200 text-sm">
                   {item.name}
                 </span>
               )}
@@ -130,7 +130,7 @@ export default function DesktopSidebar({
           {/* SIDE-BY-SIDE EXIT WORKSPACE */}
           <Link
             href="/"
-            title="Exit Workspace"
+            title="Leave the dashboard"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               e.preventDefault();
               window.location.href = "/";
@@ -172,8 +172,8 @@ export default function DesktopSidebar({
               <span className="truncate text-xs font-bold text-foreground">
                 {user?.firstName || "Store"}
               </span>
-              <span className="truncate text-[9px] text-muted-foreground font-medium mt-0.5">
-                Business Owner
+              <span className="truncate text-xs text-muted-foreground font-medium mt-0.5">
+                Business owner
               </span>
             </div>
           )}

@@ -136,12 +136,12 @@ export default async function BusinessDashboardPage({ params }: PageProps) {
     console.error("Dashboard database fetch failure:", error);
     return (
       <div className="mx-auto flex min-h-[50vh] w-full max-w-3xl items-center justify-center px-4">
-        <div className="w-full rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
-          <h1 className="text-xl font-semibold text-foreground">
-            We could not reach your workspace data right now.
+        <div className="w-full rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+          <h1 className="text-xl font-bold text-foreground">
+            We could not load your business right now.
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Please refresh in a moment or try again later.
+            Please refresh the page, or try again in a few minutes.
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default async function BusinessDashboardPage({ params }: PageProps) {
   const unifiedActivities = mergeActivities(latestBookings, latestOrders);
 
   return (
-    <div className="space-y-8 w-full max-w-7xl mx-auto min-w-0 px-4 py-2">
+    <div className="mx-auto w-full min-w-0 max-w-7xl space-y-6 px-0 py-2 sm:space-y-8 sm:px-2">
       <DashboardHeader ownerName={ownerName} />
 
       {/* Aligns link copies straight to the public explore profile layout */}
@@ -168,8 +168,9 @@ export default async function BusinessDashboardPage({ params }: PageProps) {
           <PerformanceCharts data={performanceTimelineData} />
         </div>
       ) : (
-        <div className="rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground">
-          Full analytics are available on Growth and Pro. Your dashboard still shows basic totals above.
+        <div className="rounded-3xl border border-dashed border-border bg-card/60 p-6 text-sm text-muted-foreground">
+          Charts come with the Growth and Pro plans. Your totals above always
+          show.
         </div>
       )}
 

@@ -32,10 +32,10 @@ export default function PerformanceCharts({ data }: PerformanceChartsProps) {
           <div>
             <h3 className="text-base font-bold text-foreground flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-emerald-500" />
-              Revenue Yield Velocity
+              Money over time
             </h3>
             <p className="text-xs text-muted-foreground">
-              Chronological cross-channel multi-tenant earning trajectories.
+              How much you earned from bookings and orders.
             </p>
           </div>
         </div>

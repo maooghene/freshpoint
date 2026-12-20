@@ -89,7 +89,7 @@ export default function BusinessLayout({
 
   const navigationItems: NavigationItemShape[] = [
     {
-      name: "Dashboard",
+      name: "Home",
       href: `/business/${businessSlug}`,
       icon: LayoutDashboardIcon,
       exact: true,
@@ -105,17 +105,17 @@ export default function BusinessLayout({
       icon: ShoppingBagIcon,
     },
     {
-      name: "Business Hours",
+      name: "Opening hours",
       href: `/business/${businessSlug}/schedule`,
       icon: ClockIcon,
     },
     {
-      name: "My Items",
+      name: "My items",
       href: `/business/${businessSlug}/manage-items`,
       icon: LayersIcon,
     },
     {
-      name: "Add New Item",
+      name: "Add an item",
       href: `/business/${businessSlug}/add-service`,
       icon: PlusCircleIcon,
     },
@@ -156,21 +156,21 @@ export default function BusinessLayout({
       icon: TagIcon,
     },
     {
-      name: "Payout Account",
+      name: "Get paid",
       href: `/business/${businessSlug}/payouts`,
       icon: LandmarkIcon,
     },
     ...(PAID_PLANS_ENABLED
       ? [
           {
-            name: "Subscription",
+            name: "My plan",
             href: `/business/${businessSlug}/subscription`,
             icon: CreditCardIcon,
           },
         ]
       : []),
     {
-      name: "Help & Support",
+      name: "Help",
       href: `/business/${businessSlug}/support`,
       icon: HelpCircleIcon,
     },
@@ -220,7 +220,7 @@ export default function BusinessLayout({
           />
 
           <main className="flex-1 p-4 md:p-8 lg:p-10 overflow-y-auto bg-background/40 custom-scrollbar">
-            <div className="w-full max-w-7xl mx-auto animate-in fade-in duration-200">
+            <div className="mx-auto w-full max-w-7xl animate-in fade-in duration-300">
               <AnnouncementsDisplay businessId={businessInfo?.id} />
               {children}
               <BusinessAiAssistant />
