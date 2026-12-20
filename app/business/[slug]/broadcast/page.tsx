@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
 import BroadcastForm from "./BroadcastForm";
 import { hasPromotionalBroadcasts } from "@/lib/subscription-tiers";
+import { PlanLockedCard } from "@/components/business/PageHeading";
 
 export default async function BroadcastPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -15,7 +16,17 @@ export default async function BroadcastPage({ params }: { params: Promise<{ slug
   const authorized = await authorizeBusinessAccess({ businessId: business.id, ownerId: business.ownerId, systemUserId: user.id, allowStaff: false });
   if (!authorized) redirect("/select-workspace");
   if (!hasPromotionalBroadcasts(business.subscriptionTier)) {
-    return <main className="mx-auto max-w-3xl p-6"><div className="rounded-2xl border border-border bg-card p-6"><h1 className="text-xl font-bold">Promotional broadcasts</h1><p className="mt-2 text-sm text-muted-foreground">This perk is available on Pro.</p></div></main>;
+    return (
+      <PlanLockedCard
+        title="Broadcasts are on the Pro plan"
+        text="Send a message that shows to your customers. Upgrade to Pro to use it."
+        href={`/business/${slug}/subscription`}
+      />
+    );
   }
-  return <main className="mx-auto max-w-3xl p-6"><BroadcastForm businessId={business.id} /></main>;
+  return (
+    <main className="mx-auto w-full max-w-2xl pb-24">
+      <BroadcastForm businessId={business.id} />
+    </main>
+  );
 }

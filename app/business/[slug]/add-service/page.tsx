@@ -16,7 +16,7 @@ export default async function AddItemPageRoute({ params }: PageProps) {
 
   // Render the organized layout, handing it the businessSlug to secure multi-tenancy
   return (
-    <div className="container mx-auto p-6">
+    <div className="mx-auto w-full max-w-4xl pb-24">
       <FreshpointAddItemDashboard businessSlug={slug} />
     </div>
   );

@@ -119,7 +119,7 @@ const handleImageChange = async (
    e.preventDefault();
 
    if (type === "PRODUCT" && !image) {
-     toast.error("Please upload an image for the product");
+     toast.error("Please add a photo of the product");
      return;
    }
 
@@ -170,7 +170,7 @@ const handleImageChange = async (
      setType("SERVICE");
 
      const displayLabel = type === "SERVICE" ? "Service" : "Product";
-     toast.success(`${displayLabel} added successfully!`);
+     toast.success(`${displayLabel} saved!`);
    } catch (error: unknown) {
      console.error("FreshPointSubmit Error Logger:", error);
      if (axios.isAxiosError(error) && error.response?.data?.message) {
@@ -178,7 +178,7 @@ const handleImageChange = async (
      } else if (error instanceof Error) {
        toast.error(error.message);
      } else {
-       toast.error("Failed to create item.");
+       toast.error("We could not save this item.");
      }
    } finally {
      setLoading(false);
@@ -188,7 +188,7 @@ const handleImageChange = async (
   return (
     <form
       onSubmit={onSubmitHandler}
-      className="mb-28 max-w-2xl space-y-6 mx-auto"
+      className="mx-auto mb-28 max-w-2xl"
     >
       <AddItemHeader type={type} />
 

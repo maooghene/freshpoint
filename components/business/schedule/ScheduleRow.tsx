@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Sun, Moon } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { ScheduleItem } from "./types";
 
 interface ScheduleRowProps {
@@ -13,99 +13,75 @@ interface ScheduleRowProps {
   ) => void;
 }
 
+const timeClass =
+  "h-11 w-full cursor-pointer rounded-2xl border border-border bg-background px-3 text-base font-semibold outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 sm:w-36 sm:text-sm";
+
 export default function ScheduleRow({
   item,
   index,
   onUpdate,
 }: ScheduleRowProps) {
+  const dayName = item.day.charAt(0) + item.day.slice(1).toLowerCase();
+
   return (
     <div
-      className={`flex flex-col md:flex-row md:items-center justify-between gap-6 border rounded-2xl p-5 transition-colors ${
+      className={`fp-reveal rounded-3xl border p-4 transition-colors sm:p-5 ${
         item.isClosed
-          ? "bg-muted/30 opacity-70 border-border"
-          : "bg-card border-border hover:border-primary/40"
+          ? "border-border bg-muted/30"
+          : "border-border bg-card shadow-sm"
       }`}
+      style={{ ["--i" as string]: index % 4 }}
     >
-      {/* DAY & STATUS CONTAINER */}
-      <div className="flex items-center gap-4 min-w-[150px] justify-center md:justify-start">
-        <div
-          className={`p-2 rounded-full ${item.isClosed ? "bg-slate-200" : "bg-primary/10"}`}
-        >
-          <Clock
-            className={`w-5 h-5 ${item.isClosed ? "text-slate-500" : "text-primary"}`}
-          />
-        </div>
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="font-bold text-lg leading-tight uppercase tracking-wider text-foreground">
-            {item.day.slice(0, 3)}
-          </p>
-          <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider mt-0.5">
-            {item.isClosed ? "🔴 Closed" : "🟢 Open for Business"}
+          <p className="text-base font-extrabold text-foreground">{dayName}</p>
+          <p
+            className={`text-xs font-semibold ${item.isClosed ? "text-muted-foreground" : "text-emerald-600"}`}
+          >
+            {item.isClosed ? "Closed" : "Open"}
           </p>
         </div>
+
+        <label className="relative inline-flex cursor-pointer select-none items-center">
+          <input
+            type="checkbox"
+            checked={!item.isClosed}
+            onChange={(e) => onUpdate(index, "isClosed", !e.target.checked)}
+            className="peer sr-only"
+            aria-label={`${dayName}: open or closed`}
+          />
+          <div className="h-7 w-12 rounded-full border border-border bg-muted transition-colors after:absolute after:left-[3px] after:top-[3px] after:size-[22px] after:rounded-full after:bg-white after:shadow after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40" />
+        </label>
       </div>
 
-      {/* TIME CONTROL FIELDS */}
-      <div className="flex flex-1 flex-col items-center gap-4 md:flex-row md:items-center md:justify-end md:gap-8">
-        {!item.isClosed ? (
-          <div className="flex items-center gap-4 animate-in fade-in duration-150">
-            {/* OPENS AT INPUT */}
-            <div className="flex flex-col gap-1 relative">
-              <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-                <Sun className="w-3 h-3 text-amber-500" /> Opens At
-              </label>
-              <input
-                type="time"
-                value={item.openTime || ""}
-                onChange={(e) => onUpdate(index, "openTime", e.target.value)}
-                className="border border-border rounded-xl px-3 py-2 bg-background focus:border-primary focus:ring-1 focus:ring-primary outline-none text-sm font-bold w-36 cursor-pointer"
-                step="300"
-              />
-            </div>
-
-            <span className="mt-5 font-light text-muted-foreground select-none">
-              —
+      {!item.isClosed && (
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:max-w-md">
+          <label className="flex flex-col gap-1">
+            <span className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+              <Sun className="size-3.5 text-amber-500" aria-hidden /> Opens
             </span>
-
-            {/* CLOSES AT INPUT */}
-            <div className="flex flex-col gap-1 relative">
-              <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-                <Moon className="w-3 h-3 text-indigo-400" /> Closes At
-              </label>
-              <input
-                type="time"
-                value={item.closeTime || ""}
-                onChange={(e) => onUpdate(index, "closeTime", e.target.value)}
-                className="border border-border rounded-xl px-3 py-2 bg-background focus:border-primary focus:ring-1 focus:ring-primary outline-none text-sm font-bold w-36 cursor-pointer"
-                step="300"
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="flex-1 text-center md:text-right py-2 select-none">
-            <span className="text-sm font-bold text-muted-foreground italic bg-muted px-4 py-1.5 rounded-xl border border-dashed">
-              🔒 Shop Closed / Blocked from Public Bookings
-            </span>
-          </div>
-        )}
-
-        {/* 🛠️ REPAIRED TOGGLE ELEMENT: Maps logically to turn the store visibility settings on/off */}
-        <div className="border-l border-border pl-6 flex items-center shrink-0">
-          <label className="relative inline-flex items-center cursor-pointer select-none">
             <input
-              type="checkbox"
-              // Switch is checked when the store is open (not closed)
-              checked={!item.isClosed}
-              onChange={(e) => onUpdate(index, "isClosed", !e.target.checked)}
-              className="sr-only peer"
+              type="time"
+              value={item.openTime || ""}
+              onChange={(e) => onUpdate(index, "openTime", e.target.value)}
+              className={timeClass}
+              step="300"
             />
-            <div className="w-11 h-6 bg-muted border border-border/80 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-            <span className="ml-3 text-xs font-black min-w-[45px] tracking-wider text-muted-foreground">
-              {!item.isClosed ? "OPEN" : "CLOSED"}
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+              <Moon className="size-3.5 text-indigo-400" aria-hidden /> Closes
             </span>
+            <input
+              type="time"
+              value={item.closeTime || ""}
+              onChange={(e) => onUpdate(index, "closeTime", e.target.value)}
+              className={timeClass}
+              step="300"
+            />
           </label>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
 import { hasPromotionalBroadcasts } from "@/lib/subscription-tiers";
 import PromotionManager from "./PromotionManager";
+import { PlanLockedCard } from "@/components/business/PageHeading";
 
 export default async function PromotionsPage({
   params,
@@ -34,14 +35,11 @@ export default async function PromotionsPage({
 
   if (!hasPromotionalBroadcasts(business.subscriptionTier)) {
     return (
-      <main className="mx-auto max-w-3xl p-6">
-        <div className="rounded-2xl border border-border bg-card p-6">
-          <h1 className="text-xl font-bold">Promotions</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Timed storefront promotions are available on Pro.
-          </p>
-        </div>
-      </main>
+      <PlanLockedCard
+        title="Promotions are on the Pro plan"
+        text="Run an offer with a live countdown at the top of your shop page. Upgrade to Pro to use it."
+        href={`/business/${slug}/subscription`}
+      />
     );
   }
 
@@ -53,7 +51,7 @@ export default async function PromotionsPage({
   });
 
   return (
-    <main className="mx-auto max-w-3xl p-6">
+    <main className="mx-auto w-full max-w-2xl pb-24">
       <PromotionManager
         businessId={business.id}
         active={

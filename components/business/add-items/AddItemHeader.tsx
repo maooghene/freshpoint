@@ -9,17 +9,17 @@ interface AddItemHeaderProps {
 
 export function AddItemHeader({ type }: AddItemHeaderProps): React.JSX.Element {
   return (
-    <div className="flex flex-col gap-1 mb-8">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">
-        {"Add New "}
-        <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-          {type === "SERVICE" ? "Service" : "Product"}
+    <div className="fp-rise mb-6 flex flex-col gap-1">
+      <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+        {"Add a "}
+        <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
+          {type === "SERVICE" ? "service" : "product"}
         </span>
       </h1>
-      <p className="text-muted-foreground text-sm font-medium">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         {type === "SERVICE"
-          ? "Define an offering for booking."
-          : "List a physical item for retail sale."}
+          ? "Something customers can book, like a haircut or a massage."
+          : "Something customers can buy online, like hair oil or a cream."}
       </p>
     </div>
   );
