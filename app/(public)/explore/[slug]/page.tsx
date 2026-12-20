@@ -198,7 +198,7 @@ export default function BusinessProfile() {
         />
 
         {hasBoth && (
-          <nav aria-label="Jump to" className="-mt-4 mb-8 flex gap-2">
+          <nav aria-label="Jump to" className="relative mb-8 mt-6 flex flex-wrap gap-2">
             <a href="#services" className={jump}>
               <ConciergeBell className="size-3.5 text-primary" aria-hidden />
               Services ({services.length})
