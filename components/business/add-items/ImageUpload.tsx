@@ -14,12 +14,12 @@ interface ImageUploadProps {
 export default function ImageUpload({ type, imagePreview, onImageChange, onClearImage }: ImageUploadProps) {
   return (
     <div className="space-y-2">
-      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-        Item Image {type === "SERVICE" ? "(Optional)" : "(Required)"}
+      <label className="block text-sm font-semibold text-foreground">
+        Photo {type === "SERVICE" ? "(not required)" : "(required)"}
       </label>
       <div className="relative group">
         {imagePreview ? (
-          <div className="relative h-48 w-full rounded-2xl overflow-hidden border-2 border-primary/20">
+          <div className="relative h-48 w-full rounded-3xl overflow-hidden border border-border">
             <Image
               src={imagePreview}
               alt="Preview"
@@ -29,16 +29,17 @@ export default function ImageUpload({ type, imagePreview, onImageChange, onClear
             <button
               onClick={onClearImage}
               type="button"
-              className="absolute top-2 right-2 bg-destructive p-1 rounded-full text-white hover:scale-110 transition-transform z-10"
+              aria-label="Remove photo"
+              className="absolute top-3 right-3 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full bg-destructive text-white shadow-md transition-transform hover:scale-105"
             >
               <XIcon size={16} />
             </button>
           </div>
         ) : (
-          <label className="flex flex-col items-center justify-center h-48 w-full border-2 border-dashed border-primary/20 rounded-2xl cursor-pointer hover:bg-primary/5 transition-colors">
+          <label className="flex flex-col items-center justify-center h-48 w-full border-2 border-dashed border-primary/25 rounded-3xl cursor-pointer bg-primary/5 hover:bg-primary/10 transition-colors">
             <ImageIcon className="size-10 text-primary/40 mb-2" />
             <span className="text-sm text-muted-foreground">
-              Click to upload photo
+              Tap to add a photo
             </span>
             <input
               type="file"

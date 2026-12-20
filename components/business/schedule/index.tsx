@@ -98,10 +98,10 @@ export default function BusinessSchedule({
         );
       }
 
-      toast.success("Schedule updated successfully");
+      toast.success("Your hours are saved");
     } catch (err) {
       console.error("Save schedule error:", err);
-      toast.error("Failed to save schedule");
+      toast.error("We could not save your hours");
     } finally {
       setLoading(false);
     }
@@ -116,15 +116,21 @@ export default function BusinessSchedule({
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 p-4 animate-in fade-in duration-200">
-      <div className="flex flex-col gap-1 border-b pb-4">
-        <h1 className="text-2xl font-bold tracking-tight">Business Hours</h1>
-        <p className="text-muted-foreground text-sm">
-          Configure your opening and closing times.
+    <div className="mx-auto w-full max-w-3xl space-y-6 pb-28">
+      <div className="fp-rise flex flex-col gap-1">
+        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          Opening{" "}
+          <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
+            hours
+          </span>
+        </h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Choose the days you open and your times. Customers can only book
+          when you are open.
         </p>
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-3">
         {schedule.map((item, index) => (
           <ScheduleRow
             key={item.day}
@@ -135,19 +141,19 @@ export default function BusinessSchedule({
         ))}
       </div>
 
-      <div className="flex items-center justify-between pt-6 border-t">
+      <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">
-          Visible to all clients on your public catalog profile.
+          Customers see these hours on your shop page.
         </p>
         <Button
           onClick={saveSchedule}
           disabled={loading}
-          className="px-8 py-6 font-bold shadow-lg cursor-pointer"
+          className="fp-press h-12 w-full cursor-pointer rounded-full px-10 text-base font-bold shadow-md shadow-primary/20 sm:w-auto"
         >
           {loading ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
-            "Save Schedule"
+            "Save hours"
           )}
         </Button>
       </div>

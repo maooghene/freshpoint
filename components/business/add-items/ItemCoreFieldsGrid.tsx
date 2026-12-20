@@ -71,10 +71,10 @@ export function ItemCoreFieldsGrid({
 
   
   return (
-    <div className="grid gap-6 bg-background/40 backdrop-blur-md border border-primary/10 p-8 rounded-[2rem] shadow-xl">
+    <div className="fp-rise grid gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm sm:gap-6 sm:p-8">
       {/* ✓ CATEGORY FIRST */}
       {/* <div className="space-y-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block select-none">
+        <label className="text-sm font-semibold text-foreground block select-none">
           Category (optional)
         </label>
         <div className="relative">
@@ -118,7 +118,7 @@ export function ItemCoreFieldsGrid({
             htmlFor="hasVariants"
             className="text-sm text-foreground select-none cursor-pointer"
           >
-            This product comes in multiple sizes or colors
+            This product comes in different sizes or colours
           </label>
         </div>
       )}
@@ -136,7 +136,7 @@ export function ItemCoreFieldsGrid({
 
       {/* NAME SPECIFICATION FIELD */}
       <div className="space-y-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block select-none">
+        <label className="text-sm font-semibold text-foreground block select-none">
           Name
         </label>
         <Input
@@ -146,17 +146,17 @@ export function ItemCoreFieldsGrid({
           value={serviceInfo.name}
           placeholder={
             type === "SERVICE"
-              ? "e.g. Deep Tissue Massage"
-              : "e.g. Standard Product Entry"
+              ? "Example: Deep tissue massage"
+              : "Example: Shea butter cream"
           }
-          className="bg-background/50 border-primary/10 h-12 rounded-xl text-foreground"
+          className="bg-background border-border h-12 rounded-2xl px-4 text-base text-foreground sm:text-sm"
           required
         />
       </div>
 
       {/* DESCRIPTION BLOCK CONTAINER */}
       <div className="space-y-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block select-none">
+        <label className="text-sm font-semibold text-foreground block select-none">
           Description
         </label>
         <Textarea
@@ -164,9 +164,9 @@ export function ItemCoreFieldsGrid({
           disabled={loading}
           onChange={onChangeHandler}
           value={serviceInfo.description}
-          placeholder="Details about the item..."
+          placeholder="Tell customers what they get"
           rows={3}
-          className="bg-background/50 border-primary/10 rounded-xl resize-none text-foreground"
+          className="bg-background border-border rounded-2xl px-4 py-3 text-base resize-none text-foreground sm:text-sm"
           required
         />
       </div>
@@ -176,8 +176,8 @@ export function ItemCoreFieldsGrid({
         className={`grid ${type === "SERVICE" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"} gap-6`}
       >
         <div className="space-y-2">
-          <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block select-none">
-            Price (₦)
+          <label className="text-sm font-semibold text-foreground block select-none">
+            Price
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold">
@@ -189,7 +189,7 @@ export function ItemCoreFieldsGrid({
               disabled={loading}
               onChange={onChangeHandler}
               value={serviceInfo.price}
-              className="pl-10 bg-background/50 border-primary/10 h-12 rounded-xl text-foreground"
+              className="pl-10 bg-background border-border h-12 rounded-2xl pr-4 text-base text-foreground sm:text-sm"
               required
             />
           </div>
@@ -197,8 +197,8 @@ export function ItemCoreFieldsGrid({
 
         {type === "SERVICE" && (
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block select-none">
-              Duration (Mins)
+            <label className="text-sm font-semibold text-foreground block select-none">
+              How long (minutes)
             </label>
             <div className="relative">
               <Clock1Icon className="absolute left-4 top-1/2 -translate-y-1/2 text-primary size-4" />
@@ -208,7 +208,7 @@ export function ItemCoreFieldsGrid({
                 disabled={loading}
                 onChange={onChangeHandler}
                 value={serviceInfo.duration}
-                className="pl-10 bg-background/50 border-primary/10 h-12 rounded-xl text-foreground"
+                className="pl-10 bg-background border-border h-12 rounded-2xl pr-4 text-base text-foreground sm:text-sm"
                 required
               />
             </div>
@@ -218,8 +218,8 @@ export function ItemCoreFieldsGrid({
         {/* 🚀 FIXED GATING: Standalone stock inputs are visible ONLY for normal products with NO active variants */}
         {type === "PRODUCT" && !serviceInfo.hasVariants && (
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground block select-none">
-              Stock Quantity
+            <label className="text-sm font-semibold text-foreground block select-none">
+              How many in stock
             </label>
             <Input
               type="number"
@@ -227,8 +227,8 @@ export function ItemCoreFieldsGrid({
               disabled={loading}
               onChange={onChangeHandler}
               value={serviceInfo.stock}
-              placeholder="Quantity available"
-              className="bg-background/50 border-primary/10 h-12 rounded-xl text-foreground"
+              placeholder="Number you have"
+              className="bg-background border-border h-12 rounded-2xl px-4 text-base text-foreground sm:text-sm"
               required={type === "PRODUCT" && !serviceInfo.hasVariants}
             />
           </div>
@@ -247,7 +247,7 @@ export function ItemCoreFieldsGrid({
       <Button
         type="submit"
         disabled={loading}
-        className="w-full sm:w-auto px-12 h-14 mt-10 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all cursor-pointer"
+        className="fp-press mt-4 h-12 w-full rounded-full px-10 text-base font-bold shadow-md shadow-primary/20 cursor-pointer sm:w-auto"
       >
         {type === "SERVICE" ? (
           <ConciergeBellIcon className="mr-2 size-5" />
@@ -255,8 +255,8 @@ export function ItemCoreFieldsGrid({
           <PackageIcon className="mr-2 size-5" />
         )}
         {loading
-          ? "Publishing..."
-          : `Publish ${type === "SERVICE" ? "Service" : "Product"}`}
+          ? "Saving..."
+          : `Save ${type === "SERVICE" ? "service" : "product"}`}
       </Button>
     </div>
   );

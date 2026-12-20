@@ -16,14 +16,18 @@ export function ItemTypeToggle({
   loading,
 }: ItemTypeToggleProps): React.JSX.Element {
   return (
-    <div className="flex p-1 bg-secondary/50 rounded-2xl mb-6 w-fit border border-primary/5">
+    <div role="tablist"
+      aria-label="What are you adding?"
+      className="mb-6 flex w-full gap-1 rounded-full border border-border bg-secondary/50 p-1 sm:w-fit">
       <button
         type="button"
         disabled={loading}
+        role="tab"
+        aria-selected={type === "SERVICE"}
         onClick={() => setType("SERVICE")}
-        className={`flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+        className={`flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold transition-all cursor-pointer sm:flex-none ${
           type === "SERVICE"
-            ? "bg-background shadow-md text-primary"
+            ? "bg-card text-primary shadow-sm"
             : "text-muted-foreground hover:text-foreground"
         }`}
       >
@@ -32,10 +36,12 @@ export function ItemTypeToggle({
       <button
         type="button"
         disabled={loading}
+        role="tab"
+        aria-selected={type === "PRODUCT"}
         onClick={() => setType("PRODUCT")}
-        className={`flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+        className={`flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold transition-all cursor-pointer sm:flex-none ${
           type === "PRODUCT"
-            ? "bg-background shadow-md text-primary"
+            ? "bg-card text-primary shadow-sm"
             : "text-muted-foreground hover:text-foreground"
         }`}
       >

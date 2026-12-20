@@ -3,6 +3,7 @@
 import { toast } from "@/lib/toast";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PageHeading, fieldClass } from "@/components/business/PageHeading";
 
 interface ActivePromotion {
   id: string;
@@ -49,12 +50,12 @@ export default function PromotionManager({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        const message = data.error || "Could not start the promotion.";
+        const message = data.error || "We could not start the offer.";
         setStatus(message);
         toast.error(message);
         return;
       }
-      toast.success("Promotion started. Customers can see it now.");
+      toast.success("Your offer has started. Customers can see it now.");
       router.refresh();
     } finally {
       setBusy(false);
@@ -62,12 +63,12 @@ export default function PromotionManager({
   }
 
   async function end() {
-    if (!window.confirm("End this promotion now? Customers will stop seeing it.")) return;
+    if (!window.confirm("End this offer now? Customers will stop seeing it.")) return;
     setBusy(true);
     try {
       const res = await fetch(`/api/businesses/${businessId}/promotion`, { method: "DELETE" });
-      if (res.ok) toast.success("Promotion ended.");
-      else toast.error("Could not end the promotion. Please try again.");
+      if (res.ok) toast.success("Offer ended.");
+      else toast.error("We could not end the offer. Please try again.");
       router.refresh();
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -78,10 +79,11 @@ export default function PromotionManager({
 
   if (active) {
     return (
-      <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
-        <h1 className="text-xl font-bold">Promotion running</h1>
+      <div className="space-y-5">
+        <PageHeading plain="Your offer is" accent="running" description="Customers can see it on your shop page right now." />
+        <div className="fp-pop space-y-4 rounded-3xl border border-emerald-500/30 bg-emerald-500/5 p-5 shadow-sm sm:p-6">
         <div>
-          <p className="font-semibold">{active.title}</p>
+          <p className="text-lg font-bold">{active.title}</p>
           {active.details && (
             <p className="mt-1 text-sm text-muted-foreground whitespace-pre-line">
               {active.details}
@@ -89,50 +91,46 @@ export default function PromotionManager({
           )}
           <p className="mt-3 text-sm">
             Ends {new Date(active.endsAt).toLocaleString()}. Customers see a
-            countdown on your storefront and cannot dismiss it.
+            countdown on your shop page and cannot close it.
           </p>
         </div>
         <button
           onClick={end}
           disabled={busy}
-          className="rounded-xl border border-border px-4 py-2 text-sm font-bold hover:bg-muted disabled:opacity-60"
+          className="fp-press h-11 cursor-pointer rounded-full border border-border bg-card px-6 text-sm font-bold hover:bg-muted disabled:opacity-60"
         >
-          End promotion now
+          End offer now
         </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={start} className="space-y-4 rounded-2xl border border-border bg-card p-6">
-      <div>
-        <h1 className="text-xl font-bold">Start a promotion</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Shows a banner with a live countdown at the top of your storefront
-          until the offer ends. One promotion can run at a time.
-        </p>
-      </div>
+    <div className="space-y-5">
+    <PageHeading plain="Start an" accent="offer" description="A banner with a live countdown shows at the top of your shop page until the offer ends. Only one offer can run at a time." />
+    <form onSubmit={start} className="fp-rise space-y-4 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <input
         name="title"
         required
         minLength={3}
         maxLength={80}
-        placeholder="e.g. 20% off all haircuts"
-        className="w-full rounded-xl border border-border bg-background px-3 py-2"
+        placeholder="Example: 20% off all haircuts"
+        className={fieldClass}
       />
       <textarea
         name="details"
         maxLength={300}
         rows={3}
-        placeholder="Details (optional): who it applies to, how to claim it"
-        className="w-full rounded-xl border border-border bg-background px-3 py-2"
+        placeholder="More details (optional): who can get it and how"
+        className={fieldClass}
       />
-      <label className="block text-sm font-medium">
+      <label className="block text-sm font-semibold">
         How long should it run?
         <select
           name="hours"
           defaultValue={72}
-          className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2"
+          className={`${fieldClass} mt-1`}
         >
           {DURATIONS.map((d) => (
             <option key={d.hours} value={d.hours}>
@@ -143,11 +141,12 @@ export default function PromotionManager({
       </label>
       <button
         disabled={busy}
-        className="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground disabled:opacity-60"
+        className="fp-press h-12 w-full cursor-pointer rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
       >
-        Start promotion
+        {busy ? "Please wait..." : "Start offer"}
       </button>
-      {status && <p className="text-sm text-destructive">{status}</p>}
+      {status && <p role="alert" className="text-sm font-semibold text-destructive">{status}</p>}
     </form>
+    </div>
   );
 }

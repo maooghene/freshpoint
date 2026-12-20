@@ -26,7 +26,7 @@ export default function PayoutForm({
     fetch(url)
       .then((res) => res.json())
       .then((data) => setBanks(data.banks ?? []))
-      .catch(() => setError("Could not load the list of banks. Refresh the page."));
+      .catch(() => setError("We could not load the banks. Please refresh the page."));
   }, [url]);
 
   // The first press shows the account name; the second saves it.
@@ -59,9 +59,9 @@ export default function PayoutForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-2xl border border-border bg-card p-5">
-      <h2 className="font-bold text-foreground">
-        {hasAccount ? "Change account" : "Add your account"}
+    <form onSubmit={submit} className="fp-rise space-y-4 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <h2 className="text-lg font-extrabold tracking-tight text-foreground">
+        {hasAccount ? "Change your account" : "Add your bank account"}
       </h2>
       <select
         required
@@ -71,7 +71,7 @@ export default function PayoutForm({
           setBankCode(e.target.value);
           setAccountName("");
         }}
-        className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground"
+        className="h-12 w-full rounded-2xl border border-border bg-background px-4 text-base text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 sm:text-sm"
       >
         <option value="">Choose your bank</option>
         {banks.map((bank, i) => (
@@ -92,11 +92,11 @@ export default function PayoutForm({
           setAccountNumber(e.target.value.replace(/\D/g, ""));
           setAccountName("");
         }}
-        className="h-11 rounded-xl"
+        className="h-12 rounded-2xl px-4 text-base sm:text-sm"
       />
       {accountName && (
-        <p className="text-sm text-foreground">
-          Account name: <strong>{accountName}</strong>. Press save if this is correct.
+        <p className="rounded-2xl bg-emerald-500/10 px-4 py-3 text-sm text-foreground">
+          Account name: <strong>{accountName}</strong>. If this is right, press Save account.
         </p>
       )}
       {error && (
@@ -104,7 +104,7 @@ export default function PayoutForm({
           {error}
         </p>
       )}
-      <Button type="submit" disabled={busy} className="h-11 w-full rounded-xl font-bold">
+      <Button type="submit" disabled={busy} className="h-12 w-full rounded-full font-bold">
         {busy ? "Please wait..." : accountName ? "Save account" : "Check account"}
       </Button>
     </form>

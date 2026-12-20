@@ -1,6 +1,6 @@
 import { hasTeamAccounts } from "@/lib/subscription-tiers";
 import * as React from "react";
-import Link from "next/link";
+import { PageHeading, PlanLockedCard } from "@/components/business/PageHeading";
 import { notFound } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 // Standardized named connection instance wrapper
@@ -61,40 +61,23 @@ export default async function StaffPageRoute({ params }: PageProps) {
   // dashboard. Team accounts start at Growth.
   if (!hasTeamAccounts(business.subscriptionTier)) {
     return (
-      <div className="w-full max-w-2xl mx-auto py-16 text-center space-y-4">
-        <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
-          Team accounts start on Growth
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          On Starter you run everything yourself from this dashboard. Upgrade to
-          Growth when you want to give a worker their own staff account.
-        </p>
-        <Link
-          href={`/business/${slug}/subscription`}
-          className="inline-flex h-10 items-center rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground"
-        >
-          View plans
-        </Link>
-      </div>
+      <PlanLockedCard
+        title="Team accounts start on Growth"
+        text="On Starter you run everything yourself from this dashboard. Upgrade to Growth when you want to give a worker their own staff account."
+        href={`/business/${slug}/subscription`}
+      />
     );
   }
+
   // Safe JSON serialization to cleanly pass Date timestamps to Client Component trees
   const serializedBusiness = JSON.parse(JSON.stringify(business));
   return (
-    <div className="space-y-6 w-full max-w-7xl mx-auto">
-      {/* SEAMLESS HEADER LAYOUT */}
-      <div className="flex flex-col gap-1 border-b border-border pb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          Team{" "}
-          <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Roster
-          </span>
-        </h1>
-        <p className="text-muted-foreground text-sm font-medium">
-          Onboard new professionals, assign service roles, and manage workspace
-          permissions.
-        </p>
-      </div>
+    <div className="space-y-6 w-full max-w-7xl mx-auto pb-24">
+      <PageHeading
+        plain="Your"
+        accent="team"
+        description="Add your workers, choose what they do, and set when they work."
+      />
       {/* Renders your refactored dashboard component smoothly passing business parameters */}
       <StaffDashboard
         business={serializedBusiness}
