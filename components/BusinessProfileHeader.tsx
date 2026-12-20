@@ -53,90 +53,108 @@ export function BusinessProfileHeader({
   };
 
   return (
-    <div className="space-y-6 mb-16">
-      <div className="relative overflow-hidden bg-card/60 backdrop-blur-xl border border-border rounded-[2.5rem] p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 shadow-xl">
-        <div className="relative shrink-0 w-44 h-44 md:w-52 md:h-52 rounded-2xl overflow-hidden border border-border bg-muted">
-          <ImageWithFallback
-            src={image}
-            alt={name}
-            icon={Store}
-            label="Business"
-            sizes="(max-width: 768px) 176px, 208px"
-          />
+    <div className="mb-10 space-y-6 sm:mb-14">
+      <div className="fp-pop overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+        {/* Colour banner in the FreshPoint indigo-to-green */}
+        <div
+          aria-hidden
+          className="relative h-28 bg-gradient-to-r from-primary to-emerald-500 sm:h-40"
+        >
+          <div className="fp-drift absolute -right-10 -top-16 size-48 rounded-full bg-white/15 blur-2xl" />
+          <div className="absolute -bottom-12 left-1/4 size-40 rounded-full bg-black/10 blur-2xl" />
         </div>
 
-        <div className="text-center md:text-left flex-1 space-y-4 min-w-0">
-          <div className="flex flex-col md:flex-row md:items-center gap-3">
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground truncate">
-              {name}
-            </h1>
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-              <Badge className="w-fit bg-emerald-500/10 text-emerald-600 border-emerald-500/20 font-bold px-3 flex items-center gap-1">
-                <StarIcon className="w-3 h-3 fill-current" />
-                {rating} ({reviewCount} reviews)
-              </Badge>
+        <div className="px-5 pb-6 sm:px-8 sm:pb-8">
+          <div className="-mt-12 flex flex-col gap-4 sm:-mt-16 sm:flex-row sm:items-start sm:gap-6">
+            <div className="relative size-24 shrink-0 overflow-hidden rounded-3xl border-4 border-card bg-muted shadow-md sm:size-32">
+              <ImageWithFallback
+                src={image}
+                alt={name}
+                icon={Store}
+                label="Business"
+                sizes="(max-width: 640px) 96px, 128px"
+              />
+            </div>
 
-              <Button
-                type="button"
-                onClick={() => setShowVenueReviews(!showVenueReviews)}
-                variant="outline"
-                size="sm"
-                className="h-7 text-[11px] font-bold gap-1 rounded-md px-2.5 bg-background border-border text-foreground hover:bg-muted cursor-pointer"
-              >
-                <MessageSquareIcon className="w-3 h-3" />
-                {showVenueReviews ? "Close Wall" : "Read Venue Reviews"}
-              </Button>
-
-              {user && (
-                <Button
-                  type="button"
-                  onClick={() => setShowWriteForm(true)}
-                  variant="outline"
-                  size="sm"
-                  className="h-7 text-[11px] font-bold gap-1 rounded-md px-2.5 bg-primary/5 border-primary/20 text-primary hover:bg-primary/10 cursor-pointer"
-                >
-                  <PenLineIcon className="w-3 h-3" />
-                  {"Write Venue Review"}
-                </Button>
-              )}
+            <div className="min-w-0 flex-1 space-y-2 sm:pt-[4.5rem]">
+              <h1 className="text-2xl font-extrabold tracking-tight text-balance sm:text-4xl">
+                {name}
+              </h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="flex w-fit items-center gap-1 border-emerald-500/20 bg-emerald-500/10 px-3 font-bold text-emerald-700 dark:text-emerald-400">
+                  <StarIcon className="size-3 fill-current" aria-hidden />
+                  {rating}
+                  <span className="font-medium">
+                    ({reviewCount} {reviewCount === 1 ? "review" : "reviews"})
+                  </span>
+                </Badge>
+                {categories && categories.length > 0 ? (
+                  categories.map((category, idx) => (
+                    <Badge
+                      key={idx}
+                      variant="secondary"
+                      className="rounded-full px-3 text-[11px] font-semibold capitalize"
+                    >
+                      {category.toLowerCase()}
+                    </Badge>
+                  ))
+                ) : (
+                  <Badge
+                    variant="outline"
+                    className="rounded-full border-dashed px-3 text-[11px] font-semibold text-muted-foreground"
+                  >
+                    Local provider
+                  </Badge>
+                )}
+              </div>
             </div>
           </div>
 
-          <p className="text-muted-foreground font-medium max-w-2xl leading-relaxed text-sm">
-            {description ||
-              "No description configured yet for this wellness venue."}
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {description || "This provider has not added a description yet."}
           </p>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-1.5">
-            {categories && categories.length > 0 ? (
-              categories.map((category, idx) => (
-                <Badge
-                  key={idx}
-                  variant="secondary"
-                  className="text-[11px] font-semibold px-2.5 rounded-md"
-                >
-                  {category}
-                </Badge>
-              ))
-            ) : (
-              <Badge
-                variant="outline"
-                className="text-[11px] font-semibold px-2.5 text-muted-foreground border-dashed"
-              >
-                {"General Provider"}
-              </Badge>
-            )}
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center gap-3 rounded-2xl bg-muted/50 px-4 py-3">
+              <MapPinIcon className="size-4 shrink-0 text-primary" aria-hidden />
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Where
+                </p>
+                <p className="truncate text-sm font-semibold">{address}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 rounded-2xl bg-muted/50 px-4 py-3">
+              <MailIcon className="size-4 shrink-0 text-primary" aria-hidden />
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Email
+                </p>
+                <p className="truncate text-sm font-semibold">{email}</p>
+              </div>
+            </div>
           </div>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 pt-4 border-t border-border">
-            <div className="flex items-center text-xs font-bold text-muted-foreground">
-              <MapPinIcon className="w-4 h-4 text-primary mr-1.5 shrink-0" />
-              <span className="text-foreground/90 truncate">{address}</span>
-            </div>
-            <div className="flex items-center text-xs font-bold text-muted-foreground">
-              <MailIcon className="w-4 h-4 text-primary mr-1.5 shrink-0" />
-              <span className="text-foreground/90 truncate">{email}</span>
-            </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              onClick={() => setShowVenueReviews(!showVenueReviews)}
+              variant="outline"
+              className="fp-press h-10 cursor-pointer gap-2 rounded-full px-4 text-sm font-semibold"
+            >
+              <MessageSquareIcon className="size-4" aria-hidden />
+              {showVenueReviews ? "Hide reviews" : "Read reviews"}
+            </Button>
+            {user && (
+              <Button
+                type="button"
+                onClick={() => setShowWriteForm(true)}
+                className="fp-press h-10 cursor-pointer gap-2 rounded-full px-4 text-sm font-semibold"
+              >
+                <PenLineIcon className="size-4" aria-hidden />
+                Write a review
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -151,25 +169,24 @@ export function BusinessProfileHeader({
       )}
 
       {showVenueReviews && (
-        <div className="bg-card/40 backdrop-blur-md border border-border/80 rounded-3xl p-6 shadow-lg animate-in fade-in slide-in-from-top-4 duration-200 relative">
-          <div className="flex justify-between items-center mb-4 border-b border-border/40 pb-3">
+        <div className="relative rounded-3xl border border-border bg-card p-5 shadow-sm animate-in fade-in slide-in-from-top-4 duration-200 sm:p-6">
+          <div className="mb-4 flex items-center justify-between border-b border-border/60 pb-3">
             <div>
-              <h3 className="text-lg font-black tracking-tight flex items-center gap-1.5">
-                <StarIcon className="w-4 h-4 text-emerald-500 fill-current" />
-                {"Venue Hospitality Quality Wall"}
+              <h3 className="flex items-center gap-1.5 text-lg font-bold tracking-tight">
+                <StarIcon className="size-4 fill-current text-emerald-500" aria-hidden />
+                What customers say
               </h3>
-              <p className="text-xs text-muted-foreground font-medium">
-                {
-                  "Overall workspace evaluations submitted directly by verified patrons."
-                }
+              <p className="text-xs text-muted-foreground">
+                Reviews from people who booked or bought here.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowVenueReviews(false)}
-              className="p-1.5 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              aria-label="Close reviews"
+              className="cursor-pointer rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <XIcon className="w-4 h-4" />
+              <XIcon className="size-4" />
             </button>
           </div>
 

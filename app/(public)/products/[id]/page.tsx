@@ -11,7 +11,15 @@ import { toast } from "@/lib/toast";
 import { useAppDispatch } from "@/lib/store";
 import { addItemToCart } from "@/lib/features/cartSlice";
 import { Button } from "@/components/ui/button";
-import { Plus, Minus, ShoppingCart, ArrowLeft, Loader2 } from "lucide-react";
+import {
+  EmptyState,
+  LoadingState,
+  PageContainer,
+  PageShell,
+} from "@/components/shell/page";
+import { BackButton } from "@/components/shell/BackButton";
+import { step } from "@/components/landing/styles";
+import { Plus, Minus, ShoppingCart, ArrowLeft, Box } from "lucide-react";
 
 const LOW_STOCK_THRESHOLD = 5;
 const STOCK_POLL_INTERVAL_MS = 15000;
@@ -151,7 +159,7 @@ export default function ProductPage() {
     if (!product || isOutOfStock) return false;
 
     if (hasVariants && !selectedVariant) {
-      toast.error("Please select an option before adding to basket.");
+      toast.error("Please choose an option first.");
       return false;
     }
 
@@ -193,7 +201,7 @@ export default function ProductPage() {
         <span>
           {qty} × {product.name}
           {selectedVariant ? ` (${variantLabel(selectedVariant)})` : ""} added
-          to basket
+          to cart
         </span>
         <div className="flex shrink-0 items-center gap-3">
           <button
@@ -208,7 +216,7 @@ export default function ProductPage() {
             onClick={() => router.push("/cart")}
             className="text-xs font-semibold underline underline-offset-2 opacity-80"
           >
-            View Cart
+            View cart
           </button>
         </div>
       </div>,
@@ -218,200 +226,201 @@ export default function ProductPage() {
     setQty(1);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex flex-col gap-2 items-center justify-center text-muted-foreground font-medium text-sm">
-        <Loader2 className="animate-spin text-primary size-7" />
-        <span>Loading item spec sheets...</span>
-      </div>
-    );
-  }
+  if (loading) return <LoadingState text="Loading product..." />;
 
   if (!product) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center max-w-xs mx-auto px-4 space-y-4">
-        <p className="text-destructive font-medium">
-          The requested wellness item could not be found.
-        </p>
-        <Button
-          onClick={() => router.back()}
-          variant="outline"
-          className="rounded-xl font-semibold w-full"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" /> Go Back
-        </Button>
-      </div>
+      <PageShell>
+        <PageContainer>
+          <EmptyState
+            icon={<Box className="size-6" aria-hidden />}
+            title="We could not find this product"
+            text="It may have been removed, or the link is old."
+            action={
+              <Button
+                onClick={() => router.back()}
+                variant="outline"
+                className="rounded-full"
+              >
+                <ArrowLeft className="mr-2 size-4" /> Go back
+              </Button>
+            }
+          />
+        </PageContainer>
+      </PageShell>
     );
   }
 
+  const stepper =
+    "flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40";
+
   return (
-    <div className="max-w-5xl mx-auto p-6 pt-24 min-h-screen bg-background text-foreground">
-      <div className="flex items-center justify-between mb-8">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer group"
-        >
-          <ArrowLeft className="size-4 group-hover:-translate-x-0.5 transition-transform" />
-          Back to Catalog
-        </button>
-
-        <Link
-          href="/cart"
-          className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary/80 transition-colors"
-        >
-          <ShoppingCart className="size-4" />
-          View Cart
-        </Link>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-10 items-start">
-        <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-border bg-muted shadow-xs max-w-md mx-auto md:mx-0">
-          <Image
-            src={product.image || "/placeholder-product.jpg"}
-            alt={product.name}
-            fill
-            className="object-cover"
-            priority
-          />
+    <PageShell>
+      <PageContainer>
+        <div className="flex items-center justify-between">
+          <BackButton>Back</BackButton>
+          <Link
+            href="/cart"
+            className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+          >
+            <ShoppingCart className="size-4" aria-hidden />
+            View cart
+          </Link>
         </div>
 
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <h1 className="text-3xl font-extrabold tracking-tight leading-tight">
-              {product.name}
-            </h1>
-            <p className="text-2xl font-black text-primary">
-              <PriceTag
-                price={effectivePrice}
-                originalPrice={
-                  selectedVariant?.price != null ? null : product?.originalPrice
-                }
-              />
-            </p>
+        <div className="grid items-start gap-6 md:grid-cols-2 md:gap-10">
+          <div className="fp-pop relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-border bg-muted shadow-sm md:mx-0 md:max-w-none">
+            <Image
+              src={product.image || "/placeholder-product.jpg"}
+              alt={product.name}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+              priority
+            />
           </div>
 
-          {typeof effectiveStock === "number" && (
-            <div>
-              {effectiveStock <= 0 ? (
-                <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-red-500/10 text-red-500">
-                  Out of Stock
-                </span>
-              ) : effectiveStock <= LOW_STOCK_THRESHOLD ? (
-                <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                  Only {effectiveStock} left
-                </span>
-              ) : (
-                <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  In Stock
-                </span>
-              )}
-            </div>
-          )}
-
-          <div className="border-t border-b border-border py-4">
-            <p className="text-sm text-muted-foreground leading-relaxed font-medium">
-              {product.description ||
-                "No product summary details configured by vendor space provider."}
-            </p>
-          </div>
-
-          {hasVariants && (
-            <div className="space-y-2">
-              <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-                Choose an Option
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {product.variants.map((v) => {
-                  const isSelected = v.id === selectedVariantId;
-                  const isSoldOut = v.stock <= 0;
-                  return (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => setSelectedVariantId(v.id)}
-                      disabled={isSoldOut}
-                      className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
-                        isSelected
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-background border-border hover:border-primary/50 text-foreground"
-                      }`}
-                    >
-                      {variantLabel(v)}
-                      {isSoldOut && " (Sold out)"}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {!isOutOfStock && (
-            <div className="space-y-2">
-              <label className="block text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-                Purchase Quantity
-              </label>
-              <div className="flex items-center gap-1 bg-muted/40 w-fit p-1 rounded-xl border border-border">
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="h-9 w-9 flex items-center justify-center border border-border rounded-lg bg-background hover:bg-muted text-foreground transition-colors cursor-pointer"
-                  disabled={qty <= 1}
-                  aria-label="Decrease bundle size"
-                >
-                  <Minus size={14} />
-                </button>
-
-                <span className="w-12 text-center font-bold text-sm text-foreground">
-                  {qty}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setQty((q) =>
-                      typeof effectiveStock === "number"
-                        ? Math.min(effectiveStock, q + 1)
-                        : q + 1,
-                    )
+          <div className="flex flex-col gap-5">
+            <div className="space-y-3">
+              <h1
+                style={step("--d", 1)}
+                className="fp-rise text-3xl font-extrabold leading-tight tracking-tight text-balance sm:text-4xl"
+              >
+                {product.name}
+              </h1>
+              <p
+                style={step("--d", 2)}
+                className="fp-rise text-2xl font-extrabold text-primary"
+              >
+                <PriceTag
+                  price={effectivePrice}
+                  originalPrice={
+                    selectedVariant?.price != null
+                      ? null
+                      : product?.originalPrice
                   }
-                  className="h-9 w-9 flex items-center justify-center border border-border rounded-lg bg-background hover:bg-muted text-foreground transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                  disabled={isAtMaxQty}
-                  aria-label="Increase bundle size"
-                >
-                  <Plus size={14} />
-                </button>
-              </div>
-              {isAtMaxQty && (
-                <p className="text-[11px] font-medium text-muted-foreground">
-                  Max available quantity selected.
-                </p>
-              )}
+                />
+              </p>
+              {typeof effectiveStock === "number" &&
+                (effectiveStock <= 0 ? (
+                  <span className="inline-block rounded-full bg-red-500/10 px-3 py-1 text-xs font-bold text-red-600 dark:text-red-400">
+                    Out of stock
+                  </span>
+                ) : effectiveStock <= LOW_STOCK_THRESHOLD ? (
+                  <span className="inline-block rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-400">
+                    Only {effectiveStock} left
+                  </span>
+                ) : (
+                  <span className="inline-block rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    In stock
+                  </span>
+                ))}
             </div>
-          )}
 
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <Button
-              onClick={handleBuyNow}
-              size="lg"
-              disabled={isOutOfStock || (hasVariants && !selectedVariant)}
-              className="w-full sm:w-auto px-10 py-6 rounded-xl font-bold text-base shadow-md hover:shadow-lg transition-all duration-300 gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isOutOfStock ? "Out of Stock" : "Buy now"}
-            </Button>
-            <Button
-              onClick={handleAddToCart}
-              size="lg"
-              variant="outline"
-              disabled={isOutOfStock || (hasVariants && !selectedVariant)}
-              className="w-full sm:w-auto px-8 py-6 rounded-xl font-bold text-base transition-all duration-300 gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <ShoppingCart className="size-5" />
-              Add to basket
-            </Button>
+            <p className="border-y border-border py-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {product.description ||
+                "The seller has not added a description yet."}
+            </p>
+
+            {hasVariants && (
+              <div className="space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Choose an option
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {product.variants.map((v) => {
+                    const isSelected = v.id === selectedVariantId;
+                    const isSoldOut = v.stock <= 0;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => setSelectedVariantId(v.id)}
+                        disabled={isSoldOut}
+                        aria-pressed={isSelected}
+                        className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                          isSelected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-card text-foreground hover:border-primary/50"
+                        }`}
+                      >
+                        {variantLabel(v)}
+                        {isSoldOut && " (sold out)"}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {!isOutOfStock && (
+              <div className="space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  How many?
+                </p>
+                <div className="flex w-fit items-center gap-2 rounded-full border border-border bg-card p-1">
+                  <button
+                    type="button"
+                    onClick={() => setQty((q) => Math.max(1, q - 1))}
+                    className={stepper}
+                    disabled={qty <= 1}
+                    aria-label="Fewer"
+                  >
+                    <Minus size={14} />
+                  </button>
+                  <span
+                    className="w-10 text-center text-sm font-bold"
+                    aria-live="polite"
+                  >
+                    {qty}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setQty((q) =>
+                        typeof effectiveStock === "number"
+                          ? Math.min(effectiveStock, q + 1)
+                          : q + 1,
+                      )
+                    }
+                    className={stepper}
+                    disabled={isAtMaxQty}
+                    aria-label="More"
+                  >
+                    <Plus size={14} />
+                  </button>
+                </div>
+                {isAtMaxQty && (
+                  <p className="text-xs font-medium text-muted-foreground">
+                    That is all we have in stock.
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+              <Button
+                onClick={handleBuyNow}
+                size="lg"
+                disabled={isOutOfStock || (hasVariants && !selectedVariant)}
+                className="fp-press h-12 w-full cursor-pointer rounded-full text-base font-semibold shadow-sm disabled:cursor-not-allowed sm:w-auto sm:px-10"
+              >
+                {isOutOfStock ? "Out of stock" : "Buy now"}
+              </Button>
+              <Button
+                onClick={handleAddToCart}
+                size="lg"
+                variant="outline"
+                disabled={isOutOfStock || (hasVariants && !selectedVariant)}
+                className="fp-press h-12 w-full cursor-pointer gap-2 rounded-full text-base font-semibold disabled:cursor-not-allowed sm:w-auto sm:px-8"
+              >
+                <ShoppingCart className="size-5" aria-hidden />
+                Add to cart
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }

@@ -4,8 +4,14 @@ import { PromoBanner } from "@/components/explore/PromoBanner";
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeftIcon, ShoppingBagIcon } from "lucide-react";
-import Loading from "@/components/Loading";
+import { ArrowLeftIcon, ConciergeBell, ShoppingBagIcon, Store } from "lucide-react";
+import {
+  BackLink,
+  EmptyState,
+  LoadingState,
+  PageContainer,
+  PageShell,
+} from "@/components/shell/page";
 import { Button } from "@/components/ui/button";
 
 import { ServiceCatalogGrid } from "@/components/ServiceCatalogGrid";
@@ -135,40 +141,39 @@ export default function BusinessProfile() {
     return () => clearInterval(intervalId);
   }, [slug, fetchWorkspaceData]);
 
-  if (loading) return <Loading />;
+  if (loading) return <LoadingState text="Loading this place..." />;
 
   if (!businessInfo) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-background">
-        <div className="space-y-4 max-w-sm">
-          <h2 className="text-2xl font-black tracking-tight">
-            Workspace Not Found
-          </h2>
-          <Button
-            onClick={() => router.push("/explore")}
-            variant="outline"
-            className="rounded-xl w-full"
-          >
-            <ArrowLeftIcon className="mr-2 size-4" /> Return to Explore
-          </Button>
-        </div>
-      </div>
+      <PageShell>
+        <PageContainer>
+          <EmptyState
+            icon={<Store className="size-6" aria-hidden />}
+            title="We could not find this place"
+            text="The link may be old, or the business may have moved."
+            action={
+              <Button
+                onClick={() => router.push("/explore")}
+                variant="outline"
+                className="rounded-full"
+              >
+                <ArrowLeftIcon className="mr-2 size-4" /> See all places
+              </Button>
+            }
+          />
+        </PageContainer>
+      </PageShell>
     );
   }
 
-  return (
-    <div className="relative min-h-screen overflow-hidden pt-6 bg-background text-foreground">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] bg-[linear-gradient(to_right,rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.04)_1px,transparent_1px)]" />
-      </div>
+  const hasBoth = services.length > 0 && products.length > 0;
+  const jump =
+    "fp-press inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-xs font-bold text-foreground transition-colors hover:bg-muted";
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        <button
-          onClick={() => router.push("/explore")}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground mb-6"
-        >
-          <ArrowLeftIcon className="w-4 h-4" /> Back to Providers
-        </button>
+  return (
+    <PageShell>
+      <PageContainer>
+        <BackLink href="/explore">All places</BackLink>
 
         {promotion && (
           <PromoBanner
@@ -192,52 +197,57 @@ export default function BusinessProfile() {
           email={businessInfo.email}
         />
 
-        {/* 💡 FIXED: Layman-friendly fallback displays if services or products collection array evaluates empty */}
-        <div className="space-y-10 sm:space-y-16 mt-8 sm:mt-12">
-          {/* TREATMENT SERVICES RENDERING ROW */}
-          <div className="space-y-6">
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-              Available Treatments & Services
+        {hasBoth && (
+          <nav aria-label="Jump to" className="-mt-4 mb-8 flex gap-2">
+            <a href="#services" className={jump}>
+              <ConciergeBell className="size-3.5 text-primary" aria-hidden />
+              Services ({services.length})
+            </a>
+            <a href="#products" className={jump}>
+              <ShoppingBagIcon className="size-3.5 text-primary" aria-hidden />
+              Products ({products.length})
+            </a>
+          </nav>
+        )}
+
+        <div className="space-y-12 sm:space-y-16">
+          <section id="services" aria-labelledby="services-title" className="scroll-mt-24 space-y-5">
+            <h2
+              id="services-title"
+              className="flex items-center gap-2 text-xl font-extrabold tracking-tight sm:text-2xl"
+            >
+              <ConciergeBell className="size-5 text-primary" aria-hidden />
+              Services
             </h2>
             {services.length > 0 ? (
               <ServiceCatalogGrid services={services} />
             ) : (
-              <div className="text-center py-12 border border-dashed border-border rounded-2xl bg-muted/20 max-w-xl mx-auto space-y-2">
-                <p className="text-sm font-bold text-foreground">
-                  No Services Available
-                </p>
-                <p className="text-xs text-muted-foreground font-medium max-w-xs mx-auto">
-                  {
-                    "This workspace provider has not added any treatments or styling services to their profile grid yet."
-                  }
-                </p>
-              </div>
+              <EmptyState
+                title="No services yet"
+                text="This place has not added any services. Check back soon."
+              />
             )}
-          </div>
+          </section>
 
-          {/* RETAIL PRODUCTS RENDERING ROW */}
-          <div className="space-y-6">
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-2">
-              <ShoppingBagIcon className="w-5 h-5 text-primary" /> Available
+          <section id="products" aria-labelledby="products-title" className="scroll-mt-24 space-y-5">
+            <h2
+              id="products-title"
+              className="flex items-center gap-2 text-xl font-extrabold tracking-tight sm:text-2xl"
+            >
+              <ShoppingBagIcon className="size-5 text-primary" aria-hidden />
               Products
             </h2>
             {products.length > 0 ? (
               <ProductCatalogGrid products={products} />
             ) : (
-              <div className="text-center py-12 border border-dashed border-border rounded-2xl bg-muted/20 max-w-xl mx-auto space-y-2">
-                <p className="text-sm font-bold text-foreground">
-                  No Products Listed
-                </p>
-                <p className="text-xs text-muted-foreground font-medium max-w-xs mx-auto">
-                  {
-                    "This vendor has not made any retail products or items available for customer checkout orders yet."
-                  }
-                </p>
-              </div>
+              <EmptyState
+                title="No products yet"
+                text="This place has not added any products to buy online."
+              />
             )}
-          </div>
+          </section>
         </div>
-      </div>
-    </div>
+      </PageContainer>
+    </PageShell>
   );
 }

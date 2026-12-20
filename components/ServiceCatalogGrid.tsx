@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { BusinessReviewList } from "@/components/BusinessReviewList";
 import { ImageWithFallback } from "@/components/ImageWithFallback";
+import { step } from "@/components/landing/styles";
 
 interface ServiceItem {
   id: string;
@@ -52,10 +53,10 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
       <div className="text-center py-10 border border-dashed border-border rounded-xl bg-muted/30">
         <ConciergeBell className="mx-auto w-8 h-8 text-muted-foreground/40 mb-2" />
         <h3 className="text-sm font-bold text-foreground mb-0.5">
-          No Services Listed Yet
+          No services yet
         </h3>
         <p className="text-xs text-muted-foreground font-medium">
-          This provider has not added any treatments or services yet.
+          This place has not added any services.
         </p>
       </div>
     );
@@ -63,7 +64,7 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-4 items-start">
-      {services.map((service) => {
+      {services.map((service, index) => {
         const isReviewsOpen = !!expandedReviews[service.id];
         const discount =
           typeof service.originalPrice === "number" &&
@@ -85,10 +86,11 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") open();
             }}
-            className="group cursor-pointer rounded-2xl border border-border bg-card p-2.5 sm:p-3 active:scale-[0.99] transition-all duration-150 hover:shadow-md hover:border-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            style={step("--i", index % 4)}
+            className="fp-reveal group cursor-pointer rounded-3xl border border-border bg-card p-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:p-3.5"
           >
             <div className="flex gap-3">
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-muted sm:h-28 sm:w-28">
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-muted sm:h-28 sm:w-28">
                 <ImageWithFallback
                   src={service.image}
                   alt={service.name}
@@ -108,13 +110,12 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
                   {service.name}
                 </h3>
                 <p className="mt-0.5 line-clamp-2 text-xs font-medium leading-snug text-muted-foreground">
-                  {service.description ||
-                    "No description provided for this service."}
+                  {service.description || "Tap to see times and book."}
                 </p>
 
                 <div className="mt-auto flex items-end justify-between gap-2 pt-2">
                   <div className="flex min-w-0 flex-col">
-                    <span className="text-base font-black leading-tight text-foreground">
+                    <span className="text-base font-extrabold leading-tight text-primary">
                       ₦{service.price.toLocaleString()}
                     </span>
                     {discount !== null && (
@@ -136,7 +137,7 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
                       e.stopPropagation();
                       open();
                     }}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-bold text-primary-foreground shadow-sm active:scale-95 transition-transform cursor-pointer"
+                    className="fp-press inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
                   >
                     <CalendarCheck className="h-3.5 w-3.5" />
                     Book
@@ -150,7 +151,7 @@ export function ServiceCatalogGrid({ services }: ServiceCatalogGridProps) {
               onClick={(e) => toggleReviewsExpansion(service.id, e)}
               className="mt-2 flex w-full items-center justify-between border-t border-border/50 pt-1.5 text-[11px] font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
             >
-              <span>Reviews</span>
+              <span>See reviews</span>
               {isReviewsOpen ? (
                 <ChevronUp className="h-3 w-3" />
               ) : (
