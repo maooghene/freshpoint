@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import prisma from "@/lib/prisma";
 import CustomerHistoryLedger from "@/components/orders/CustomerHistoryLedger";
+import { PageContainer, PageHeader, PageShell } from "@/components/shell/page";
 
 export default async function CustomerOrdersHistoryPage() {
   const { userId: clerkId } = await auth();
@@ -73,16 +74,15 @@ export default async function CustomerOrdersHistoryPage() {
   }));
 
   return (
-    <main className="min-h-screen pt-8 pb-16 px-4 max-w-4xl mx-auto space-y-4 bg-background text-foreground transition-colors duration-200">
-      <div className="border-b border-border pb-4">
-        <h1 className="text-3xl font-black tracking-tight">Purchase Ledger</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Review, trace, and monitor your platform order histories and live
-          package tracking metrics.
-        </p>
-      </div>
-
-      <CustomerHistoryLedger initialOrders={structuredOrders} />
-    </main>
+    <PageShell>
+      <PageContainer narrow className="max-w-4xl space-y-6">
+        <PageHeader
+          eyebrow="Orders"
+          title="My orders"
+          description="See what you bought, track delivery and open your receipts."
+        />
+        <CustomerHistoryLedger initialOrders={structuredOrders} />
+      </PageContainer>
+    </PageShell>
   );
 }

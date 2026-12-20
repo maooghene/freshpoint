@@ -2,16 +2,16 @@
 "use client";
 
 import { Suspense } from "react";
-import { Loader2 } from "lucide-react";
+import { LoadingState, PageShell } from "@/components/shell/page";
 import { BookingSuccessContent } from "@/components/booking/BookingSuccessContent";
 
 export default function BookingSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
-          <Loader2 className="animate-spin w-6 h-6 text-primary" />
-        </div>
+        <PageShell>
+          <LoadingState text="Loading..." />
+        </PageShell>
       }
     >
       <BookingSuccessContent />
