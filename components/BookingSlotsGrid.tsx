@@ -3,6 +3,16 @@
 import * as React from "react";
 import { Loader2, CalendarOff, MoonIcon } from "lucide-react";
 
+// Display only: "14:30" -> "2:30 PM". The value sent on is still "14:30".
+function showTime(time24: string): string {
+  const [hourStr, minute] = time24.split(":");
+  const hour = Number(hourStr);
+  if (!Number.isFinite(hour) || minute === undefined) return time24;
+  const ampm = hour >= 12 ? "PM" : "AM";
+  const displayHour = hour % 12 === 0 ? 12 : hour % 12;
+  return `${displayHour}:${minute} ${ampm}`;
+}
+
 interface BookingSlotsGridProps {
   fetchingHours: boolean;
   isSelectedSpecialistOffDuty: boolean;
@@ -22,11 +32,11 @@ export function BookingSlotsGrid({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-extrabold text-lg tracking-tight text-foreground">
-          Available Slots
+          Pick a time
         </h3>
         {calculatedSlots.length > 0 && !isSelectedSpecialistOffDuty && (
-          <span className="text-[10px] font-bold text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
-            {calculatedSlots.length} slots open
+          <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground">
+            {calculatedSlots.length} times open
           </span>
         )}
       </div>
@@ -34,7 +44,7 @@ export function BookingSlotsGrid({
       {fetchingHours ? (
         <div className="flex items-center gap-3 text-xs font-semibold text-muted-foreground p-5 bg-muted/30 dark:bg-muted/20 rounded-2xl border border-dashed border-border">
           <Loader2 className="animate-spin w-4 h-4 text-primary shrink-0" />
-          <span>Syncing provider schedule...</span>
+          <span>Checking open times...</span>
         </div>
       ) : isSelectedSpecialistOffDuty ? (
         /* OFF DUTY NOTICE */
@@ -44,13 +54,12 @@ export function BookingSlotsGrid({
           </div>
           <div className="space-y-1">
             <p className="text-sm font-black text-foreground tracking-tight">
-              Specialist is Off Today
+              Not working today
             </p>
             <p className="text-xs text-muted-foreground font-medium max-w-[240px] leading-relaxed">
-              This professional isn&apos;t available on the selected date.
-              Switch to{" "}
+              This person is not working on this day. Choose{" "}
               <strong className="text-foreground font-bold">
-                Any Professional
+                Anyone available
               </strong>{" "}
               or pick another team member.
             </p>
@@ -64,11 +73,10 @@ export function BookingSlotsGrid({
           </div>
           <div className="space-y-1">
             <p className="text-sm font-black text-foreground tracking-tight">
-              Closed on This Day
+              Closed on this day
             </p>
             <p className="text-xs text-muted-foreground font-medium max-w-[240px] leading-relaxed">
-              This wellness space isn&apos;t open on the selected date. Please
-              pick a different day from the calendar above.
+              This place is not open on this day. Please pick another day.
             </p>
           </div>
         </div>
@@ -80,13 +88,14 @@ export function BookingSlotsGrid({
               key={time}
               type="button"
               onClick={() => setSelectedSlot(time)}
-              className={`p-3 text-center rounded-xl border font-bold text-xs transition-all cursor-pointer ${
+              aria-pressed={selectedSlot === time}
+              className={`fp-press cursor-pointer rounded-full border p-3 text-center text-sm font-semibold transition-all ${
                 selectedSlot === time
-                  ? "border-primary bg-primary text-primary-foreground shadow-md scale-[1.02]"
-                  : "border-border bg-background/60 dark:bg-background/30 hover:border-primary/50 hover:bg-primary/5 dark:hover:bg-primary/10 text-foreground hover:scale-[1.01]"
+                  ? "border-primary bg-primary text-primary-foreground shadow-md"
+                  : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/5"
               }`}
             >
-              {time}
+              {showTime(time)}
             </button>
           ))}
         </div>

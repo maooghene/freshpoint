@@ -7,12 +7,12 @@ interface TotalAmountCardProps {
 
 export function TotalAmountCard({ price }: TotalAmountCardProps) {
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 mb-8 shadow-xs">
+    <div className="mb-6 rounded-3xl border border-border bg-card p-5 shadow-sm">
       <div className="flex justify-between items-center">
         <span className="font-bold text-sm text-muted-foreground uppercase tracking-wider">
-          Total Amount
+          Total to pay
         </span>
-        <span className="font-black text-2xl text-foreground tracking-tight">
+        <span className="font-extrabold text-2xl text-primary tracking-tight">
           ₦{Number(price).toLocaleString()}
         </span>
       </div>

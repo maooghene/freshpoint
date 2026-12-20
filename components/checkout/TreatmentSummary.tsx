@@ -26,16 +26,16 @@ export function TreatmentSummary({
   decodedTime,
 }: TreatmentSummaryProps) {
   return (
-    <div className="border border-border rounded-2xl p-6 mb-6 bg-card shadow-xs">
-      <h2 className="text-lg font-bold mb-6 flex items-center gap-2 tracking-tight">
+    <div className="mb-4 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <h2 className="mb-5 flex items-center gap-2 text-lg font-bold tracking-tight">
         <ClipboardList className="w-5 h-5 text-primary" />
-        Treatment Summary
+        Your booking
       </h2>
 
       <div className="space-y-4">
         <div className="flex justify-between items-start gap-4">
           <span className="text-muted-foreground text-sm font-medium">
-            Provider
+            Place
           </span>
           <span className="font-bold text-foreground text-right tracking-tight">
             {item.business.name}
@@ -53,9 +53,9 @@ export function TreatmentSummary({
 
         <div className="flex justify-between items-center gap-4">
           <span className="text-muted-foreground text-sm font-medium">
-            Price Rate
+            Price
           </span>
-          <span className="font-black text-primary text-lg">
+          <span className="font-extrabold text-primary text-lg">
             ₦{Number(item.price).toLocaleString()}
           </span>
         </div>
@@ -65,7 +65,7 @@ export function TreatmentSummary({
             <span className="text-muted-foreground text-sm font-medium">
               Duration
             </span>
-            <span className="font-semibold text-sm text-foreground bg-muted px-2.5 py-1 rounded-md">
+            <span className="font-semibold text-sm text-foreground bg-muted px-3 py-1 rounded-full">
               {item.duration} mins
             </span>
           </div>
@@ -87,7 +87,7 @@ export function TreatmentSummary({
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-2 text-muted-foreground text-sm font-medium">
               <Clock className="w-4 h-4 text-primary/70" />
-              Time Slot
+              Time
             </div>
             <span className="font-semibold text-sm text-foreground">
               {decodedTime}

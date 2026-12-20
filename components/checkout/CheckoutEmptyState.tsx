@@ -2,21 +2,29 @@
 "use client";
 
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  EmptyState,
+  PageContainer,
+  PageShell,
+} from "@/components/shell/page";
 
 export function CheckoutEmptyState() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-background text-foreground">
-      <p className="text-sm font-medium text-muted-foreground mb-4">
-        Your basket is currently empty.
-      </p>
-      <Button
-        asChild
-        variant="outline"
-        className="rounded-xl font-bold border-border shadow-xs hover:bg-muted/40 transition-colors"
-      >
-        <Link href="/explore">Start Shopping</Link>
-      </Button>
-    </div>
+    <PageShell>
+      <PageContainer>
+        <EmptyState
+          icon={<ShoppingBag className="size-6" aria-hidden />}
+          title="Your cart is empty"
+          text="Add a product first, then come back here to pay."
+          action={
+            <Button asChild className="fp-press h-11 rounded-full px-6 font-semibold">
+              <Link href="/explore">Find products</Link>
+            </Button>
+          }
+        />
+      </PageContainer>
+    </PageShell>
   );
 }

@@ -16,16 +16,18 @@ export function DeliveryMethodToggle({
       <button
         type="button"
         onClick={() => onChange(false)}
-        className={`p-4 rounded-xl border flex flex-col items-center gap-1 cursor-pointer text-sm font-bold transition-all ${!isDelivery ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground"}`}
+        aria-pressed={!isDelivery}
+        className={`fp-press flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border p-4 text-sm font-bold transition-all ${!isDelivery ? "border-primary bg-primary/5 text-primary shadow-sm" : "border-border bg-card text-muted-foreground hover:bg-muted/40"}`}
       >
-        <Store className="w-4 h-4" /> Store Pickup
+        <Store className="size-5" aria-hidden /> I will pick up
       </button>
       <button
         type="button"
         onClick={() => onChange(true)}
-        className={`p-4 rounded-xl border flex flex-col items-center gap-1 cursor-pointer text-sm font-bold transition-all ${isDelivery ? "border-primary bg-primary/5 text-primary" : "border-border text-muted-foreground"}`}
+        aria-pressed={isDelivery}
+        className={`fp-press flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border p-4 text-sm font-bold transition-all ${isDelivery ? "border-primary bg-primary/5 text-primary shadow-sm" : "border-border bg-card text-muted-foreground hover:bg-muted/40"}`}
       >
-        <Truck className="w-4 h-4" /> Home Delivery
+        <Truck className="size-5" aria-hidden /> Deliver to me
       </button>
     </div>
   );

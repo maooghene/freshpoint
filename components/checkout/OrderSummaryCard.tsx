@@ -24,16 +24,16 @@ export function OrderSummaryCard({
   payButton,
 }: OrderSummaryCardProps) {
   function getDisabledMessage(): string {
-    if (calculatingFee) return "Adjusting Surcharge Rates...";
-    if (outsideDeliveryZone) return "Outside Delivery Area — Pickup Only";
-    return "Provide Destination Address to Pay";
+    if (calculatingFee) return "Working out delivery fee...";
+    if (outsideDeliveryZone) return "Too far for delivery. Choose pick up.";
+    return "Add your delivery address to pay";
   }
 
   return (
-    <div className="border border-border rounded-2xl p-4 bg-card space-y-3.5 shadow-sm">
-      <div className="space-y-2 text-xs font-medium text-muted-foreground pb-2 border-b border-dashed border-border">
+    <div className="rounded-3xl border border-border bg-card p-5 space-y-4 shadow-sm">
+      <div className="space-y-2 text-sm font-medium text-muted-foreground pb-3 border-b border-dashed border-border">
         <div className="flex justify-between items-center">
-          <span>Cart Items Subtotal</span>
+          <span>Items</span>
           <span className="text-foreground font-bold">
             {currency}
             {Number(cartSubtotal).toLocaleString()}
@@ -51,7 +51,7 @@ export function OrderSummaryCard({
       </div>
       <div className="flex justify-between items-center text-sm">
         <span className="font-bold text-muted-foreground">
-          Settled Total Amount
+          Total to pay
         </span>
         <span className="font-black text-xl text-primary">
           {currency}
@@ -61,7 +61,7 @@ export function OrderSummaryCard({
       {!canPay ? (
         <Button
           disabled
-          className="w-full py-5 rounded-xl text-xs font-bold opacity-50 bg-muted text-muted-foreground"
+          className="h-12 w-full rounded-full text-sm font-semibold opacity-60 bg-muted text-muted-foreground"
         >
           {getDisabledMessage()}
         </Button>
