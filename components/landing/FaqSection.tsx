@@ -55,7 +55,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "How do I put my business on FreshPoint?",
-    a: "Click Register your business and fill in your details. Our team checks them before your business goes live. Then you add your services and products, set your opening hours and start taking bookings.",
+    a: "Click Register your business and fill in your details. Your business page is created for you. Then you add your services and products, set your opening hours and start taking bookings.",
   },
   {
     q: "How much does it cost to join?",

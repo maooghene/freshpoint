@@ -10,7 +10,7 @@ const STEPS = [
   {
     icon: ClipboardList,
     title: "Register",
-    body: "Tell us your business name, address and what you offer. Our team checks your details before you go live.",
+    body: "Tell us your business name, address and what you offer. It takes a few minutes.",
   },
   {
     icon: PlusCircle,

@@ -10,7 +10,7 @@ import { getSocialProof, type LandingReview, type LandingStats } from "./data";
 const TRUST_POINTS = [
   {
     icon: ShieldCheck,
-    title: "Checked providers",
+    title: "Real local providers",
     body: "We review every business before it shows up on FreshPoint.",
   },
   {
@@ -36,7 +36,7 @@ export function SocialProofView({
   if (stats.providerCount > 0) {
     figures.push({
       value: stats.providerCount.toLocaleString("en-NG"),
-      label: stats.providerCount === 1 ? "checked provider" : "checked providers",
+      label: stats.providerCount === 1 ? "provider on FreshPoint" : "providers on FreshPoint",
     });
   }
   // An average over a handful of ratings says little, so wait for a few more.

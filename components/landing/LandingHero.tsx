@@ -21,7 +21,7 @@ const QUICK_CATEGORIES = [
 ] as const;
 
 const TRUST = [
-  { icon: ShieldCheck, label: "Checked providers" },
+  { icon: ShieldCheck, label: "Real local providers" },
   { icon: Lock, label: "Safe online payment" },
   { icon: CalendarCheck, label: "Easy booking" },
 ] as const;
@@ -170,7 +170,7 @@ export function LandingHero(): React.JSX.Element {
               <span aria-hidden className={CHIP_ICON}>
                 <ShieldCheck className="size-3.5" />
               </span>
-              Checked providers
+              Real local providers
             </p>
           </div>
         </div>
