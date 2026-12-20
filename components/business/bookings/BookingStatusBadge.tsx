@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { BookingStatus } from "./types";
+import { BOOKING_STATUS_LABEL } from "./labels";
 
 interface StatusBadgeProps {
   status: BookingStatus;
@@ -20,10 +21,10 @@ export function BookingStatusBadge({ status }: StatusBadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap text-[10px] font-bold px-2.5 py-0.5 rounded-full ${activeTheme}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold px-2.5 py-1 rounded-full ${activeTheme}`}
     >
-      <span className="text-[8px] leading-none shrink-0">●</span>
-      <span>{status.replace("_", " ")}</span>
+      <span className="size-1.5 rounded-full bg-current shrink-0" />
+      <span>{BOOKING_STATUS_LABEL[status] ?? status}</span>
     </span>
   );
 }

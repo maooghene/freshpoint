@@ -10,17 +10,17 @@ interface ReminderBadgeProps {
 export function BookingReminderBadge({ isReminderSent }: ReminderBadgeProps) {
   if (isReminderSent) {
     return (
-      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 text-[10px] font-mono font-medium mt-1">
-        <MailCheck className="h-3 w-3" />
-        <span>24h Email Sent</span>
+      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600">
+        <MailCheck className="size-3.5" />
+        Reminder sent
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-muted text-muted-foreground border border-border/60 text-[10px] font-mono mt-1">
-      <MailWarning className="h-3 w-3 opacity-60" />
-      <span>Reminder Queued</span>
+    <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+      <MailWarning className="size-3.5 opacity-60" />
+      Reminder not sent yet
     </span>
   );
 }

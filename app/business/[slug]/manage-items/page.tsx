@@ -15,18 +15,16 @@ export default async function ManageItemsPageRoute({ params }: PageProps) {
   }
 
   return (
-    <div className="w-full space-y-6 max-w-7xl mx-auto">
-      {/* 💡 FIXED: Terminology simplified so that any shop owner can understand it instantly */}
-      <div className="flex flex-col gap-1 border-b border-border pb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
+    <div className="w-full space-y-6 max-w-5xl mx-auto pb-24">
+      <div className="flex flex-col gap-1 fp-rise">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
           My{" "}
-          <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Items
+          <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
+            items
           </span>
         </h1>
-        <p className="text-muted-foreground text-sm font-medium">
-          See all your treatments, services, and products available in your shop
-          dashboard list.
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Everything you sell. Hide, edit or delete anything you sell.
         </p>
       </div>
 
