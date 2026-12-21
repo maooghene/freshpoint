@@ -64,7 +64,7 @@ export function AnnouncementsTable({
     if (a.targetType === "ALL") return "Everyone";
     if (a.targetType === "ROLE") return `Role: ${a.targetRole}`;
     if (a.targetType === "BUSINESS")
-      return a.targetBusiness?.name || "Unknown business";
+      return a.targetBusiness?.name || "Unknown shop";
     return a.targetType;
   };
 
@@ -86,12 +86,16 @@ export function AnnouncementsTable({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <span
-                className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${severityStyles[a.severity]}`}
+                className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${severityStyles[a.severity]}`}
               >
-                {a.severity}
+                {a.severity === "INFO"
+                  ? "Info"
+                  : a.severity === "WARNING"
+                    ? "Warning"
+                    : "Urgent"}
               </span>
               {!a.isActive && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-secondary text-muted-foreground">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-secondary text-muted-foreground">
                   Disabled
                 </span>
               )}
@@ -102,9 +106,9 @@ export function AnnouncementsTable({
             <p className="text-muted-foreground text-xs mt-1 line-clamp-2">
               {a.message}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-1">
-              {audienceLabel(a)} · {a._count.dismissals} dismissal
-              {a._count.dismissals === 1 ? "" : "s"} ·{" "}
+            <p className="text-xs text-muted-foreground mt-1">
+              {audienceLabel(a)} · closed by {a._count.dismissals}{" "}
+              {a._count.dismissals === 1 ? "person" : "people"} ·{" "}
               {new Date(a.createdAt).toLocaleDateString("en-NG", {
                 dateStyle: "medium",
               })}
@@ -118,7 +122,7 @@ export function AnnouncementsTable({
               type="button"
               disabled={pendingId === a.id}
               onClick={() => handleToggle(a.id)}
-              className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary/50 transition disabled:opacity-50"
+              className="rounded-full border border-border px-4 h-11 text-sm font-semibold text-foreground hover:bg-secondary/50 transition disabled:opacity-50"
             >
               {a.isActive ? "Disable" : "Enable"}
             </button>
@@ -126,7 +130,7 @@ export function AnnouncementsTable({
               type="button"
               disabled={pendingId === a.id}
               onClick={() => handleDelete(a.id)}
-              className="rounded-lg border border-destructive/30 px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10 transition disabled:opacity-50"
+              className="rounded-full border border-destructive/30 px-4 h-11 text-sm font-semibold text-destructive hover:bg-destructive/10 transition disabled:opacity-50"
             >
               Delete
             </button>

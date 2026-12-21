@@ -41,7 +41,7 @@ export function CreateAnnouncementForm({
         <input
           name="title"
           type="text"
-          className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+          className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
           placeholder="Scheduled maintenance tonight"
         />
         {state.errors?.title && (
@@ -58,7 +58,7 @@ export function CreateAnnouncementForm({
         <textarea
           name="message"
           rows={3}
-          className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+          className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
           placeholder="Platform will be briefly unavailable between 1-2am WAT for scheduled upgrades."
         />
         {state.errors?.message && (
@@ -76,11 +76,11 @@ export function CreateAnnouncementForm({
           <select
             name="severity"
             defaultValue="INFO"
-            className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
           >
-            <option value="INFO">Info (banner)</option>
-            <option value="WARNING">Warning (banner)</option>
-            <option value="CRITICAL">Critical (modal)</option>
+            <option value="INFO">Info (top bar)</option>
+            <option value="WARNING">Warning (top bar)</option>
+            <option value="CRITICAL">Urgent (pop-up)</option>
           </select>
         </div>
 
@@ -91,7 +91,7 @@ export function CreateAnnouncementForm({
           <input
             name="endsAt"
             type="datetime-local"
-            className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
           />
         </div>
       </div>
@@ -106,11 +106,11 @@ export function CreateAnnouncementForm({
           onChange={(e) =>
             setTargetType(e.target.value as "ALL" | "ROLE" | "BUSINESS")
           }
-          className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+          className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
         >
           <option value="ALL">Everyone</option>
           <option value="ROLE">Specific role</option>
-          <option value="BUSINESS">Specific business</option>
+          <option value="BUSINESS">One shop</option>
         </select>
       </div>
 
@@ -121,10 +121,10 @@ export function CreateAnnouncementForm({
           </label>
           <select
             name="targetRole"
-            className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
           >
             <option value="CUSTOMER">Customer</option>
-            <option value="BUSINESS_OWNER">Business Owner</option>
+            <option value="BUSINESS_OWNER">Shop owner</option>
             <option value="STAFF">Staff</option>
             <option value="ADMIN">Admin</option>
           </select>
@@ -143,7 +143,7 @@ export function CreateAnnouncementForm({
           </label>
           <select
             name="targetBusinessId"
-            className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-base sm:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
           >
             {businesses.map((b) => (
               <option key={b.id} value={b.id}>
@@ -170,7 +170,7 @@ export function CreateAnnouncementForm({
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-xl bg-primary text-primary-foreground px-5 py-2.5 text-sm font-bold hover:opacity-90 transition disabled:opacity-50"
+        className="rounded-full bg-primary text-primary-foreground px-6 h-12 text-sm font-bold w-full sm:w-auto hover:opacity-90 transition disabled:opacity-50"
       >
         {isPending ? "Publishing..." : "Publish Announcement"}
       </button>

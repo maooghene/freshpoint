@@ -1,15 +1,6 @@
 // app/admin/audit-log/page.tsx
 import { getAuditLog } from "@/lib/actions/admin-audit";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { PageHeading } from "@/components/business/PageHeading";
 
 export const revalidate = 0;
 
@@ -26,69 +17,43 @@ export default async function AdminAuditLogPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-1 border-b border-border pb-6 min-w-0">
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          Audit Log
-        </h1>
-        <p className="text-muted-foreground text-sm font-medium">
-          Full record of administrative actions taken across the platform.
-        </p>
-      </div>
+      <PageHeading
+        plain="Admin"
+        accent="activity log"
+        description="A record of what admins did on the platform, and when."
+      />
 
-      <Card className="border-border bg-card shadow-sm rounded-2xl">
-        <CardContent className="pt-6">
-          <div className="rounded-xl border border-border overflow-hidden">
-            <Table>
-              <TableHeader className="bg-muted/50">
-                <TableRow>
-                  <TableHead className="text-xs font-semibold">Actor</TableHead>
-                  <TableHead className="text-xs font-semibold">
-                    Action
-                  </TableHead>
-                  <TableHead className="text-xs font-semibold">
-                    Target
-                  </TableHead>
-                  <TableHead className="text-xs font-semibold">When</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {entries.length === 0 ? (
-                  <TableRow>
-                    <TableCell
-                      colSpan={4}
-                      className="text-center text-sm text-muted-foreground h-24"
-                    >
-                      No administrative actions recorded yet.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  entries.map((e) => (
-                    <TableRow key={e.id} className="hover:bg-muted/40">
-                      <TableCell className="text-sm font-semibold text-foreground">
-                        {e.actorName}
-                      </TableCell>
-                      <TableCell>
-                        <Badge
-                          className={`text-xs font-semibold ${actionStyle(e.action)}`}
-                        >
-                          {e.action.replace(/_/g, " ")}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">
-                        {e.targetType} ·{" "}
-                        {e.targetLabel ?? e.targetId.slice(0, 8)}
-                      </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">
-                        {new Date(e.createdAt).toLocaleString("en-NG")}
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
-          </div>
-        </CardContent>
-      </Card>
+      {entries.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">
+          No admin actions yet.
+        </div>
+      ) : (
+        <ul className="grid grid-cols-1 gap-3">
+          {entries.map((e) => (
+            <li
+              key={e.id}
+              className="rounded-3xl border border-border bg-card p-4 shadow-sm"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${actionStyle(e.action)}`}
+                >
+                  {e.action.replace(/_/g, " ")}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {new Date(e.createdAt).toLocaleString("en-NG")}
+                </span>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-foreground">
+                {e.actorName}
+              </p>
+              <p className="truncate text-xs text-muted-foreground">
+                {e.targetType}: {e.targetLabel ?? e.targetId.slice(0, 8)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
