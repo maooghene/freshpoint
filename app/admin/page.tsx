@@ -1,5 +1,6 @@
 // app/admin/page.tsx
 import { getPlatformAnalyticsMetrics } from "@/lib/actions/admin-analytics";
+import { PageHeading } from "@/components/business/PageHeading";
 import AdminStatCard from "@/components/admin/AdminStatCard";
 import AdminPerformanceCharts from "./AdminPerformanceCharts";
 import {
@@ -41,43 +42,40 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-1 border-b border-border pb-6 min-w-0">
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          Platform Overview
-        </h1>
-        <p className="text-muted-foreground text-sm font-medium">
-          Real-time transactional insights and marketplace operations telemetry.
-        </p>
-      </div>
+      <PageHeading
+        plain="Platform"
+        accent="overview"
+        description="How FreshPoint is doing today: money, shops and complaints."
+      />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 w-full min-w-0">
         <AdminStatCard
-          title="Total Marketplace Gross"
+          title="Total money moved"
           value={formatCurrencyCompact(data.totalGrossRevenue)}
           fullValue={formatCurrency(data.totalGrossRevenue)}
-          description="Combined orders & bookings"
+          description="Orders and bookings together"
           icon={<TrendingUp className="w-5 h-5 text-emerald-500" />}
           sparkline={data.revenueSparkline}
         />
         <AdminStatCard
-          title="FreshPoint Net Revenue"
+          title="FreshPoint earnings"
           value={formatCurrencyCompact(data.platformCommissionsGross)}
           fullValue={formatCurrency(data.platformCommissionsGross)}
-          description="Net platform commission"
+          description="Commission after costs"
           icon={<CheckCircle2 className="w-5 h-5 text-primary" />}
           sparkline={data.revenueSparkline}
         />
         <AdminStatCard
-          title="Active Vendor Footprint"
+          title="Shops on FreshPoint"
           value={data.totalBusinesses}
-          description={`${data.pendingBusinesses} awaiting verification`}
+          description={`${data.pendingBusinesses} waiting for approval`}
           icon={<Store className="w-5 h-5 text-sky-500" />}
           sparkline={data.vendorSparkline}
         />
         <AdminStatCard
-          title="Open Complaints"
+          title="Open complaints"
           value={data.activeComplaintsCount}
-          description="Requires immediate action"
+          description="Needs your attention"
           icon={<AlertCircle className="w-5 h-5 text-rose-500" />}
           sparkline={data.complaintsSparkline}
         />
@@ -86,13 +84,13 @@ export default async function AdminDashboardPage() {
       <AdminPerformanceCharts data={data.chartData} />
 
       <div className="grid gap-5 lg:grid-cols-7">
-        <Card className="lg:col-span-4 border-border bg-card shadow-sm rounded-2xl">
+        <Card className="lg:col-span-4 border-border bg-card shadow-sm rounded-3xl">
           <CardHeader>
             <CardTitle className="text-lg font-bold tracking-tight">
-              Channel Split Summary
+              Where the money comes from
             </CardTitle>
             <CardDescription>
-              Comparative data across storefront segments.
+              Orders compared with bookings.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -100,7 +98,7 @@ export default async function AdminDashboardPage() {
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2 font-medium">
                   <ShoppingBag className="h-4 w-4 text-primary" />
-                  Product Sales & Deliveries
+                  Product orders and delivery
                 </div>
                 <span className="font-semibold">
                   {formatCurrency(data.aggregateOrderGross)}
@@ -115,8 +113,8 @@ export default async function AdminDashboardPage() {
                 />
               </div>
               <p className="text-xs text-muted-foreground">
-                Includes {formatCurrency(data.aggregateDeliveryGross)} delivery
-                surcharge revenues.
+                Includes {formatCurrency(data.aggregateDeliveryGross)} from
+                delivery fees.
               </p>
             </div>
 
@@ -124,7 +122,7 @@ export default async function AdminDashboardPage() {
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2 font-medium">
                   <CalendarDays className="h-4 w-4 text-sky-500" />
-                  Service Bookings
+                  Service bookings
                 </div>
                 <span className="font-semibold">
                   {formatCurrency(data.aggregateBookingGross)}
@@ -139,27 +137,27 @@ export default async function AdminDashboardPage() {
                 />
               </div>
               <p className="text-xs text-muted-foreground">
-                {data.totalVolumeCount} total transactions across the platform.
+                {data.totalVolumeCount} payments in total.
               </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3 border-border bg-card shadow-sm rounded-2xl">
+        <Card className="lg:col-span-3 border-border bg-card shadow-sm rounded-3xl">
           <CardHeader>
             <CardTitle className="text-lg font-bold tracking-tight">
-              App Server Status
+              App health
             </CardTitle>
             <CardDescription>
-              Check if everything is working fine behind the scenes.
+              Is everything working well behind the scenes?
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="rounded-xl border border-border p-4 bg-muted/30 space-y-3">
               {[
-                ["Database Sync Connection", "Working"],
-                ["User Login Security Gate", "Safe"],
-                ["Main Database Storage Pool", "Connected"],
+                ["Database", "Working"],
+                ["Sign-in security", "Safe"],
+                ["Data storage", "Connected"],
               ].map(([label, status]) => (
                 <div
                   key={label}
