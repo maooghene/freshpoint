@@ -31,7 +31,7 @@ export default async function AdminBusinessDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="space-y-8 p-6 max-w-7xl mx-auto text-foreground">
+    <div className="space-y-8 max-w-7xl mx-auto text-foreground">
       {/* Visual Anchor Context Entry Link */}
       <div>
         <Link
@@ -39,19 +39,18 @@ export default async function AdminBusinessDetailPage({ params }: PageProps) {
           className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors group cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4 transform group-hover:-translate-x-1 transition-transform" />
-          <span>Back to Verification Management</span>
+          <span>Back to shops</span>
         </Link>
       </div>
 
       {/* Header View */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-border pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
             {business.name}
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            Manage operational capabilities, logistical parameters, and risk
-            profile.
+            Approve this shop, change its delivery prices or freeze its payouts.
           </p>
         </div>
         <ImpersonateTriggerButton businessId={business.id} />
@@ -63,18 +62,14 @@ export default async function AdminBusinessDetailPage({ params }: PageProps) {
       </div>
 
       {/* Flat Metadata Rows Matrix */}
-      <div className="bg-card rounded-2xl border border-border p-6 shadow-xs">
-        <h2 className="text-xl font-bold mb-4 text-foreground">
-          Core Structural Overview
-        </h2>
+      <div className="bg-card rounded-3xl border border-border p-5 sm:p-6 shadow-sm">
+        <h2 className="text-xl font-bold mb-4 text-foreground">Shop details</h2>
         <div className="divide-y divide-border text-sm">
           <div className="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
-            <span className="font-semibold text-foreground">
-              Verification Profile Status
-            </span>
+            <span className="font-semibold text-foreground">Approval</span>
             <span className="md:col-span-2">
               <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase ${
+                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${
                   business.status === "approved"
                     ? "bg-primary/10 text-primary"
                     : "bg-accent/10 text-accent"
@@ -86,26 +81,22 @@ export default async function AdminBusinessDetailPage({ params }: PageProps) {
           </div>
 
           <div className="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
-            <span className="font-semibold text-foreground">
-              Payout Liquidity Status
-            </span>
+            <span className="font-semibold text-foreground">Payouts</span>
             <span className="md:col-span-2">
               <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase ${
+                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
                   business.isPayoutFrozen
                     ? "bg-destructive/10 text-destructive"
                     : "bg-primary/10 text-primary"
                 }`}
               >
-                {business.isPayoutFrozen ? "Frozen" : "Liquid / Active"}
+                {business.isPayoutFrozen ? "Frozen" : "Working"}
               </span>
             </span>
           </div>
 
           <div className="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
-            <span className="font-semibold text-foreground">
-              Primary Platform Owner
-            </span>
+            <span className="font-semibold text-foreground">Owner</span>
             <span className="md:col-span-2">
               <Link
                 href={`/admin/users/${business.owner.id}`}
@@ -119,27 +110,23 @@ export default async function AdminBusinessDetailPage({ params }: PageProps) {
 
           <div className="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
             <span className="font-semibold text-foreground">
-              Logistical Fees Matrix
+              Delivery prices
             </span>
             <span className="md:col-span-2 text-foreground">
-              Base: {compactCurrency(business.baseDeliveryFee)} • Per Km:{" "}
-              {compactCurrency(business.deliveryFeePerKm)}
+              Starts at {compactCurrency(business.baseDeliveryFee)}, then{" "}
+              {compactCurrency(business.deliveryFeePerKm)} per km
             </span>
           </div>
 
           <div className="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
-            <span className="font-semibold text-foreground">
-              Contact Identifiers
-            </span>
+            <span className="font-semibold text-foreground">Contact</span>
             <span className="md:col-span-2 text-muted-foreground">
               {business.email} | {business.phone}
             </span>
           </div>
 
           <div className="py-4 grid grid-cols-1 md:grid-cols-3 gap-2">
-            <span className="font-semibold text-foreground">
-              Physical Location Hub
-            </span>
+            <span className="font-semibold text-foreground">Address</span>
             <span className="md:col-span-2 text-muted-foreground">
               {business.address}
             </span>

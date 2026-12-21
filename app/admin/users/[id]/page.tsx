@@ -30,13 +30,13 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
       <div>
         <Link
           href="/admin/users"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground mb-4"
+          className="inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground mb-2"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to Customers
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to customers
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
               {user.firstName} {user.lastName}
             </h1>
             <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-muted-foreground">
@@ -59,16 +59,16 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
       </div>
 
       {/* Owned businesses */}
-      <Card className="border-border bg-card shadow-sm rounded-2xl">
+      <Card className="border-border bg-card shadow-sm rounded-3xl">
         <CardHeader>
-          <CardTitle className="text-base font-bold">
-            Owned Businesses
+          <CardTitle className="text-lg font-extrabold">
+            Shops they own
           </CardTitle>
         </CardHeader>
         <CardContent>
           {user.businesses.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No businesses owned.
+              They do not own a shop.
             </p>
           ) : (
             <div className="space-y-2">
@@ -95,7 +95,7 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
                     </Badge>
                     {b.isPayoutFrozen && (
                       <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 text-xs">
-                        Payout Frozen
+                        Payouts frozen
                       </Badge>
                     )}
                   </div>
@@ -108,10 +108,10 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Bookings */}
-        <Card className="border-border bg-card shadow-sm rounded-2xl">
+        <Card className="border-border bg-card shadow-sm rounded-3xl">
           <CardHeader>
-            <CardTitle className="text-base font-bold">
-              Recent Bookings ({user.bookings.length})
+            <CardTitle className="text-lg font-extrabold">
+              Recent bookings ({user.bookings.length})
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -142,10 +142,10 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
         </Card>
 
         {/* Orders */}
-        <Card className="border-border bg-card shadow-sm rounded-2xl">
+        <Card className="border-border bg-card shadow-sm rounded-3xl">
           <CardHeader>
-            <CardTitle className="text-base font-bold">
-              Recent Orders ({user.orders.length})
+            <CardTitle className="text-lg font-extrabold">
+              Recent orders ({user.orders.length})
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -176,17 +176,15 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
       </div>
 
       {/* Complaints */}
-      <Card className="border-border bg-card shadow-sm rounded-2xl">
+      <Card className="border-border bg-card shadow-sm rounded-3xl">
         <CardHeader>
-          <CardTitle className="text-base font-bold">
-            Complaints Filed ({user.complaints.length})
+          <CardTitle className="text-lg font-extrabold">
+            Complaints sent ({user.complaints.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {user.complaints.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No complaints filed.
-            </p>
+            <p className="text-sm text-muted-foreground">No complaints.</p>
           ) : (
             user.complaints.map((c) => (
               <div
@@ -204,22 +202,20 @@ export default async function AdminUserDetailPage({ params }: PageProps) {
       </Card>
 
       {/* Audit trail for this user */}
-      <Card className="border-border bg-card shadow-sm rounded-2xl">
+      <Card className="border-border bg-card shadow-sm rounded-3xl">
         <CardHeader>
-          <CardTitle className="text-base font-bold">
-            Admin Action History
+          <CardTitle className="text-lg font-extrabold">
+            What admins did on this account
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {auditEntries.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No administrative actions recorded for this account.
-            </p>
+            <p className="text-sm text-muted-foreground">Nothing yet.</p>
           ) : (
             auditEntries.map((e) => (
               <div
                 key={e.id}
-                className="flex items-center justify-between text-xs border-b border-border/60 pb-2 last:border-0"
+                className="flex items-center justify-between gap-3 text-xs border-b border-border/60 pb-2 last:border-0"
               >
                 <span className="text-foreground">
                   <span className="font-semibold">{e.actorName}</span>{" "}

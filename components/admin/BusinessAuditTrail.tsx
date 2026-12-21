@@ -7,15 +7,13 @@ interface AuditProps {
 
 export function BusinessAuditTrail({ logs }: AuditProps) {
   return (
-    <div className="bg-card rounded-2xl border border-border p-6">
-      <h3 className="text-lg font-bold mb-4 text-foreground">
-        Vendor Operational Audit History
+    <div className="bg-card rounded-3xl border border-border p-5 sm:p-6 shadow-sm">
+      <h3 className="text-lg font-extrabold mb-4 text-foreground">
+        What admins did on this shop
       </h3>
       <div className="divide-y divide-border text-sm">
         {logs.length === 0 ? (
-          <p className="text-muted-foreground py-4 text-center">
-            No system logs registered under Vendor target profile.
-          </p>
+          <p className="text-muted-foreground py-4 text-center">Nothing yet.</p>
         ) : (
           logs.map((log) => (
             <div
@@ -25,7 +23,7 @@ export function BusinessAuditTrail({ logs }: AuditProps) {
               <div>
                 <p className="font-medium text-foreground">{log.action}</p>
                 <p className="text-xs text-muted-foreground">
-                  Authorized Actor:{" "}
+                  Done by{" "}
                   <span className="font-semibold text-foreground">
                     {log.actorName}
                   </span>

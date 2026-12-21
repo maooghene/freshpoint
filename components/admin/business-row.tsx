@@ -177,9 +177,7 @@ export function BusinessRow({ business }: BusinessRowProps) {
               }`}
             >
               <Coins className="h-4 w-4" />
-              <span>
-                {isFrozen ? "Unfreeze payouts" : "Freeze payouts"}
-              </span>
+              <span>{isFrozen ? "Unfreeze payouts" : "Freeze payouts"}</span>
             </DropdownMenuItem>
 
             {localStatus !== "suspended" && (
@@ -207,18 +205,28 @@ export function BusinessRow({ business }: BusinessRowProps) {
 
       <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4 text-sm sm:grid-cols-3">
         <div className="min-w-0">
-          <dt className="text-xs font-semibold text-muted-foreground">Contact</dt>
-          <dd className="mt-0.5 truncate font-medium text-foreground">{business.email}</dd>
-          <dd className="truncate text-xs text-muted-foreground">{business.phone}</dd>
+          <dt className="text-xs font-semibold text-muted-foreground">
+            Contact
+          </dt>
+          <dd className="mt-0.5 truncate font-medium text-foreground">
+            {business.email}
+          </dd>
+          <dd className="truncate text-xs text-muted-foreground">
+            {business.phone}
+          </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-xs font-semibold text-muted-foreground">Delivery price</dt>
+          <dt className="text-xs font-semibold text-muted-foreground">
+            Delivery price
+          </dt>
           <dd className="mt-0.5 font-medium text-foreground">
             ₦{business.baseDeliveryFee} + ₦{business.deliveryFeePerKm}/km
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-xs font-semibold text-muted-foreground">Joined</dt>
+          <dt className="text-xs font-semibold text-muted-foreground">
+            Joined
+          </dt>
           <dd className="mt-0.5 font-medium text-foreground">
             {new Date(business.createdAt).toLocaleDateString("en-NG")}
           </dd>

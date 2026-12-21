@@ -17,9 +17,9 @@ export function BusinessRecentOrders({ orders, totalCount }: OrdersProps) {
   };
 
   return (
-    <div className="bg-card rounded-2xl border border-border p-6">
-      <h3 className="text-lg font-bold mb-4 text-foreground">
-        Recent Product Orders ({totalCount})
+    <div className="bg-card rounded-3xl border border-border p-5 sm:p-6 shadow-sm">
+      <h3 className="text-lg font-extrabold mb-4 text-foreground">
+        Recent orders ({totalCount})
       </h3>
       <div className="divide-y divide-border text-sm">
         {orders.length === 0 ? (
