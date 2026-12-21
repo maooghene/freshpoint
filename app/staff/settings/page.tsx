@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/business/PageHeading";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
@@ -41,16 +42,12 @@ export default async function StaffSettingsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-black tracking-tight text-foreground uppercase">
-          Workspace Settings
-        </h1>
-        <p className="text-xs text-muted-foreground mt-1">
-          Manage your independent workforce credentials, communication routes,
-          and security visibility presets.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-2xl space-y-6 pb-12">
+      <PageHeading
+        plain="My"
+        accent="settings"
+        description="Your name, role and contact details."
+      />
 
       <PersonalSettingsForm staff={staffProfile} />
     </div>
