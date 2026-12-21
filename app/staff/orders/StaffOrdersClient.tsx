@@ -9,6 +9,14 @@ import {
   Loader2,
 } from "lucide-react";
 
+const STATUS_LABEL: Record<string, string> = {
+  PENDING: "New",
+  PROCESSING: "Preparing",
+  SHIPPED: "On the way",
+  DELIVERED: "Delivered",
+  CANCELLED: "Cancelled",
+};
+
 interface UserPayload {
   firstName: string | null;
   lastName: string | null;
@@ -59,7 +67,7 @@ export function StaffOrdersClient({ initialOrders }: StaffOrdersClientProps) {
     } catch (error) {
       console.error("Order workflow transition failure node error:", error);
       toast.error(
-        "Error handling pipeline change action request verification mismatch.",
+        "We could not change this order. Please try again.",
       );
     } finally {
       setUpdatingId(null);
@@ -95,32 +103,32 @@ export function StaffOrdersClient({ initialOrders }: StaffOrdersClientProps) {
 
   return (
     <div className="space-y-6 w-full min-w-0">
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border border-border/80 bg-card p-4 rounded-2xl shadow-3xs">
-        <div className="relative flex items-center bg-background border border-border rounded-xl px-3 py-2 w-full sm:flex-1 max-w-md shadow-inner">
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between border border-border bg-card p-3 rounded-3xl shadow-sm">
+        <div className="relative flex h-12 items-center bg-background border border-border rounded-full px-4 w-full sm:flex-1 max-w-md focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
           <Search className="h-4 w-4 text-muted-foreground mr-2 shrink-0" />
           <input
             type="text"
-            placeholder="Search order references or buyer profiles..."
+            placeholder="Search customers"
             value={search}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
               setSearch(e.target.value)
             }
-            className="bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none w-full min-w-0"
+            className="bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none w-full min-w-0"
           />
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 justify-end">
+        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
           <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
           <select
             value={statusFilter}
             onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
               setStatusFilter(e.target.value)
             }
-            className="rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-bold text-foreground outline-none focus:border-primary shadow-3xs"
+            className="h-12 w-full sm:w-auto rounded-full border border-border bg-background px-4 text-base sm:text-sm font-semibold text-foreground outline-none focus:border-primary"
           >
-            <option value="ALL">{"All Orders Pipeline"}</option>
-            <option value="PENDING">{"Pending"}</option>
-            <option value="PROCESSING">{"Processing"}</option>
+            <option value="ALL">{"All orders"}</option>
+            <option value="PENDING">{"New"}</option>
+            <option value="PROCESSING">{"Preparing"}</option>
             <option value="DELIVERED">{"Delivered"}</option>
             <option value="CANCELLED">{"Cancelled"}</option>
           </select>
@@ -128,101 +136,87 @@ export function StaffOrdersClient({ initialOrders }: StaffOrdersClientProps) {
       </div>
 
       {filteredOrders.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-border rounded-2xl bg-card/50">
+        <div className="fp-pop rounded-3xl border border-dashed border-primary/20 bg-primary/5 py-14 text-center">
           <PackageSearch className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
           <p className="text-sm font-semibold text-muted-foreground">
             {
-              "No matching facility orders logged under this location block yet."
+              "No orders found."
             }
           </p>
         </div>
       ) : (
-        <div className="border border-border rounded-2xl bg-card overflow-hidden w-full min-w-0 shadow-2xs">
-          <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left border-collapse text-xs md:text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/40 font-bold text-muted-foreground text-[10px] uppercase tracking-wider select-none">
-                  <th className="p-4">{"Order Code"}</th>
-                  <th className="p-4">{"Purchaser Profile"}</th>
-                  <th className="p-4">{"Fulfillment Phase"}</th>
-                  <th className="p-4">{"Action Controls"}</th>
-                  <th className="p-4">{"Logged Date"}</th>
-                  <th className="p-4 text-right">{"Transaction Value"}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/60">
-                {filteredOrders.map((order) => {
-                  // 🎯 DYNAMIC RECEIPT GENERATION LAYER: Adopt receipt string tracking configurations smoothly
-                  const trackingCode =
-                    order.receiptCode ||
-                    `FP-${order.id.slice(-6).toUpperCase()}`;
+        <ul className="grid w-full min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {filteredOrders.map((order, i) => {
+            const trackingCode =
+              order.receiptCode || `FP-${order.id.slice(-6).toUpperCase()}`;
+            const buyer = order.user?.firstName
+              ? `${order.user.firstName} ${order.user.lastName || ""}`.trim()
+              : "Walk-in customer";
 
-                  return (
-                    <tr
-                      key={order.id}
-                      className="hover:bg-muted/30 transition-colors group"
+            return (
+              <li
+                key={order.id}
+                className="fp-reveal min-w-0 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5"
+                style={{ ["--i" as string]: Math.min(i, 8) }}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-base font-bold text-foreground">
+                      {buyer}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {trackingCode} ·{" "}
+                      {new Date(order.createdAt).toLocaleDateString("en-NG", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-base font-black text-primary">
+                    {"₦"}
+                    {(order.totalAmount || 0).toLocaleString()}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold ${
+                      order.status === "DELIVERED"
+                        ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
+                        : order.status === "PROCESSING"
+                          ? "border-blue-500/20 bg-blue-500/10 text-blue-600"
+                          : order.status === "CANCELLED"
+                            ? "border-red-500/20 bg-red-500/10 text-red-600"
+                            : "border-zinc-500/20 bg-zinc-500/10 text-zinc-600"
+                    }`}
+                  >
+                    {STATUS_LABEL[order.status] ?? order.status}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <select
+                      disabled={updatingId === order.id}
+                      value={order.status}
+                      onChange={(e) =>
+                        handleStatusUpdate(order.id, e.target.value)
+                      }
+                      aria-label="Change order status"
+                      className="h-11 rounded-full border border-border bg-background px-4 text-base font-semibold text-foreground outline-none disabled:opacity-50 sm:text-sm"
                     >
-                      <td className="p-4 font-mono text-[11px] font-black text-primary tracking-wider whitespace-nowrap">
-                        {trackingCode}
-                      </td>
-                      <td className="p-4 font-semibold text-foreground">
-                        {order.user?.firstName
-                          ? `${order.user.firstName} ${order.user.lastName || ""}`
-                          : "Walk-in Client"}
-                      </td>
-                      <td className="p-4 whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                            order.status === "DELIVERED"
-                              ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
-                              : order.status === "PROCESSING"
-                                ? "bg-blue-500/10 text-blue-600 border-blue-500/20"
-                                : order.status === "CANCELLED"
-                                  ? "bg-red-500/10 text-red-600 border-red-500/20"
-                                  : "bg-zinc-500/10 text-zinc-600 border-zinc-500/20"
-                          }`}
-                        >
-                          {order.status}
-                        </span>
-                      </td>
-                      <td className="p-4 whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <select
-                            disabled={updatingId === order.id}
-                            value={order.status}
-                            onChange={(e) =>
-                              handleStatusUpdate(order.id, e.target.value)
-                            }
-                            className="rounded-lg border border-border bg-background px-2 py-1 text-[11px] font-semibold text-foreground outline-none disabled:opacity-50"
-                          >
-                            <option value="PENDING">Pending</option>
-                            <option value="PROCESSING">Processing</option>
-                            <option value="DELIVERED">Delivered</option>
-                            <option value="CANCELLED">Cancelled</option>
-                          </select>
-                          {updatingId === order.id && (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
-                          )}
-                        </div>
-                      </td>
-                      <td className="p-4 text-muted-foreground text-xs font-medium whitespace-nowrap">
-                        {new Date(order.createdAt).toLocaleDateString("en-NG", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </td>
-                      <td className="p-4 text-right font-bold text-foreground font-mono tabular-nums min-w-[100px]">
-                        {"₦"}
-                        {(order.totalAmount || 0).toLocaleString()}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                      <option value="PENDING">New</option>
+                      <option value="PROCESSING">Preparing</option>
+                      <option value="DELIVERED">Delivered</option>
+                      <option value="CANCELLED">Cancelled</option>
+                    </select>
+                    {updatingId === order.id && (
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );
