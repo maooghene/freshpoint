@@ -24,10 +24,10 @@ export default function AdminStatCard({
   const gradientId = `spark-${title.replace(/\s+/g, "")}`;
 
   return (
-    <div className="p-6 border border-border bg-card text-card-foreground rounded-2xl shadow-sm transition-all hover:shadow-md w-full min-w-0 flex flex-col justify-between h-full group">
+    <div className="p-5 border border-border bg-card text-card-foreground rounded-3xl shadow-sm fp-rise transition-all hover:shadow-md w-full min-w-0 flex flex-col justify-between h-full group">
       <div className="flex justify-between items-start gap-4 w-full min-w-0">
         <div className="space-y-1.5 min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground break-words leading-relaxed">
+          <p className="text-xs font-bold text-muted-foreground break-words leading-relaxed">
             {title}
           </p>
           <h2

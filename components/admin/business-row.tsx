@@ -8,7 +8,6 @@ import {
   toggleVendorPayoutFreezeAction,
   VendorDetails,
 } from "@/lib/actions/admin-vendors";
-import { TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -87,68 +86,55 @@ export function BusinessRow({ business }: BusinessRowProps) {
     }
   };
 
+  const statusLabel =
+    localStatus === "approved"
+      ? "Approved"
+      : localStatus === "suspended"
+        ? "Suspended"
+        : "Waiting";
+
   return (
-    <TableRow
-      className={`border-b border-border hover:bg-muted/40 transition-colors ${isPending ? "opacity-60 pointer-events-none" : ""}`}
+    <li
+      className={`rounded-3xl border border-border bg-card p-4 sm:p-5 shadow-sm transition-colors hover:border-primary/30 ${isPending ? "opacity-60 pointer-events-none" : ""}`}
     >
-      <TableCell className="font-semibold text-foreground">
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Linked title for full administrative drill-down view */}
-          <Link
-            href={`/admin/businesses/${business.id}`}
-            className="hover:underline text-primary font-bold inline-flex items-center gap-1 group"
-          >
-            {business.name}
-            <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-          </Link>
-
-          {/* CASCADING CHECK: If the owner's customer profile is banned, display flag status immediately */}
-          {business.owner?.isBanned && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-600 text-white uppercase tracking-tight">
-              Owner Account Banned
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={`/admin/businesses/${business.id}`}
+              className="truncate text-base font-extrabold text-primary hover:underline"
+            >
+              {business.name}
+            </Link>
+            <span
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${getStatusStyle(localStatus)}`}
+            >
+              {statusLabel}
             </span>
-          )}
-
-          {isFrozen && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-500/10 text-rose-600 border border-rose-500/20 uppercase tracking-tight">
-              <Lock className="h-2.5 w-2.5" /> Payout Frozen
-            </span>
-          )}
+          </div>
+          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+            /{business.slug}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {business.owner?.isBanned && (
+              <span className="inline-flex items-center rounded-full bg-rose-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                Owner is banned
+              </span>
+            )}
+            {isFrozen && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/20 bg-rose-500/10 px-2.5 py-0.5 text-xs font-bold text-rose-600">
+                <Lock className="size-3" /> Payouts frozen
+              </span>
+            )}
+          </div>
         </div>
-        <div className="text-xs font-normal text-muted-foreground mt-0.5">
-          /{business.slug}
-        </div>
-      </TableCell>
-      <TableCell className="text-foreground">
-        {business.email}
-        <div className="text-xs text-muted-foreground mt-0.5">
-          {business.phone}
-        </div>
-      </TableCell>
-      <TableCell>
-        <span
-          className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${getStatusStyle(localStatus)}`}
-        >
-          {localStatus === "approved" && "Approved"}
-          {localStatus === "suspended" && "Suspended"}
-          {localStatus !== "approved" &&
-            localStatus !== "suspended" &&
-            "Pending"}
-        </span>
-      </TableCell>
-      <TableCell className="text-sm font-medium text-foreground">
-        ₦{business.baseDeliveryFee} Base / ₦{business.deliveryFeePerKm}/km
-      </TableCell>
-      <TableCell className="text-xs text-muted-foreground">
-        {new Date(business.createdAt).toLocaleDateString("en-NG")}
-      </TableCell>
-      <TableCell className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 hover:bg-muted cursor-pointer"
+              aria-label="Shop actions"
+              className="size-11 rounded-full hover:bg-muted cursor-pointer"
             >
               <MoreHorizontal className="h-4 w-4 text-foreground" />
             </Button>
@@ -168,7 +154,7 @@ export function BusinessRow({ business }: BusinessRowProps) {
                 className="w-full flex items-center gap-2 cursor-pointer font-semibold text-xs py-2 hover:bg-muted"
               >
                 <ExternalLink className="h-4 w-4" />
-                <span>View Full Details</span>
+                <span>See full details</span>
               </Link>
             </DropdownMenuItem>
 
@@ -178,7 +164,7 @@ export function BusinessRow({ business }: BusinessRowProps) {
                 className="text-primary hover:bg-muted gap-2 cursor-pointer font-semibold text-xs py-2"
               >
                 <ShieldCheck className="h-4 w-4" />
-                <span>Approve Store</span>
+                <span>Approve shop</span>
               </DropdownMenuItem>
             )}
 
@@ -192,7 +178,7 @@ export function BusinessRow({ business }: BusinessRowProps) {
             >
               <Coins className="h-4 w-4" />
               <span>
-                {isFrozen ? "Unfreeze Store Payouts" : "Freeze Store Payouts"}
+                {isFrozen ? "Unfreeze payouts" : "Freeze payouts"}
               </span>
             </DropdownMenuItem>
 
@@ -202,7 +188,7 @@ export function BusinessRow({ business }: BusinessRowProps) {
                 className="text-destructive hover:bg-destructive/10 gap-2 cursor-pointer font-semibold text-xs py-2"
               >
                 <AlertOctagon className="h-4 w-4" />
-                <span>Suspend Store</span>
+                <span>Suspend shop</span>
               </DropdownMenuItem>
             )}
 
@@ -212,12 +198,32 @@ export function BusinessRow({ business }: BusinessRowProps) {
                 className="text-accent hover:bg-muted gap-2 cursor-pointer font-semibold text-xs py-2"
               >
                 <RefreshCw className="h-4 w-4" />
-                <span>Reset to Waiting</span>
+                <span>Set back to waiting</span>
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
         </DropdownMenu>
-      </TableCell>
-    </TableRow>
+      </div>
+
+      <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4 text-sm sm:grid-cols-3">
+        <div className="min-w-0">
+          <dt className="text-xs font-semibold text-muted-foreground">Contact</dt>
+          <dd className="mt-0.5 truncate font-medium text-foreground">{business.email}</dd>
+          <dd className="truncate text-xs text-muted-foreground">{business.phone}</dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="text-xs font-semibold text-muted-foreground">Delivery price</dt>
+          <dd className="mt-0.5 font-medium text-foreground">
+            ₦{business.baseDeliveryFee} + ₦{business.deliveryFeePerKm}/km
+          </dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="text-xs font-semibold text-muted-foreground">Joined</dt>
+          <dd className="mt-0.5 font-medium text-foreground">
+            {new Date(business.createdAt).toLocaleDateString("en-NG")}
+          </dd>
+        </div>
+      </dl>
+    </li>
   );
 }

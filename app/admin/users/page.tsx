@@ -1,5 +1,6 @@
 // app/admin/users/page.tsx
 import { searchPlatformUsers } from "@/lib/actions/admin-users";
+import { PageHeading } from "@/components/business/PageHeading";
 import { UserSearchTable } from "@/components/admin/user-search-table";
 
 export const revalidate = 0;
@@ -14,14 +15,11 @@ export default async function AdminUsersPage({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-1 border-b border-border pb-6 min-w-0">
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          Customer Directory
-        </h1>
-        <p className="text-muted-foreground text-sm font-medium">
-          Search accounts by name or email, and manage access status.
-        </p>
-      </div>
+      <PageHeading
+        plain="Customer"
+        accent="list"
+        description="Search people by name or email. You can also stop an account from using the app."
+      />
 
       <UserSearchTable initialUsers={users} initialQuery={q ?? ""} />
     </div>
