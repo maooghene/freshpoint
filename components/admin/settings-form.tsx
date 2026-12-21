@@ -60,7 +60,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
     const num = (name: string, fallback: number, int = false): number => {
       const raw = formData.get(name);
       if (raw === null || raw === "") return fallback;
-      const parsed = int ? parseInt(raw as string, 10) : parseFloat(raw as string);
+      const parsed = int
+        ? parseInt(raw as string, 10)
+        : parseFloat(raw as string);
       return Number.isNaN(parsed) ? fallback : parsed;
     };
 
@@ -91,7 +93,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         true,
       ),
       globalAlertBannerText: formData.has("globalAlertBannerText")
-        ? ((formData.get("globalAlertBannerText") as string) || null)
+        ? (formData.get("globalAlertBannerText") as string) || null
         : initialSettings.globalAlertBannerText,
       absorbPaystackFees: formData.has("absorbPaystackFees")
         ? formData.get("absorbPaystackFees") === "true"
@@ -117,18 +119,18 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       >
         {/* STICKY TOP MENU */}
         <div className="sticky top-0 z-30 w-full py-3 bg-background border-b border-border/40 mb-6">
-          <div className="w-full bg-muted/60 p-1 rounded-2xl border border-border/40 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div className="w-full bg-muted/60 p-1 rounded-full border border-border/40 flex items-center gap-1 overflow-x-auto no-scrollbar">
             <button
               type="button"
               onClick={() => setActiveSection("finance")}
-              className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all cursor-pointer select-none whitespace-nowrap ${
+              className={`flex items-center gap-2 text-sm font-semibold px-4 h-11 rounded-full transition-all cursor-pointer select-none whitespace-nowrap ${
                 activeSection === "finance"
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground hover:bg-background/40"
               }`}
             >
               <Landmark
-                className={`h-3.5 w-3.5 ${activeSection === "finance" ? "text-primary" : ""}`}
+                className={`size-4 ${activeSection === "finance" ? "text-primary" : ""}`}
               />
               Money Settings
             </button>
@@ -136,14 +138,14 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <button
               type="button"
               onClick={() => setActiveSection("ops")}
-              className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all cursor-pointer select-none whitespace-nowrap ${
+              className={`flex items-center gap-2 text-sm font-semibold px-4 h-11 rounded-full transition-all cursor-pointer select-none whitespace-nowrap ${
                 activeSection === "ops"
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground hover:bg-background/40"
               }`}
             >
               <Sliders
-                className={`h-3.5 w-3.5 ${activeSection === "ops" ? "text-primary" : ""}`}
+                className={`size-4 ${activeSection === "ops" ? "text-primary" : ""}`}
               />
               How App Works
             </button>
@@ -151,14 +153,14 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <button
               type="button"
               onClick={() => setActiveSection("logistics")}
-              className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all cursor-pointer select-none whitespace-nowrap ${
+              className={`flex items-center gap-2 text-sm font-semibold px-4 h-11 rounded-full transition-all cursor-pointer select-none whitespace-nowrap ${
                 activeSection === "logistics"
                   ? "bg-background text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground hover:bg-background/40"
               }`}
             >
               <Truck
-                className={`h-3.5 w-3.5 ${activeSection === "logistics" ? "text-primary" : ""}`}
+                className={`size-4 ${activeSection === "logistics" ? "text-primary" : ""}`}
               />
               Deliveries
             </button>
@@ -166,14 +168,14 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             <button
               type="button"
               onClick={() => setActiveSection("security")}
-              className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all cursor-pointer select-none whitespace-nowrap ${
+              className={`flex items-center gap-2 text-sm font-semibold px-4 h-11 rounded-full transition-all cursor-pointer select-none whitespace-nowrap ${
                 activeSection === "security"
                   ? "bg-destructive/10 text-destructive"
                   : "text-muted-foreground hover:text-destructive hover:bg-destructive/5"
               }`}
             >
-              <ShieldAlert className="h-3.5 w-3.5" />
-              Safety & Security
+              <ShieldAlert className="size-4" />
+              Safety
             </button>
           </div>
         </div>
@@ -208,23 +210,22 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
       <div className="w-full bg-background border-t border-border pt-4 pb-2 z-40 shrink-0">
         <div className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <p className="hidden sm:block text-xs font-medium text-muted-foreground/80">
-            Warning: Clicking save will change these settings for the whole app
-            immediately.
+            Saving changes these settings for the whole app, right away.
           </p>
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full sm:w-auto font-bold bg-primary text-primary-foreground hover:bg-primary/95 shadow-md px-6 rounded-xl h-11 transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="w-full sm:w-auto font-bold bg-primary text-primary-foreground hover:bg-primary/95 shadow-md px-6 rounded-full h-12 transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             {isPending ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin stroke-[2.5]" />
-                <span>Saving Changes...</span>
+                <span>Saving...</span>
               </>
             ) : (
               <>
                 <Check className="h-4 w-4 stroke-[2.5]" />
-                <span>Save App Settings</span>
+                <span>Save settings</span>
               </>
             )}
           </Button>

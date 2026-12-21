@@ -63,14 +63,14 @@ export default function AdminPerformanceCharts({
               />
               <XAxis
                 dataKey="period"
-                className="fill-muted-foreground font-semibold text-[11px]"
+                className="fill-muted-foreground font-semibold text-xs"
                 tickLine={false}
                 axisLine={false}
                 dy={10}
               />
               <YAxis
                 width={75}
-                className="fill-foreground font-bold text-[11px]"
+                className="fill-foreground font-bold text-xs"
                 tickLine={false}
                 axisLine={false}
                 dx={-5}
@@ -131,7 +131,7 @@ export default function AdminPerformanceCharts({
                 <span className="text-xs font-bold block text-foreground truncate">
                   Total Bookings
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Reservations processed platform-wide
                 </span>
               </div>
@@ -150,7 +150,7 @@ export default function AdminPerformanceCharts({
                 <span className="text-xs font-bold block text-foreground truncate">
                   Total Orders
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Product sales shipped platform-wide
                 </span>
               </div>
@@ -161,7 +161,7 @@ export default function AdminPerformanceCharts({
           </div>
         </div>
 
-        <div className="text-[11px] text-muted-foreground font-medium bg-secondary/30 p-2.5 rounded-xl text-center border border-border/40">
+        <div className="text-xs text-muted-foreground font-medium bg-secondary/30 p-2.5 rounded-xl text-center border border-border/40">
           Analytics aggregate across all tenants in real time.
         </div>
       </div>

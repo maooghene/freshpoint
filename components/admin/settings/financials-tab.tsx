@@ -10,7 +10,7 @@ export function FinancialsTab({ settings }: { settings: MasterConfigValues }) {
     <div className="w-full space-y-8">
       {/* Title */}
       <div className="space-y-1">
-        <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
+        <h2 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
           Money Settings
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground">
@@ -19,7 +19,7 @@ export function FinancialsTab({ settings }: { settings: MasterConfigValues }) {
       </div>
 
       {/* Commission is fixed per plan (see lib/subscription-tiers.ts) */}
-      <div className="p-5 rounded-2xl border border-border bg-card shadow-sm space-y-3">
+      <div className="p-5 rounded-3xl border border-border bg-card shadow-sm space-y-3">
         <Label className="flex items-center gap-2 font-semibold text-sm text-foreground">
           <Percent className="h-4 w-4 text-muted-foreground/60" />
           Commission per plan

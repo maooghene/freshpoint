@@ -26,14 +26,14 @@ import { DashboardBrand } from "@/components/dashboard/DashboardBrand";
 // Keeping your exact routes and data structures intact
 const NAV_ITEMS = [
   { name: "Overview", href: "/admin", icon: LayoutDashboard, exact: true },
-  { name: "Vendor Verification", href: "/admin/businesses", icon: Store },
+  { name: "Shops", href: "/admin/businesses", icon: Store },
   { name: "Customers", href: "/admin/users", icon: Users },
   { name: "Categories", href: "/admin/categories", icon: Tag },
   { name: "Announcements", href: "/admin/announcements", icon: Megaphone },
   { name: "Complaints", href: "/admin/complaints", icon: AlertCircle },
-  { name: "Global Settings", href: "/admin/settings", icon: Settings2 },
-  { name: "Admin Staff", href: "/admin/staff", icon: ShieldAlert },
-  { name: "Audit Log", href: "/admin/audit-log", icon: ScrollText },
+  { name: "App settings", href: "/admin/settings", icon: Settings2 },
+  { name: "Admin team", href: "/admin/staff", icon: ShieldAlert },
+  { name: "Activity log", href: "/admin/audit-log", icon: ScrollText },
 ];
 
 export default function AdminSidebar({
@@ -79,7 +79,7 @@ export default function AdminSidebar({
           <DashboardBrand
             collapsed={isCollapsed}
             subtitle="Admin"
-            caption="Main Office Hub"
+            caption="Admin area"
           />
         </div>
       </div>
@@ -160,7 +160,7 @@ export default function AdminSidebar({
           <Link
             href="/"
             onClick={handleHardExit}
-            title="Leave Admin App"
+            title="Leave admin"
             className={`group inline-flex h-8 items-center justify-center rounded-lg border border-transparent transition-all duration-200 bg-secondary/30 text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 hover:border-rose-500/20 ${
               isCollapsed
                 ? "w-8"

@@ -20,7 +20,7 @@ export function OperationsTab({
     <div className="w-full space-y-8">
       {/* Title */}
       <div className="space-y-1">
-        <h2 className="text-xl font-black tracking-tight text-foreground sm:text-2xl">
+        <h2 className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
           How App Works
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground">
@@ -31,7 +31,7 @@ export function OperationsTab({
       {/* Cards */}
       <div className="space-y-4">
         {/* Toggle 1: Allow Registrations */}
-        <div className="group p-5 rounded-2xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
+        <div className="group p-5 rounded-3xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
             <div className="space-y-1">
               <Label className="flex items-center gap-2 font-semibold text-sm text-foreground">
@@ -52,7 +52,7 @@ export function OperationsTab({
         </div>
 
         {/* Toggle 2: Instant Approval */}
-        <div className="group p-5 rounded-2xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
+        <div className="group p-5 rounded-3xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
             <div className="space-y-1">
               <Label className="flex items-center gap-2 font-semibold text-sm text-foreground">

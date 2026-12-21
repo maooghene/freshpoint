@@ -26,14 +26,14 @@ import { DashboardBrand } from "@/components/dashboard/DashboardBrand";
 // Matches your master sidebar layout items with simple English labels
 const NAV_ITEMS = [
   { name: "Overview", href: "/admin", icon: LayoutDashboard, exact: true },
-  { name: "Vendor Verification", href: "/admin/businesses", icon: Store },
+  { name: "Shops", href: "/admin/businesses", icon: Store },
   { name: "Customers", href: "/admin/users", icon: Users },
   { name: "Categories", href: "/admin/categories", icon: Tag },
   { name: "Announcements", href: "/admin/announcements", icon: Megaphone },
   { name: "Complaints", href: "/admin/complaints", icon: AlertCircle },
-  { name: "Global Settings", href: "/admin/settings", icon: Settings2 },
-  { name: "Admin Staff", href: "/admin/staff", icon: ShieldAlert },
-  { name: "Audit Log", href: "/admin/audit-log", icon: ScrollText },
+  { name: "App settings", href: "/admin/settings", icon: Settings2 },
+  { name: "Admin team", href: "/admin/staff", icon: ShieldAlert },
+  { name: "Activity log", href: "/admin/audit-log", icon: ScrollText },
 ];
 
 interface AdminMobileDrawerProps {
@@ -75,7 +75,7 @@ export default function AdminMobileDrawer({
         }`}
       >
         <div className="flex items-center justify-between gap-2 border-b border-border p-4 shrink-0">
-          <DashboardBrand subtitle="Admin" caption="Main Office Hub" />
+          <DashboardBrand subtitle="Admin" caption="Admin area" />
           <button
             type="button"
             onClick={() => setIsOpen(false)}
@@ -104,7 +104,7 @@ export default function AdminMobileDrawer({
                 <span className="truncate text-xs">{item.name}</span>
                 {item.href === "/admin/complaints" && openComplaintCount > 0 && (
                   <span
-                    className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[10px] font-extrabold text-white"
+                    className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-xs font-extrabold text-white"
                     aria-label={`${openComplaintCount} open complaints`}
                   >
                     {openComplaintCount > 99 ? "99+" : openComplaintCount}
@@ -142,8 +142,8 @@ export default function AdminMobileDrawer({
 
             <Link
               href="/"
-              className="group inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-secondary/30 px-2.5 text-[11px] font-bold text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 hover:border-rose-500/20"
-              title="Leave Admin App"
+              className="group inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-secondary/30 px-2.5 text-xs font-bold text-muted-foreground hover:bg-rose-500/10 hover:text-rose-600 hover:border-rose-500/20"
+              title="Leave admin"
             >
               <LogOut className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">Leave</span>
@@ -158,7 +158,7 @@ export default function AdminMobileDrawer({
               <span className="truncate text-xs font-bold text-foreground">
                 Manager Account
               </span>
-              <span className="truncate text-[9px] text-muted-foreground font-medium mt-0.5">
+              <span className="truncate text-xs text-muted-foreground font-medium mt-0.5">
                 App Operator
               </span>
             </div>
