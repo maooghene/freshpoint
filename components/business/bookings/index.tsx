@@ -6,7 +6,7 @@ import Loading from "@/components/Loading";
 import { toast } from "@/lib/toast";
 import { Booking, BookingStatus } from "./types";
 import BookingTable from "./BookingTable";
-import { X, QrCode, Mail } from "lucide-react";
+import { X, Mail } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
 import { ContactActionBar } from "@/components/business/ContactActionBar";
 
@@ -144,14 +144,17 @@ export default function FreshpointBookingsDashboard({
           </span>
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          See who is coming, change a booking&apos;s status, and check customers in with their code.
+          See who is coming, change a booking&apos;s status, and check customers
+          in with their code.
         </p>
       </div>
 
       <div className="flex-1 min-h-0 w-full overflow-y-auto">
         {bookings.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-primary/20 bg-primary/5 px-6 py-16 text-center">
-            <p className="text-base font-bold text-foreground">No bookings yet</p>
+            <p className="text-base font-bold text-foreground">
+              No bookings yet
+            </p>
             <p className="mt-1 text-sm text-muted-foreground">
               When a customer books you, it will show here.
             </p>
@@ -177,7 +180,6 @@ export default function FreshpointBookingsDashboard({
           <div className="relative w-full max-w-md bg-card border-l border-border h-full shadow-2xl flex flex-col p-6 overflow-y-auto animate-in slide-in-from-right duration-300 ease-out z-10 text-foreground">
             <div className="flex items-center justify-between border-b pb-4 mb-6">
               <div className="flex items-center gap-2 flex-1 min-w-0">
-                <QrCode className="size-5 text-primary shrink-0" />
                 <h2 className="text-xl font-black tracking-tight truncate">
                   Booking details
                 </h2>
@@ -192,9 +194,6 @@ export default function FreshpointBookingsDashboard({
             </div>
 
             <div className="bg-primary/5 border border-primary/10 rounded-3xl p-5 flex flex-col items-center justify-center text-center space-y-3 mb-6 shadow-inner">
-              <div className="bg-background p-3 rounded-xl border border-primary/20 shadow-sm">
-                <QrCode className="size-28 text-foreground" />
-              </div>
               <div>
                 <span className="text-xs uppercase tracking-wider font-bold text-muted-foreground">
                   Customer check-in code
@@ -204,7 +203,8 @@ export default function FreshpointBookingsDashboard({
                 </div>
               </div>
               <p className="text-xs text-muted-foreground max-w-[280px] leading-relaxed">
-                Ask the customer to show their code, then check that it matches this one.
+                Ask the customer to show their code, then check that it matches
+                this one.
               </p>
             </div>
 
