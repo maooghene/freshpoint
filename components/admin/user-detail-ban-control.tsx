@@ -37,17 +37,17 @@ export function UserDetailBanControl({
       onClick={handleToggle}
       className={
         banned
-          ? "bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl gap-2"
-          : "bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold rounded-xl gap-2"
+          ? "bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full h-11 px-5 gap-2"
+          : "bg-destructive hover:bg-destructive/90 text-destructive-foreground font-bold rounded-full h-11 px-5 gap-2"
       }
     >
       {banned ? (
         <>
-          <ShieldCheck className="h-4 w-4" /> Unban Account
+          <ShieldCheck className="h-4 w-4" /> Allow back
         </>
       ) : (
         <>
-          <Ban className="h-4 w-4" /> Ban Account
+          <Ban className="h-4 w-4" /> Ban account
         </>
       )}
     </Button>

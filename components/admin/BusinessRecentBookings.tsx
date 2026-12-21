@@ -20,14 +20,14 @@ export function BusinessRecentBookings({
   };
 
   return (
-    <div className="bg-card rounded-2xl border border-border p-6">
-      <h3 className="text-lg font-bold mb-4 text-foreground">
-        Recent Bookings ({totalCount})
+    <div className="bg-card rounded-3xl border border-border p-5 sm:p-6 shadow-sm">
+      <h3 className="text-lg font-extrabold mb-4 text-foreground">
+        Recent bookings ({totalCount})
       </h3>
       <div className="divide-y divide-border text-sm">
         {bookings.length === 0 ? (
           <p className="text-muted-foreground py-4 text-center">
-            No structural booking records found.
+            No bookings yet.
           </p>
         ) : (
           bookings.map((b) => (

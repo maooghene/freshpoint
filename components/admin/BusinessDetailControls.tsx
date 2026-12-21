@@ -42,28 +42,26 @@ export async function BusinessDetailControls({
       <form action={handleStatusToggle}>
         <button
           type="submit"
-          className={`px-4 py-2 text-sm font-semibold rounded-xl transition-all cursor-pointer ${
+          className={`h-11 px-5 text-sm font-bold rounded-full transition-all cursor-pointer ${
             currentStatus === "approved"
               ? "bg-destructive text-white hover:bg-destructive/90 shadow-md shadow-destructive/10"
               : "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10"
           }`}
         >
-          {currentStatus === "approved"
-            ? "Suspend Business"
-            : "Approve Business"}
+          {currentStatus === "approved" ? "Suspend shop" : "Approve shop"}
         </button>
       </form>
 
       <form action={handleFreezeToggle}>
         <button
           type="submit"
-          className={`px-4 py-2 text-sm font-semibold rounded-xl transition-all cursor-pointer ${
+          className={`h-11 px-5 text-sm font-bold rounded-full transition-all cursor-pointer ${
             isPayoutFrozen
               ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/10"
               : "bg-accent text-white hover:bg-accent/90 shadow-md shadow-accent/10"
           }`}
         >
-          {isPayoutFrozen ? "Unfreeze Payouts" : "Freeze Payouts"}
+          {isPayoutFrozen ? "Unfreeze payouts" : "Freeze payouts"}
         </button>
       </form>
     </div>
