@@ -19,7 +19,7 @@ export function SecurityTab({
   return (
     <div className="w-full space-y-8">
       <div className="space-y-1">
-        <h2 className="text-xl font-black tracking-tight text-destructive sm:text-2xl">
+        <h2 className="text-xl font-extrabold tracking-tight text-destructive sm:text-2xl">
           Safety Gates
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground">
@@ -30,7 +30,7 @@ export function SecurityTab({
 
       <div className="space-y-4">
         {/* NEW EMERGENCY MARQUEE NOTIFICATION CARD */}
-        <div className="group p-5 rounded-2xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
+        <div className="group p-5 rounded-3xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
           <div className="space-y-3">
             <div className="space-y-1">
               <Label
@@ -83,7 +83,7 @@ export function SecurityTab({
         </div>
 
         {/* Max Daily Bookings Card */}
-        <div className="group p-5 rounded-2xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
+        <div className="group p-5 rounded-3xl border border-border bg-card shadow-sm hover:border-border/80 transition-all duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1 max-w-md">
               <Label

@@ -74,7 +74,7 @@ export function BusinessCategorySection({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => onToggle(cat.id, !cat.isActive)}
-                className={`text-[10px] font-bold px-2 py-1 rounded-lg border ${
+                className={`text-xs font-bold px-2 py-1 rounded-lg border ${
                   cat.isActive
                     ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
                     : "bg-muted text-muted-foreground border-border"
