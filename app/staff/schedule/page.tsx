@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/business/PageHeading";
 import * as React from "react";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
@@ -43,41 +44,28 @@ export default async function StaffSchedulePage() {
   });
 
   return (
-    <main className="min-h-dvh bg-background pt-8 pb-12 px-4 sm:px-6 lg:px-8 font-sans w-full max-w-5xl mx-auto min-w-0">
-      {/* Top Header Section */}
-      <div className="flex flex-col gap-1 border-b border-border pb-6 mb-8 min-w-0">
-        <h1 className="text-2xl md:text-3xl font-black tracking-tight text-foreground truncate">
-          {"My Shift Schedule"}
-        </h1>
-        <p className="text-muted-foreground text-xs md:text-sm font-medium truncate">
-          {
-            "Review your weekly duty blocks, service windows, and manager-allocated hours."
-          }
-        </p>
-      </div>
+    <main className="mx-auto block w-full min-w-0 max-w-3xl space-y-6 pb-12">
+      <PageHeading
+        plain="My"
+        accent="work days"
+        description="The days and hours your manager has set for you."
+      />
 
-      {/* Security Level Informational Core Notice Area Banner */}
-      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-blue-500/10 bg-blue-500/5 p-4 text-xs md:text-sm text-blue-800 dark:border-blue-500/20 dark:bg-blue-950/20 dark:text-blue-400">
-        <ShieldCheck className="h-5 w-5 shrink-0 text-blue-500 mt-0.5" />
-        <div className="space-y-0.5">
-          <p className="font-bold">
-            {"Manager Lockout Authorization Rule Enforced"}
-          </p>
-          <p className="opacity-90 leading-relaxed">
-            {
-              "To ensure consistent customer tracking across all booking calendars, adjustments to working hours must be processed directly by your manager or business workspace owner."
-            }
-          </p>
-        </div>
+      <div className="flex items-start gap-3 rounded-3xl border border-primary/10 bg-primary/5 p-4 text-sm text-foreground">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+        <p className="leading-relaxed">
+          Only your manager or the shop owner can change your work days. If you
+          need a change, please ask them.
+        </p>
       </div>
 
       {/* Rota Visualization Core Layout */}
       {sortedSchedules.length === 0 ? (
-        <div className="text-center py-16 border border-dashed border-border rounded-2xl bg-card/50">
+        <div className="fp-pop rounded-3xl border border-dashed border-primary/20 bg-primary/5 py-14 text-center">
           <CalendarClock className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
           <p className="text-sm font-semibold text-muted-foreground">
             {
-              "No operational weekly rota parameters initialized for your profile."
+              "No work days have been set for you yet."
             }
           </p>
         </div>
@@ -90,16 +78,16 @@ export default async function StaffSchedulePage() {
             return (
               <div
                 key={rota.id}
-                className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 border rounded-xl min-w-0 shadow-3xs gap-4 transition-all duration-200 ${
+                className={`fp-reveal flex flex-col sm:flex-row sm:items-center justify-between p-4 border rounded-3xl min-w-0 gap-4 transition-all duration-200 ${
                   rota.isOff
                     ? "bg-muted/30 border-border/60 opacity-75"
-                    : "bg-card border-border hover:shadow-xs"
+                    : "bg-card border-border shadow-sm"
                 }`}
               >
                 {/* Left Block: Day Metadata and Sub-Labels */}
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div
-                    className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 border ${
+                    className={`size-11 rounded-2xl flex items-center justify-center shrink-0 border ${
                       rota.isOff
                         ? "bg-secondary text-muted-foreground border-border"
                         : "bg-primary/5 text-primary border-primary/10"
@@ -112,14 +100,14 @@ export default async function StaffSchedulePage() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-black text-sm text-foreground truncate uppercase tracking-wider">
+                    <p className="font-extrabold text-base text-foreground truncate capitalize">
                       {/* Maps directly to your custom Day Enum property value */}
-                      {String(rota.day)}
+                      {String(rota.day).charAt(0) + String(rota.day).slice(1).toLowerCase()}
                     </p>
                     <p className="text-xs text-muted-foreground font-medium mt-0.5">
                       {isAvailable
-                        ? "Active Service Operations Floor Track"
-                        : "Assigned Off-Duty Matrix Block"}
+                        ? "You are working"
+                        : "Day off"}
                     </p>
                   </div>
                 </div>
@@ -127,10 +115,10 @@ export default async function StaffSchedulePage() {
                 {/* Right Block: Chronological Opening/Closing Boundary Sequences & Status Indicators */}
                 <div className="flex flex-row items-center sm:justify-end gap-4 shrink-0 select-none">
                   {isAvailable && (
-                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-foreground bg-muted/60 px-3 py-1.5 border border-border/80 rounded-xl shadow-3xs">
+                    <div className="flex items-center gap-2 text-sm font-bold text-foreground bg-muted/60 px-3 py-1.5 border border-border/80 rounded-full">
                       {/* Enforces your standard boundary strings ("09:00" to "16:30") dynamically */}
                       <span>{rota.startTime || "09:00"}</span>
-                      <span className="text-[10px] text-muted-foreground font-sans lowercase">
+                      <span className="text-xs text-muted-foreground font-sans lowercase">
                         {"to"}
                       </span>
                       <span>{rota.endTime || "17:00"}</span>
@@ -138,13 +126,13 @@ export default async function StaffSchedulePage() {
                   )}
 
                   <span
-                    className={`inline-flex px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider border ${
+                    className={`inline-flex px-3 py-1 rounded-full text-xs font-bold border ${
                       isAvailable
                         ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-950/40"
                         : "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:bg-rose-950/40"
                     }`}
                   >
-                    {isAvailable ? "On Duty" : "Off Duty"}
+                    {isAvailable ? "Working" : "Off"}
                   </span>
                 </div>
               </div>

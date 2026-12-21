@@ -54,22 +54,19 @@ export default async function StaffDashboardPage() {
   ]);
 
   return (
-    /* Optimized mobile-first top padding to bring the welcome greeting tightly up into perspective */
-    <main className="min-h-dvh bg-background pt-5 lg:pt-8 pb-12 px-4 sm:px-6 md:px-8 lg:px-8 font-sans w-full max-w-7xl mx-auto min-w-0 block">
-      <div className="flex flex-col gap-1 border-b border-border pb-6 mb-8 min-w-0 block">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-primary/5 rounded-full border border-primary/10 w-fit">
-          <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
-            {staff.business.name} {"Workforce Portal"}
+    <main className="mx-auto block w-full min-w-0 max-w-7xl pb-12">
+      <div className="fp-rise mb-6 flex min-w-0 flex-col gap-1">
+        <span className="w-fit rounded-full border border-primary/10 bg-primary/5 px-3 py-1 text-xs font-bold text-primary">
+          {staff.business.name}
+        </span>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          {"Welcome back, "}
+          <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
+            {userProfile.firstName || "friend"}
           </span>
-        </div>
-        <h1 className="text-2xl md:text-3xl font-black tracking-tight text-foreground truncate mt-2">
-          {"Welcome back, "} {userProfile.firstName || "Team Member"}
         </h1>
-        <p className="text-muted-foreground text-xs md:text-sm font-medium truncate">
-          {
-            "Track your personal assigned appointments, view queue codes, and coordinate active retail checkout pipelines."
-          }
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          See your bookings for today and the latest orders from your shop.
         </p>
       </div>
 
