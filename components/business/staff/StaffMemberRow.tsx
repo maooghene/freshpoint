@@ -40,8 +40,8 @@ export default function StaffMemberRow({
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary/20 transition-all shadow-xs">
-      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-black text-lg shrink-0 select-none">
+    <div className="fp-rise bg-card border border-border rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-primary/20 transition-all shadow-sm">
+      <div className="size-12 rounded-full bg-gradient-to-br from-primary/15 to-emerald-500/20 flex items-center justify-center text-primary font-black text-lg shrink-0 select-none">
         {member.name.charAt(0).toUpperCase()}
       </div>
 
@@ -51,7 +51,7 @@ export default function StaffMemberRow({
             <Input
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
-              className="rounded-xl h-9 text-sm bg-background font-bold"
+              className="rounded-2xl h-11 text-base sm:text-sm bg-background font-bold"
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSaveName();
                 if (e.key === "Escape") setIsEditing(false);
@@ -60,23 +60,23 @@ export default function StaffMemberRow({
             />
             <button
               onClick={handleSaveName}
-              className="p-2 rounded-lg bg-primary/10 text-primary transition cursor-pointer"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition cursor-pointer"
             >
               <CheckIcon className="w-4 h-4" />
             </button>
             <button
               onClick={() => setIsEditing(false)}
-              className="p-2 rounded-lg bg-muted text-muted-foreground transition cursor-pointer"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition cursor-pointer"
             >
               <XIcon className="w-4 h-4" />
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p className="font-black text-base text-foreground truncate">
               {member.name}
             </p>
-            <span className="bg-primary/5 text-primary text-[10px] font-extrabold px-2.5 py-0.5 rounded-md border border-primary/10">
+            <span className="bg-primary/5 text-primary text-xs font-bold px-2.5 py-0.5 rounded-full border border-primary/10">
               {member.role || "Specialist"}
             </span>
           </div>
@@ -84,29 +84,28 @@ export default function StaffMemberRow({
 
         <div className="flex items-center gap-x-4 gap-y-1.5 flex-wrap text-xs font-medium text-muted-foreground">
           <Badge
-            className={`text-[9px] font-bold px-2 py-0 cursor-default select-none tracking-wide ${
+            className={`text-xs font-bold px-2.5 py-0.5 cursor-default select-none ${
               member.isActive
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
                 : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
             }`}
           >
-            {member.isActive ? "● Active / Linked" : "● Pending Invite"}
+            {member.isActive ? "● Active" : "● Invite not accepted yet"}
           </Badge>
-          <span className="font-mono text-muted-foreground/80">
+          <span className="break-all text-muted-foreground/80">
             {member.user?.email || member.email}
           </span>
           <span className="text-muted-foreground/60">
-            {member.schedules?.length || 0} shift schedule
-            {member.schedules?.length !== 1 ? "s" : ""} mapped
+            {member.schedules?.length || 0} work day{member.schedules?.length !== 1 ? "s" : ""} set
           </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0 sm:justify-end border-t sm:border-none pt-3 sm:pt-0">
+      <div className="flex items-center gap-2 shrink-0 sm:justify-end border-t border-border sm:border-none pt-3 sm:pt-0">
         <button
           onClick={() => onManageSchedule(member)}
-          className="p-2 rounded-xl border border-border bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/30 transition cursor-pointer"
-          title="Manage Schedule"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/30 transition cursor-pointer"
+          title="Set work days" aria-label="Set work days"
         >
           <CalendarIcon className="w-4 h-4" />
         </button>
@@ -115,19 +114,20 @@ export default function StaffMemberRow({
             setIsEditing(true);
             setEditName(member.name);
           }}
-          className="p-2 rounded-xl border border-border bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/30 transition cursor-pointer"
-          title="Edit Name"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/5 hover:border-primary/30 transition cursor-pointer"
+          title="Change name" aria-label="Change name"
         >
           <PencilIcon className="w-4 h-4" />
         </button>
         <button
           onClick={() => onToggleActive(member.id, member.isActive)}
-          className={`p-2 rounded-xl border transition cursor-pointer ${
+          className={`flex size-11 items-center justify-center rounded-full border transition cursor-pointer ${
             member.isActive
               ? "border-border bg-background/50 text-muted-foreground hover:text-amber-600 hover:bg-amber-500/5 hover:border-amber-500/30"
               : "border-emerald-500/20 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20"
           }`}
-          title={member.isActive ? "Deactivate" : "Activate"}
+          title={member.isActive ? "Turn off" : "Turn on"}
+          aria-label={member.isActive ? "Turn off" : "Turn on"}
         >
           {member.isActive ? (
             <XIcon className="w-4 h-4" />
@@ -137,8 +137,8 @@ export default function StaffMemberRow({
         </button>
         <button
           onClick={() => onDelete(member.id)}
-          className="p-2 rounded-xl border border-border bg-background/50 text-muted-foreground hover:text-destructive hover:bg-destructive/5 hover:border-destructive/30 transition cursor-pointer"
-          title="Remove Teammate"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground hover:text-destructive hover:bg-destructive/5 hover:border-destructive/30 transition cursor-pointer"
+          title="Remove" aria-label="Remove"
         >
           <TrashIcon className="w-4 h-4" />
         </button>

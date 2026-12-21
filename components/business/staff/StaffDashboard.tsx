@@ -56,10 +56,10 @@ export default function StaffDashboard({
         ...prev,
       ]);
       setShowAddForm(false);
-      toast.success(`Invitation delivered safely to ${email.toLowerCase()}!`);
+      toast.success(`Invitation sent to ${email.toLowerCase()}`);
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : "Failed to invite teammate.";
+        err instanceof Error ? err.message : "We could not send the invitation.";
       toast.error(msg);
     } finally {
       setAddingStaff(false);
@@ -84,9 +84,9 @@ export default function StaffDashboard({
       setStaff((prev) =>
         prev.map((m) => (m.id === staffId ? { ...m, isActive: !current } : m)),
       );
-      toast.success(`Staff member ${!current ? "activated" : "deactivated"}`);
+      toast.success(`Team member ${!current ? "is now active" : "is now off"}`);
     } catch {
-      toast.error("Failed to update staff member status");
+      toast.error("We could not update this team member");
     }
   };
 
@@ -108,14 +108,14 @@ export default function StaffDashboard({
       setStaff((prev) =>
         prev.map((m) => (m.id === staffId ? { ...m, name: newName } : m)),
       );
-      toast.success("Staff name updated");
+      toast.success("Name updated");
     } catch {
-      toast.error("Failed to update staff name");
+      toast.error("We could not update the name");
     }
   };
 
   const handleDeleteStaff = async (staffId: string): Promise<void> => {
-    if (!confirm("Are you sure you want to remove this staff member?")) return;
+    if (!confirm("Remove this team member?")) return;
     try {
       const res = await fetch(
         `/api/businesses/${businessId}/staff/${staffId}`,
@@ -124,15 +124,15 @@ export default function StaffDashboard({
       if (!res.ok) throw new Error("Deletion failed");
 
       setStaff((prev) => prev.filter((m) => m.id !== staffId));
-      toast.success("Staff member removed");
+      toast.success("Team member removed");
     } catch {
-      toast.error("Failed to remove staff member");
+      toast.error("We could not remove this team member");
     }
   };
 
   return (
     /* Safe spacing to accommodate the unified 16-unit top floating header onmobile & medium viewports */
-    <div className="w-full max-w-7xl px-4 sm:px-6 md:px-8 pt-20 lg:pt-0 pb-10space-y-6 animate-in fade-in duration-200 block">
+    <div className="block w-full max-w-7xl space-y-5 pb-10">
       <DashboardHeaderCard
         staffList={staff}
         showAddForm={showAddForm}
@@ -151,7 +151,7 @@ export default function StaffDashboard({
       {staff.length === 0 ? (
         <EmptyStaffState />
       ) : (
-        <div className="w-full space-y-3 block">
+        <div className="block w-full space-y-3">
           {staff.map((member) => (
             <StaffMemberRow
               key={member.id}

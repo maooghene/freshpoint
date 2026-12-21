@@ -96,7 +96,7 @@ export function SaleSection({
   }
 
   const inputClass =
-    "w-full px-4 py-2.5 rounded-xl border border-primary/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-background text-foreground disabled:opacity-60";
+    "w-full h-12 px-4 rounded-2xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none bg-background text-base sm:text-sm text-foreground disabled:opacity-60";
 
   return (
     <div className="pt-4 border-t border-border space-y-3">
@@ -106,7 +106,7 @@ export function SaleSection({
       </div>
 
       {active ? (
-        <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-3 space-y-2">
+        <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-3 space-y-2">
           <p className="text-sm text-foreground">
             On sale at{" "}
             <span className="font-black">₦{item.salePrice?.toLocaleString()}</span>{" "}
@@ -185,7 +185,7 @@ export function SaleSection({
             type="button"
             onClick={startSale}
             disabled={busy}
-            className="w-full h-10 rounded-xl bg-destructive text-white font-bold text-sm disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
+            className="w-full h-11 rounded-full bg-destructive text-white font-bold text-sm disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
             Start sale
