@@ -97,7 +97,7 @@ export default async function RegisterBusinessPage(): Promise<React.JSX.Element>
     .map((c) => ({ label: c.label, value: c.value }));
 
   return (
-    <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6 w-full transition-colors duration-200">
+    <main className="min-h-dvh bg-background text-foreground flex items-start justify-center px-4 py-6 sm:items-center sm:p-6 w-full">
       <RegisterBusinessForm categories={activeCategories} />
     </main>
   );

@@ -37,7 +37,7 @@ export function BasicInfoFields({
   // Data Flow Anchor: Calibrated strictly to your active app/(public)/explore/[slug] route
   const getPublicExploreUrl = () => {
     if (typeof window === "undefined") {
-      return `https://freshpoint.com{activeSlug}`;
+      return `https://freshpoint.com.ng/explore/${activeSlug}`;
     }
     return `${window.location.origin}/explore/${activeSlug}`;
   };
@@ -55,8 +55,8 @@ export function BasicInfoFields({
   // 1. SUCCESS STATE VIEW
   if (isSuccess) {
     const publicUrl = getPublicExploreUrl();
-    const messageText = `👋 Welcome to our new page on FreshPoint! You can view our available services, check our items, and book appointments directly online here: ${publicUrl}`;
-    const whatsappLink = `https://wa.me{encodeURIComponent(messageText)}`;
+    const messageText = `👋 We are now on FreshPoint! See our services and book online here: ${publicUrl}`;
+    const whatsappLink = `https://wa.me/?text=${encodeURIComponent(messageText)}`;
 
     return (
       <div className="w-full space-y-6 animate-in fade-in zoom-in-95 duration-300">
@@ -65,32 +65,31 @@ export function BasicInfoFields({
             <Check className="h-6 w-6" strokeWidth={3} />
           </div>
           <h2 className="text-xl font-bold text-foreground">
-            Your Business is Registered!
+            Your shop is ready!
           </h2>
           <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-            Your public customer link is ready. Share it on WhatsApp to start
-            receiving bookings.
+            Your shop link is ready. Share it on WhatsApp so customers can book you.
           </p>
         </div>
 
-        <div className="space-y-2 bg-muted/50 p-4 rounded-2xl border border-border">
+        <div className="space-y-2 bg-muted/50 p-4 rounded-3xl border border-border">
           <Label className="text-xs font-bold text-muted-foreground flex items-center gap-1.5">
             <Share2 className="h-3.5 w-3.5" />
-            Your Shareable Public Link
+            Your shop link
           </Label>
           <div className="flex gap-2 items-center">
             <div className="relative flex-1 items-center flex min-w-0">
               <Input
                 readOnly
                 value={publicUrl}
-                className="bg-background pr-10 font-mono text-xs rounded-xl border-border select-all h-10 truncate"
+                className="bg-background pr-10 text-xs rounded-2xl border-border select-all h-12 truncate"
               />
             </div>
             <Button
               type="button"
               variant={copied ? "default" : "secondary"}
               onClick={handleCopyLink}
-              className="rounded-xl transition-all font-semibold shrink-0 text-xs px-4 h-10 gap-1.5"
+              className="rounded-full transition-all font-semibold shrink-0 text-sm px-5 h-12 gap-1.5"
             >
               {copied ? (
                 <>
@@ -100,7 +99,7 @@ export function BasicInfoFields({
               ) : (
                 <>
                   <Link2 className="h-3.5 w-3.5" />
-                  Copy Link
+                  Copy
                 </>
               )}
             </Button>
@@ -111,11 +110,11 @@ export function BasicInfoFields({
           <Button
             asChild
             type="button"
-            className="bg-[#25D366] text-white hover:bg-[#20ba56] hover:text-white border-none rounded-xl gap-2 font-bold text-sm h-11"
+            className="bg-[#25D366] text-white hover:bg-[#20ba56] hover:text-white border-none rounded-full gap-2 font-bold text-sm h-12"
           >
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
               <MessageSquare className="h-4 w-4 fill-current" />
-              Share to WhatsApp
+              Share on WhatsApp
             </a>
           </Button>
 
@@ -123,10 +122,10 @@ export function BasicInfoFields({
             asChild
             type="button"
             variant="outline"
-            className="rounded-xl gap-2 font-bold text-sm h-11 border-border bg-background hover:bg-muted"
+            className="rounded-full gap-2 font-bold text-sm h-12 border-border bg-background hover:bg-muted"
           >
             <a href={`/business/${activeSlug}`}>
-              Go to Dashboard
+              Go to my dashboard
               <ArrowRight className="h-4 w-4" />
             </a>
           </Button>
@@ -141,20 +140,20 @@ export function BasicInfoFields({
       <div className="space-y-1.5">
         <Label
           htmlFor="name"
-          className="flex items-center gap-2 text-foreground font-bold"
+          className="flex items-center gap-2 text-sm text-foreground font-semibold"
         >
           <Store className="h-4 w-4 text-muted-foreground" />
-          {"Business Name"}
+          {"Business name"}
         </Label>
         <Input
           id="name"
           name="name"
           type="text"
-          placeholder="FreshPointSalon & Spa"
+          placeholder="Example: Glow Salon and Spa"
           onChange={onNameChange}
           disabled={isPending}
           required
-          className="rounded-xl"
+          className="h-12 rounded-2xl px-4 text-base sm:text-sm"
         />
         {state.errors?.name && (
           <p className="text-xs font-semibold text-destructive mt-0.5">
@@ -167,20 +166,19 @@ export function BasicInfoFields({
         <div className="flex flex-col gap-0.5">
           <Label
             htmlFor="slug"
-            className="flex items-center gap-2 text-foreground font-bold"
+            className="flex items-center gap-2 text-sm text-foreground font-semibold"
           >
             <Link2 className="h-4 w-4 text-muted-foreground" />
-            {"Unique Link Link"}
+            {"Your shop link"}
           </Label>
-          <span className="text-[11px] text-muted-foreground leading-normal">
-            The clean marketplace link customers open to browse items and place
-            bookings.
+          <span className="text-xs text-muted-foreground leading-normal">
+            This is the link customers open to see your services and book you.
           </span>
         </div>
         <div className="relative flex items-center mt-1">
           {/* Restored clean prefix string anchor matching the true route structure */}
-          <span className="absolute left-3 text-xs font-medium text-muted-foreground select-none pointer-events-none">
-            {"://freshpoint.com"}
+          <span className="absolute left-4 text-xs font-medium text-muted-foreground select-none pointer-events-none">
+            {"freshpoint.com.ng/explore/"}
           </span>
           <Input
             id="slug"
@@ -188,11 +186,11 @@ export function BasicInfoFields({
             type="text"
             value={slugValue}
             onChange={onSlugChange}
-            placeholder="salon-and-spa"
+            placeholder="glow-salon"
             disabled={isPending}
             required
             // Expanded left padding to pl-[152px] to accommodate the text layout prefix beautifully
-            className="pl-[152px] rounded-xl font-mono text-xs h-10"
+            className="pl-[186px] rounded-2xl text-sm h-12"
           />
         </div>
         {state.errors?.slug && (

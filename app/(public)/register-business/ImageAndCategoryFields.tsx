@@ -28,10 +28,10 @@ export function ImageAndCategoryFields({
       <div className="space-y-1.5">
         <Label
           htmlFor="image"
-          className="flex items-center gap-2 text-foreground font-bold"
+          className="flex items-center gap-2 text-sm text-foreground font-semibold"
         >
           <ImageIcon className="h-4 w-4 text-muted-foreground" />
-          {"Storefront Cover Image"}
+          {"Photo of your shop"}
         </Label>
         <Input
           id="image"
@@ -39,15 +39,15 @@ export function ImageAndCategoryFields({
           type="file"
           accept="image/jpeg,image/png,image/webp"
           disabled={isPending}
-          className="rounded-xl file:mr-4 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary/10 file:text-primary file:cursor-pointer hover:file:bg-primary/20 text-xs"
+          className="h-12 rounded-2xl pr-3 file:mr-4 file:h-full file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-primary/10 file:text-primary file:cursor-pointer hover:file:bg-primary/20 text-sm"
         />
         {state.errors?.image && (
           <p className="text-xs font-semibold text-destructive mt-0.5">
             {state.errors.image}
           </p>
         )}
-        <p className="text-[10px] text-muted-foreground font-medium">
-          {"Supported dimensions: JPEG, PNG, or WebP. Maximum allocation: 5MB."}
+        <p className="text-xs text-muted-foreground">
+          {"JPG, PNG or WebP. Not more than 5MB."}
         </p>
       </div>
 

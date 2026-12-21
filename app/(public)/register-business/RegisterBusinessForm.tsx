@@ -54,7 +54,7 @@ export function RegisterBusinessForm({
     if (!imageFile || imageFile.size === 0) {
       e.preventDefault();
       toast.warning(
-        "Image field is required! Please upload an image of your business to get started.",
+        "Please add a photo of your shop to continue.",
       );
     }
   };
@@ -62,13 +62,13 @@ export function RegisterBusinessForm({
   React.useEffect(() => {
     if (state.message && !state.isRejectedByFilter) {
       if (state.success && state.approved === false) {
-        toast.info("Registration received. We'll review your store shortly.");
+        toast.info("We got your details. We will check your shop soon.");
       } else if (state.success && state.finalizedSlug) {
-        toast.success("Workspace launched and approved automatically!");
+        toast.success("Your shop is ready!");
         router.push(`/business/${state.finalizedSlug}`);
       } else if (state.success) {
         // Defensive fallback: success but no slug returned — avoid building a broken URL
-        toast.success("Workspace launched! Redirecting to your dashboard...");
+        toast.success("Your shop is ready! Taking you to your dashboard...");
         router.push("/workspace-selector");
       } else {
         toast.error(state.message);
@@ -83,46 +83,49 @@ export function RegisterBusinessForm({
 
   if (!state.success && state.isRejectedByFilter) {
     return (
-      <div className="w-full max-w-xl bg-card border border-destructive/30 rounded-2xl p-8 text-center shadow-xl animate-in shake duration-300">
+      <div className="fp-pop w-full max-w-xl bg-card border border-destructive/30 rounded-3xl p-6 sm:p-8 text-center shadow-xl">
         <div className="flex justify-center mb-5">
           <div className="flex items-center justify-center w-16 h-16 bg-destructive/10 rounded-full border border-destructive/20">
             <XCircle className="h-9 w-9 text-destructive" />
           </div>
         </div>
         <h1 className="text-xl font-black text-foreground tracking-tight">
-          {"Workspace Creation Blocked"}
+          {"We could not create your shop"}
         </h1>
-        <p className="mt-4 text-sm text-muted-foreground leading-relaxed bg-destructive/5 p-4 rounded-xl border border-destructive/10 text-left whitespace-normal break-words">
+        <p className="mt-4 text-sm text-muted-foreground leading-relaxed bg-destructive/5 p-4 rounded-2xl border border-destructive/10 text-left whitespace-normal break-words">
           {state.message}
         </p>
         <p className="text-xs text-muted-foreground mt-4 leading-normal whitespace-normal break-words">
           {
-            "If you believe this automated validation filter was triggered by error, please change your shop name or text description details and try submitting again."
+            "If you think this is a mistake, change your shop name or description and try again."
           }
         </p>
         <div className="mt-6 pt-5 border-b border-border" />
         <Button
           onClick={() => window.location.reload()}
-          className="w-full mt-4 font-bold bg-secondary hover:bg-secondary/80 text-foreground h-11 rounded-xl flex items-center justify-center gap-2 cursor-pointer border border-border"
+          className="w-full mt-4 font-bold bg-secondary hover:bg-secondary/80 text-foreground h-12 rounded-full flex items-center justify-center gap-2 cursor-pointer border border-border"
         >
           <RefreshCw className="h-4 w-4" />
-          {"Retry Registration"}
+          {"Try again"}
         </Button>
       </div>
     );
   }
 
   return (
-    <div className="w-full max-w-xl bg-card border border-border rounded-2xl p-6 md:p-8 shadow-xl animate-in fade-in duration-200">
-      <div className="mb-6 pb-4 border-b border-border">
-        <h1 className="text-2xl font-black text-foreground flex items-center gap-2">
-          <Store className="h-6 w-6 text-primary" />
-          {"Setup Your Workspace"}
+    <div className="fp-pop w-full max-w-xl bg-card border border-border rounded-3xl p-5 sm:p-8 shadow-xl">
+      <div className="mb-6 pb-5 border-b border-border">
+        <div className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <Store className="h-6 w-6" />
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+          Open your{" "}
+          <span className="bg-gradient-to-r from-primary to-emerald-500 bg-clip-text text-transparent">
+            shop
+          </span>
         </h1>
-        <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-          {
-            "Initialize your store parameters on Freshpoint. Let's map out your public client profile metadata."
-          }
+        <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+          Tell us about your business. It takes about 2 minutes, and customers can start booking you right after.
         </p>
       </div>
 
@@ -151,10 +154,10 @@ export function RegisterBusinessForm({
         <Button
           type="submit"
           disabled={isPending}
-          className="w-full font-bold bg-primary hover:bg-primary/90 text-primary-foreground h-11 shadow-md hover:shadow-lg transition-all rounded-xl mt-2 flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full font-bold bg-primary hover:bg-primary/90 text-primary-foreground fp-press h-12 shadow-md hover:shadow-lg transition-all rounded-full mt-2 text-base flex items-center justify-center gap-2 cursor-pointer"
         >
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-          {isPending ? "Setting up your digital shop..." : "Launch Workspace"}
+          {isPending ? "Setting up your shop..." : "Open my shop"}
         </Button>
       </form>
     </div>

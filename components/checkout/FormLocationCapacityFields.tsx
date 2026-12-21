@@ -50,17 +50,17 @@ export function FormLocationCapacityFields({
         setLngValue(position.coords.longitude.toFixed(6));
         setLocationCaptured(true);
         setLocating(false);
-        toast.success("Shop location captured!");
+        toast.success("Location saved!");
       },
       (error) => {
         setLocating(false);
         setLocationCaptured(false);
         if (error.code === error.PERMISSION_DENIED) {
           setLocationError(
-            "Location access denied. Enable it in your browser settings to set your shop's exact position — this determines delivery fees for your customers.",
+            "Location is blocked. Allow location in your browser settings, then try again.",
           );
         } else {
-          setLocationError("Couldn't get your location. Please try again.");
+          setLocationError("We could not get your location. Please try again.");
         }
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
@@ -79,10 +79,10 @@ export function FormLocationCapacityFields({
       <div className="space-y-1.5">
         <Label
           htmlFor="address"
-          className="flex items-center gap-2 text-foreground font-bold"
+          className="flex items-center gap-2 text-sm text-foreground font-semibold"
         >
           <MapPin className="h-4 w-4 text-muted-foreground" />
-          {"Shop Address"}
+          {"Shop address"}
         </Label>
         <Input
           id="address"
@@ -90,10 +90,10 @@ export function FormLocationCapacityFields({
           type="text"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          placeholder="e.g., Felele, Ibadan"
+          placeholder="Example: Felele, Ibadan"
           disabled={isPending}
           required
-          className="rounded-xl"
+          className="h-12 rounded-2xl px-4 text-base sm:text-sm"
         />
         {state.errors?.address && (
           <p className="text-xs font-semibold text-destructive mt-0.5">
@@ -108,29 +108,24 @@ export function FormLocationCapacityFields({
           type="button"
           onClick={handleCaptureLocation}
           disabled={isPending || locating}
-          className="w-full flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/15 border border-primary/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-primary transition-colors disabled:opacity-60 cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/15 border border-primary/20 rounded-full px-4 h-12 text-sm font-semibold text-primary transition-colors disabled:opacity-60 cursor-pointer"
         >
           {locating ? (
             <>
-              <Loader2 className="animate-spin w-4 h-4" /> Getting your
-              location...
+              <Loader2 className="animate-spin w-4 h-4" /> Finding your location...
             </>
           ) : locationCaptured ? (
             <>
-              <CheckCircle2 className="w-4 h-4" /> Shop location captured — tap
-              to re-check
+              <CheckCircle2 className="w-4 h-4" /> Location saved. Tap to check again
             </>
           ) : (
             <>
-              <LocateFixed className="w-4 h-4" /> Set Shop Location (stand at
-              your shop, then tap this)
+              <LocateFixed className="w-4 h-4" /> Use my location
             </>
           )}
         </button>
-        <p className="text-[11px] text-muted-foreground">
-          This sets your exact map position so customer delivery fees are
-          calculated correctly. Make sure you&apos;re physically at your shop
-          when you tap it.
+        <p className="text-xs text-muted-foreground">
+          This marks your shop on the map, so customers can find you and delivery fees are right. Tap it only when you are at your shop.
         </p>
         {locationError && (
           <p className="text-xs font-semibold text-destructive mt-0.5">
@@ -139,8 +134,7 @@ export function FormLocationCapacityFields({
         )}
         {!locationCaptured && !locationError && (
           <p className="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5">
-            Required — your shop won&apos;t be created without a captured
-            location.
+            Needed. We cannot open your shop without your location.
           </p>
         )}
       </div>
@@ -149,10 +143,10 @@ export function FormLocationCapacityFields({
       <div className="space-y-1.5 w-full sm:max-w-[75%]">
         <Label
           htmlFor="sittingCapacity"
-          className="flex items-center gap-2 text-slate-900 dark:text-white font-bold"
+          className="flex items-center gap-2 text-sm text-foreground font-semibold"
         >
           <Users className="h-4 w-4 text-muted-foreground" />
-          {"Number of Service Chairs / Workers"}
+          {"How many customers can you serve at once?"}
         </Label>
         <Input
           id="sittingCapacity"
@@ -162,16 +156,16 @@ export function FormLocationCapacityFields({
           defaultValue="1"
           disabled={isPending}
           required
-          className="rounded-xl font-medium"
+          className="h-12 rounded-2xl px-4 text-base sm:text-sm font-medium"
         />
         {state.errors?.sittingCapacity && (
           <p className="text-xs font-semibold text-destructive mt-0.5">
             {state.errors.sittingCapacity}
           </p>
         )}
-        <p className="text-xs text-muted-foreground font-medium leading-relaxed mt-1 bg-secondary/20 p-3 rounded-xl border border-border/40 whitespace-normal break-words">
+        <p className="text-xs text-muted-foreground font-medium leading-relaxed mt-1 bg-secondary/20 p-3 rounded-2xl border border-border/40 whitespace-normal break-words">
           {
-            "How many customers can your shop attend to at the exact same time? For example: If you have 4 barbers and 4 styling chairs, type 4. This stops overbooking and prevents long waiting lines."
+            "Example: if you have 4 barbers and 4 chairs, type 4. This stops too many people booking the same time."
           }
         </p>
       </div>

@@ -20,21 +20,20 @@ export function RedirectFeedback({ slug }: RedirectFeedbackProps) {
   }, [slug, router]);
 
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-200">
-      <div className="rounded-2xl border border-border bg-card p-8 max-w-sm shadow-xl flex flex-col items-center">
-        <div className="rounded-xl bg-primary/10 p-3 text-primary mb-4 animate-bounce">
+    <main className="min-h-dvh bg-background flex flex-col items-center justify-center px-4 py-6 text-center">
+      <div className="fp-pop rounded-3xl border border-border bg-card p-6 sm:p-8 max-w-sm shadow-xl flex flex-col items-center">
+        <div className="rounded-2xl bg-primary/10 p-3 text-primary mb-4">
           <Store className="h-6 w-6" />
         </div>
         <h2 className="text-xl font-black text-foreground">
-          Workspace Detected
+          You already have a shop
         </h2>
         <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-          You already have an active store registered under this account
-          profile. Redirecting to your console...
+          Taking you to your dashboard now...
         </p>
         <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-primary">
           <Loader2 className="h-4 w-4 animate-spin" />
-          Synchronizing credentials
+          Please wait
         </div>
       </div>
     </main>
