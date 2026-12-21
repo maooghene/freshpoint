@@ -55,35 +55,35 @@ export function StaffDashboardClient({
 
       {/* Primary Workforce Data Console Tabs */}
       <Tabs defaultValue="bookings" className="w-full min-w-0 space-y-6 block">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-border/60 pb-4 min-w-0">
-          <TabsList className="bg-muted/60 p-1 rounded-xl h-10 w-full md:w-auto grid grid-cols-2 max-w-sm">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 min-w-0">
+          <TabsList className="bg-muted/60 p-1 rounded-full h-12 w-full md:w-auto grid grid-cols-2 max-w-sm">
             <TabsTrigger
               value="bookings"
-              className="rounded-lg text-xs font-bold gap-2"
+              className="rounded-full text-sm font-bold gap-2"
             >
               <CalendarRange className="h-3.5 w-3.5 shrink-0" />
-              {"My Appointments"}
+              {"My bookings"}
             </TabsTrigger>
             <TabsTrigger
               value="orders"
-              className="rounded-lg text-xs font-bold gap-2"
+              className="rounded-full text-sm font-bold gap-2"
             >
               <ClipboardList className="h-3.5 w-3.5 shrink-0" />
-              {"Store Orders"}
+              {"Shop orders"}
             </TabsTrigger>
           </TabsList>
 
           {/* Interactive Live Context Filtering Core */}
-          <div className="relative flex items-center bg-card border border-border rounded-xl px-3 py-2 focus-within:border-primary w-full md:w-64 shrink-0 shadow-xs">
+          <div className="relative flex h-12 items-center bg-card border border-border rounded-full px-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 w-full md:w-72 shrink-0">
             <Search className="h-4 w-4 text-muted-foreground mr-2 shrink-0" />
             <input
               type="text"
-              placeholder="Search user names, logs or IDs..."
+              placeholder="Search by customer name"
               value={search}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                 setSearch(e.target.value)
               }
-              className="bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none w-full min-w-0"
+              className="bg-transparent text-base sm:text-sm text-foreground placeholder:text-muted-foreground outline-none w-full min-w-0"
             />
           </div>
         </div>

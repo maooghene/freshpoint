@@ -39,14 +39,14 @@ export function SharedStoreOrdersList({ orders, search }: OrdersListProps) {
 
       const data = await response.json();
       if (!response.ok || data.error) {
-        toast.error(data.error || "Logistics state assignment exception.");
+        toast.error(data.error || "We could not update this order.");
         return;
       }
 
-      toast.success(`Order reference updated to ${targetStatus.toLowerCase()}`);
+      toast.success("Order updated.");
       window.location.reload();
     } catch (err: unknown) {
-      toast.error("Failed to connect to checkout fulfillment lines.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setUpdatingId(null);
     }
@@ -54,83 +54,75 @@ export function SharedStoreOrdersList({ orders, search }: OrdersListProps) {
 
   if (filtered.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center border border-dashed border-border rounded-2xl p-12 text-center bg-card/40">
+      <div className="fp-pop flex flex-col items-center justify-center border border-dashed border-primary/20 rounded-3xl p-12 text-center bg-primary/5">
         <ShoppingBag className="h-8 w-8 text-muted-foreground/60 mb-3" />
-        <p className="text-xs font-bold text-foreground">
-          {"No matching facility orders found."}
+        <p className="text-sm font-bold text-foreground">
+          {"No orders found."}
         </p>
       </div>
     );
   }
 
   return (
-    <div className="border border-border rounded-2xl bg-card overflow-hidden w-full min-w-0 shadow-sm">
-      <div className="overflow-x-auto custom-scrollbar w-full">
-        <table className="w-full min-w-[600px] text-left border-collapse text-xs md:text-sm">
-          <thead>
-            <tr className="border-b border-border bg-muted/40 font-bold text-muted-foreground text-[10px] uppercase tracking-wider select-none">
-              <th className="p-4">{"Order reference"}</th>
-              <th className="p-4">{"Purchasing Customer"}</th>
-              <th className="p-4">{"Logistics State"}</th>
-              <th className="p-4 text-right">{"Transaction Value"}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/60">
-            {filtered.map((order) => {
-              const isUpdating = updatingId === order.id;
+    <ul className="grid w-full min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+      {filtered.map((order, i) => {
+        const isUpdating = updatingId === order.id;
+        const name =
+          `${order.user?.firstName ?? ""} ${order.user?.lastName ?? ""}`.trim() ||
+          "Customer";
 
-              return (
-                <tr
-                  key={order.id}
-                  className="hover:bg-muted/30 transition-colors group"
+        return (
+          <li
+            key={order.id}
+            className="fp-reveal min-w-0 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5"
+            style={{ ["--i" as string]: Math.min(i, 8) }}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate text-base font-bold text-foreground">
+                  {name}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {`FP-${order.id.slice(-6).toUpperCase()}`}
+                </p>
+              </div>
+              <p className="shrink-0 text-base font-black text-primary">
+                {"₦"}
+                {(order.totalAmount || 0).toLocaleString()}
+              </p>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-border pt-3">
+              <span className="text-xs font-semibold text-muted-foreground">
+                Status
+              </span>
+              {isUpdating ? (
+                <Loader2 className="h-4 w-4 animate-spin text-primary" />
+              ) : (
+                <select
+                  value={order.status}
+                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                    handleOrderStatusTransition(order.id, e.target.value)
+                  }
+                  aria-label="Change order status"
+                  className={`h-11 cursor-pointer rounded-full border bg-background px-4 text-base font-semibold outline-none sm:text-sm ${
+                    order.status === "DELIVERED"
+                      ? "border-primary/20 bg-primary/10 text-primary"
+                      : order.status === "PROCESSING"
+                        ? "border-border bg-foreground/5 text-foreground"
+                        : "border-border bg-muted text-muted-foreground"
+                  }`}
                 >
-                  <td className="p-4 font-mono text-[11px] font-bold text-foreground uppercase tracking-wider">
-                    {`FP-${order.id.slice(-6).toUpperCase()}`}
-                  </td>
-                  <td className="p-4">
-                    <div className="font-bold text-foreground">
-                      {order.user?.firstName} {order.user?.lastName}
-                    </div>
-                  </td>
-                  <td className="p-4 whitespace-nowrap">
-                    <div className="flex items-center gap-2">
-                      {isUpdating ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
-                      ) : (
-                        <select
-                          value={order.status}
-                          onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                            handleOrderStatusTransition(
-                              order.id,
-                              e.target.value,
-                            )
-                          }
-                          className={`rounded-lg border px-2 py-0.5 text-[10px] font-black uppercase outline-none bg-background cursor-pointer ${
-                            order.status === "DELIVERED"
-                              ? "bg-primary/10 text-primary border-primary/20"
-                              : order.status === "PROCESSING"
-                                ? "bg-foreground/5 text-foreground border-border"
-                                : "bg-muted text-muted-foreground border-border"
-                          }`}
-                        >
-                          <option value="PENDING">{"Pending"}</option>
-                          <option value="PROCESSING">{"Processing"}</option>
-                          <option value="DELIVERED">{"Delivered"}</option>
-                          <option value="CANCELLED">{"Cancelled"}</option>
-                        </select>
-                      )}
-                    </div>
-                  </td>
-                  <td className="p-4 text-right font-bold text-foreground font-mono tabular-nums">
-                    {"₦"}
-                    {(order.totalAmount || 0).toLocaleString()}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
+                  <option value="PENDING">{"New"}</option>
+                  <option value="PROCESSING">{"Preparing"}</option>
+                  <option value="DELIVERED">{"Delivered"}</option>
+                  <option value="CANCELLED">{"Cancelled"}</option>
+                </select>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

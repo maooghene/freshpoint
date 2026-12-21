@@ -5,6 +5,14 @@ import { CalendarX, Check, Loader2 } from "lucide-react";
 import { toast } from "@/lib/toast";
 import { ClientBookingDataShape } from "./StaffDashboardClient";
 
+const BOOKING_LABEL: Record<string, string> = {
+  PENDING: "Waiting",
+  CONFIRMED: "Confirmed",
+  COMPLETED: "Done",
+  NO_SHOW: "Did not come",
+  CANCELLED: "Cancelled",
+};
+
 interface ListProps {
   bookings: ClientBookingDataShape[];
   search: string;
@@ -41,16 +49,16 @@ export function PersonalBookingsList({ bookings, search }: ListProps) {
 
       const result = await response.json();
       if (!response.ok) {
-        toast.error(result.error || "Failed to update booking ledger.");
+        toast.error(result.error || "We could not update this booking.");
         return;
       }
 
       toast.success(
-        `Booking marked as ${nextStatus.toLowerCase()} successfully.`,
+        "Booking updated.",
       );
       window.location.reload();
     } catch (err: unknown) {
-      toast.error("Endpoint operational connection exception detected.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoadingId(null);
     }
@@ -58,109 +66,89 @@ export function PersonalBookingsList({ bookings, search }: ListProps) {
 
   if (filtered.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center border border-dashed border-border rounded-2xl p-12 text-center bg-card/40">
+      <div className="fp-pop flex flex-col items-center justify-center border border-dashed border-primary/20 rounded-3xl p-12 text-center bg-primary/5">
         <CalendarX className="h-8 w-8 text-muted-foreground/60 mb-3" />
-        <p className="text-xs font-bold text-foreground">
-          {"No matching appointments found."}
+        <p className="text-sm font-bold text-foreground">
+          {"No bookings found."}
         </p>
-        <p className="text-[11px] text-muted-foreground mt-0.5">
-          {"Try modifying your query terms."}
+        <p className="text-xs text-muted-foreground mt-0.5">
+          {"Try a different name."}
         </p>
       </div>
     );
   }
 
   return (
-    <div className="border border-border rounded-2xl bg-card overflow-hidden w-full min-w-0 shadow-sm">
-      <div className="overflow-x-auto custom-scrollbar w-full">
-        <table className="w-full min-w-[650px] text-left border-collapse text-xs md:text-sm">
-          <thead>
-            <tr className="border-b border-border bg-muted/40 font-bold text-muted-foreground text-[10px] uppercase tracking-wider select-none">
-              <th className="p-4">{"Client / User"}</th>
-              <th className="p-4">{"Schedule Node"}</th>
-              <th className="p-4">{"Session Status"}</th>
-              <th className="p-4 text-right">{"Action / Revenue"}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border/60">
-            {filtered.map((booking) => {
-              const isActionable =
-                booking.status === "CONFIRMED" || booking.status === "PENDING";
-              const isLoading = loadingId === booking.id;
+    <ul className="grid w-full min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+      {filtered.map((booking, i) => {
+        const isActionable =
+          booking.status === "CONFIRMED" || booking.status === "PENDING";
+        const isLoading = loadingId === booking.id;
+        const name =
+          `${booking.user?.firstName ?? ""} ${booking.user?.lastName ?? ""}`.trim() ||
+          "Customer";
 
-              return (
-                <tr
-                  key={booking.id}
-                  className="hover:bg-muted/30 transition-colors group"
+        return (
+          <li
+            key={booking.id}
+            className="fp-reveal min-w-0 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5"
+            style={{ ["--i" as string]: Math.min(i, 8) }}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate text-base font-bold text-foreground">
+                  {name}
+                </p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {booking.user?.email}
+                </p>
+              </div>
+              <p className="shrink-0 text-base font-black text-primary">
+                {"₦"}
+                {(booking.totalAmount || 0).toLocaleString()}
+              </p>
+            </div>
+
+            <p className="mt-3 text-sm font-semibold text-foreground">
+              {new Date(booking.startTime || booking.createdAt).toLocaleDateString(
+                "en-NG",
+                { weekday: "short", day: "numeric", month: "short", year: "numeric" },
+              )}
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+              <span
+                className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-bold ${
+                  booking.status === "COMPLETED"
+                    ? "border-primary/20 bg-primary/10 text-primary"
+                    : booking.status === "CONFIRMED"
+                      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600"
+                      : "border-border bg-muted text-muted-foreground"
+                }`}
+              >
+                {BOOKING_LABEL[booking.status] ?? booking.status}
+              </span>
+              {isActionable && (
+                <button
+                  onClick={() => handleUpdateStatus(booking.id, "COMPLETED")}
+                  disabled={isLoading}
+                  type="button"
+                  className="fp-press inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
-                  <td className="p-4">
-                    <div className="font-bold text-foreground">
-                      {booking.user?.firstName} {booking.user?.lastName}
-                    </div>
-                    <div className="text-[10px] text-muted-foreground font-mono truncate max-w-[180px]">
-                      {booking.user?.email}
-                    </div>
-                  </td>
-                  <td className="p-4 whitespace-nowrap">
-                    <div className="font-semibold text-foreground">
-                      {new Date(
-                        booking.startTime || booking.createdAt,
-                      ).toLocaleDateString("en-NG", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </div>
-                    <div className="text-[10px] text-muted-foreground mt-0.5">
-                      {"Assigned Task Matrix Slot"}
-                    </div>
-                  </td>
-                  <td className="p-4 whitespace-nowrap">
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                        booking.status === "COMPLETED"
-                          ? "bg-primary/10 text-primary border-primary/20"
-                          : booking.status === "CONFIRMED"
-                            ? "bg-foreground/5 text-foreground border-border"
-                            : "bg-muted text-muted-foreground border-border"
-                      }`}
-                    >
-                      {booking.status}
-                    </span>
-                  </td>
-                  <td className="p-4 text-right">
-                    <div className="flex items-center justify-end gap-3">
-                      {isActionable && (
-                        <button
-                          onClick={() =>
-                            handleUpdateStatus(booking.id, "COMPLETED")
-                          }
-                          disabled={isLoading}
-                          type="button"
-                          className="inline-flex h-7 items-center justify-center rounded-lg bg-primary text-primary-foreground px-2.5 text-[10px] font-bold hover:opacity-90 disabled:opacity-50 shadow-sm transition-opacity"
-                        >
-                          {isLoading ? (
-                            <Loader2 className="h-3 w-3 animate-spin" />
-                          ) : (
-                            <>
-                              <Check className="mr-1 h-3 w-3" />
-                              {"Complete"}
-                            </>
-                          )}
-                        </button>
-                      )}
-                      <span className="font-mono font-bold text-foreground tabular-nums">
-                        {"₦"}
-                        {(booking.totalAmount || 0).toLocaleString()}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
+                  {isLoading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      <Check className="mr-1.5 h-4 w-4" />
+                      {"Mark as done"}
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
