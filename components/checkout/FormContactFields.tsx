@@ -21,19 +21,19 @@ export function FormContactFields({
       <div className="space-y-1.5">
         <Label
           htmlFor="email"
-          className="flex items-center gap-2 text-foreground font-bold"
+          className="flex items-center gap-2 text-sm text-foreground font-semibold"
         >
           <Mail className="h-4 w-4 text-muted-foreground" />
-          Business Email
+          Business email
         </Label>
         <Input
           id="email"
           name="email"
           type="email"
-          placeholder="contact@brand.com"
+          placeholder="hello@yourshop.com"
           disabled={isPending}
           required
-          className="rounded-xl"
+          className="h-12 rounded-2xl px-4 text-base sm:text-sm"
         />
         {state.errors?.email && (
           <p className="text-xs font-semibold text-destructive mt-0.5">
@@ -46,10 +46,10 @@ export function FormContactFields({
       <div className="space-y-1.5">
         <Label
           htmlFor="phone"
-          className="flex items-center gap-2 text-foreground font-bold"
+          className="flex items-center gap-2 text-sm text-foreground font-semibold"
         >
           <Phone className="h-4 w-4 text-muted-foreground" />
-          Store Phone
+          Shop phone number
         </Label>
         <Input
           id="phone"
@@ -58,7 +58,7 @@ export function FormContactFields({
           placeholder="08031234567"
           disabled={isPending}
           required
-          className="rounded-xl"
+          className="h-12 rounded-2xl px-4 text-base sm:text-sm"
         />
         {state.errors?.phone && (
           <p className="text-xs font-semibold text-destructive mt-0.5">

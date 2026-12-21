@@ -14,8 +14,8 @@ export function PendingApproval({ variant = "pending" }: PendingApprovalProps) {
   const Icon = isSuspended ? ShieldAlert : Clock;
 
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center p-6 w-full">
-      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-xl">
+    <main className="min-h-dvh bg-background flex items-center justify-center px-4 py-6 w-full">
+      <div className="fp-pop w-full max-w-md rounded-3xl border border-border bg-card p-6 sm:p-8 text-center shadow-xl">
         <div
           className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full ${
             isSuspended
@@ -26,19 +26,19 @@ export function PendingApproval({ variant = "pending" }: PendingApprovalProps) {
           <Icon className="h-8 w-8" aria-hidden />
         </div>
         <h1 className="text-xl font-black tracking-tight text-foreground">
-          {isSuspended ? "Your store is suspended" : "Registration received"}
+          {isSuspended ? "Your shop is suspended" : "We got your details"}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {isSuspended
-            ? "This store has been suspended by FreshPoint. If you think this is a mistake, reply to any email we sent you."
-            : "Thank you for registering. Our team is reviewing your store. This usually takes 1 to 2 days. Once it is approved you can sign in and open your dashboard."}
+            ? "FreshPoint has suspended this shop. If you think this is a mistake, reply to any email we sent you."
+            : "Thank you for signing up. Our team is checking your shop. This usually takes 1 to 2 days. When it is approved, sign in and open your dashboard."}
         </p>
         <div className="mt-6 flex flex-col gap-2">
           <Link
             href="/"
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground"
           >
-            Back to home
+            Go to home page
           </Link>
         </div>
       </div>
