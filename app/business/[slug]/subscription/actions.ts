@@ -67,9 +67,7 @@ export async function downgradeToStarter(
   // The expiry job only picks up businesses that have an expiry date, so a
   // paid tier with no expiry cannot wait for period end. Apply it now.
   const effectiveTiming: "now" | "period_end" =
-    timing === "period_end" && !business.subscriptionExpiresAt
-      ? "now"
-      : timing;
+    timing === "period_end" && !business.subscriptionExpiresAt ? "now" : timing;
 
   if (business.paystackSubscriptionCode && business.paystackEmailToken) {
     const cancelled = await disablePaystackSubscription(

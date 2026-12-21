@@ -44,8 +44,15 @@ export default function SubscriptionTierCard({
 }: SubscriptionTierCardProps) {
   const [isPending, setIsPending] = useState(false);
   const [showDowngradeChoices, setShowDowngradeChoices] = useState(false);
-  const [keptStaffIds, setKeptStaffIds] = useState<string[]>(staffOptions.slice(0, 1).map(({ id }) => id));
-  const [keptLocationIds, setKeptLocationIds] = useState<string[]>(locationOptions.filter(({ isPrimary }) => isPrimary).slice(0, 1).map(({ id }) => id));
+  const [keptStaffIds, setKeptStaffIds] = useState<string[]>(
+    staffOptions.slice(0, 1).map(({ id }) => id),
+  );
+  const [keptLocationIds, setKeptLocationIds] = useState<string[]>(
+    locationOptions
+      .filter(({ isPrimary }) => isPrimary)
+      .slice(0, 1)
+      .map(({ id }) => id),
+  );
 
   const handleClick = () => {
     if (tier === "STARTER") {
@@ -160,13 +167,13 @@ export default function SubscriptionTierCard({
       }`}
     >
       {isCurrent && (
-        <span className="absolute -top-3 left-6 inline-flex items-center rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground tracking-wide uppercase">
+        <span className="absolute -top-3 left-6 inline-flex items-center rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground tracking-wide">
           {isOnTrial ? "Free Trial" : "Current Plan"}
         </span>
       )}
 
       <div className="mb-6">
-        <h2 className="text-xl font-black tracking-tight text-foreground">
+        <h2 className="text-xl font-extrabold tracking-tight text-foreground">
           {label}
         </h2>
         <div className="mt-4 flex items-baseline gap-1">
@@ -179,7 +186,7 @@ export default function SubscriptionTierCard({
             </span>
           )}
         </div>
-        <p className="mt-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+        <p className="mt-2 text-xs font-semibold text-muted-foreground">
           {(commissionRate * 100).toFixed(0)}% Platform Commission
         </p>
       </div>
@@ -205,23 +212,44 @@ export default function SubscriptionTierCard({
       {showDowngradeChoices && tier === "STARTER" && !isCurrent ? (
         <div className="space-y-3">
           {staffOptions.length > 1 && (
-            <fieldset className="rounded-xl border border-border p-3">
-              <legend className="px-1 text-xs font-bold">Keep 1 staff account</legend>
+            <fieldset className="rounded-2xl border border-border p-3">
+              <legend className="px-1 text-xs font-bold">
+                Choose 1 team member to keep
+              </legend>
               {staffOptions.map((staff) => (
-                <label key={staff.id} className="flex items-center gap-2 py-1 text-xs">
-                  <input type="radio" name="downgradeStaff" checked={keptStaffIds[0] === staff.id} onChange={() => setKeptStaffIds([staff.id])} />
+                <label
+                  key={staff.id}
+                  className="flex items-center gap-2 py-1.5 text-sm"
+                >
+                  <input
+                    type="radio"
+                    name="downgradeStaff"
+                    checked={keptStaffIds[0] === staff.id}
+                    onChange={() => setKeptStaffIds([staff.id])}
+                  />
                   {staff.name}
                 </label>
               ))}
             </fieldset>
           )}
           {locationOptions.length > 1 && (
-            <fieldset className="rounded-xl border border-border p-3">
-              <legend className="px-1 text-xs font-bold">Keep 1 location</legend>
+            <fieldset className="rounded-2xl border border-border p-3">
+              <legend className="px-1 text-xs font-bold">
+                Choose 1 location to keep
+              </legend>
               {locationOptions.map((location) => (
-                <label key={location.id} className="flex items-center gap-2 py-1 text-xs">
-                  <input type="radio" name="downgradeLocation" checked={keptLocationIds[0] === location.id} onChange={() => setKeptLocationIds([location.id])} />
-                  {location.name}{location.isPrimary ? " (Primary)" : ""}
+                <label
+                  key={location.id}
+                  className="flex items-center gap-2 py-1.5 text-sm"
+                >
+                  <input
+                    type="radio"
+                    name="downgradeLocation"
+                    checked={keptLocationIds[0] === location.id}
+                    onChange={() => setKeptLocationIds([location.id])}
+                  />
+                  {location.name}
+                  {location.isPrimary ? " (Primary)" : ""}
                 </label>
               ))}
             </fieldset>
@@ -230,7 +258,7 @@ export default function SubscriptionTierCard({
             type="button"
             onClick={() => void requestDowngrade("now")}
             disabled={isPending}
-            className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-primary text-primary-foreground"
+            className="w-full h-12 px-5 rounded-full font-bold text-sm bg-primary text-primary-foreground"
           >
             Downgrade now
           </button>
@@ -238,14 +266,14 @@ export default function SubscriptionTierCard({
             type="button"
             onClick={() => void requestDowngrade("period_end")}
             disabled={isPending}
-            className="w-full py-3 px-4 rounded-xl font-bold text-sm border border-border"
+            className="w-full h-12 px-5 rounded-full font-bold text-sm border border-border"
           >
             Keep paid plan until expiry
           </button>
           <button
             type="button"
             onClick={() => setShowDowngradeChoices(false)}
-            className="w-full text-xs text-muted-foreground py-1"
+            className="w-full text-sm text-muted-foreground py-2"
           >
             Cancel
           </button>
@@ -255,7 +283,7 @@ export default function SubscriptionTierCard({
           type="button"
           onClick={() => void runPlanChange()}
           disabled={isPending}
-          className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-primary text-primary-foreground flex items-center justify-center gap-2 disabled:opacity-60"
+          className="w-full h-12 px-5 rounded-full font-bold text-sm bg-primary text-primary-foreground flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
           {isPending ? "Please wait..." : `Subscribe to keep ${label}`}
@@ -266,7 +294,7 @@ export default function SubscriptionTierCard({
             type="button"
             onClick={() => void startTrial()}
             disabled={isPending}
-            className="w-full py-3 px-4 rounded-xl font-bold text-sm bg-primary text-primary-foreground shadow-md shadow-primary/10 flex items-center justify-center gap-2 disabled:opacity-60"
+            className="w-full h-12 px-5 rounded-full font-bold text-sm bg-primary text-primary-foreground shadow-md shadow-primary/10 flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
             {isPending ? "Please wait..." : `Start ${trialDays}-day free trial`}
@@ -275,34 +303,34 @@ export default function SubscriptionTierCard({
             type="button"
             onClick={() => void runPlanChange()}
             disabled={isPending}
-            className="w-full text-xs font-semibold text-muted-foreground underline underline-offset-4 py-1 disabled:opacity-60"
+            className="w-full text-sm font-semibold text-muted-foreground underline underline-offset-4 py-2 disabled:opacity-60"
           >
             or subscribe now
           </button>
-          <p className="text-center text-[11px] text-muted-foreground">
+          <p className="text-center text-xs text-muted-foreground">
             No card needed to try it.
           </p>
         </div>
       ) : (
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={isCurrent || isPending}
-        className={`w-full py-3 px-4 rounded-xl font-bold text-sm tracking-tight transition-all duration-200 flex items-center justify-center gap-2 ${
-          isCurrent
-            ? "bg-muted text-muted-foreground cursor-not-allowed border border-border/40"
-            : "bg-primary text-primary-foreground hover:bg-primary/95 shadow-md shadow-primary/10 active:scale-[0.98]"
-        }`}
-      >
-        {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-        {isCurrent
-          ? "Active"
-          : isPending
-            ? "Please wait..."
-            : tier === "STARTER"
-              ? "Downgrade"
-              : "Subscribe"}
-      </button>
+        <button
+          type="button"
+          onClick={handleClick}
+          disabled={isCurrent || isPending}
+          className={`w-full h-12 px-5 rounded-full font-bold text-sm tracking-tight transition-all duration-200 flex items-center justify-center gap-2 ${
+            isCurrent
+              ? "bg-muted text-muted-foreground cursor-not-allowed border border-border/40"
+              : "bg-primary text-primary-foreground hover:bg-primary/95 shadow-md shadow-primary/10 active:scale-[0.98]"
+          }`}
+        >
+          {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+          {isCurrent
+            ? "Active"
+            : isPending
+              ? "Please wait..."
+              : tier === "STARTER"
+                ? "Switch to Starter"
+                : "Subscribe"}
+        </button>
       )}
     </div>
   );

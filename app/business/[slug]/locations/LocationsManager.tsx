@@ -99,7 +99,7 @@ export function LocationsManager({
         {locations.map((loc) => (
           <div
             key={loc.id}
-            className="rounded-xl border border-border bg-card p-4 shadow-xs text-card-foreground flex items-start justify-between gap-4"
+            className="rounded-3xl border border-border bg-card p-4 shadow-sm text-card-foreground flex items-start justify-between gap-4"
           >
             <div className="flex items-start gap-3 min-w-0">
               <div className="rounded-lg bg-muted border border-border p-2 shrink-0">
@@ -111,13 +111,13 @@ export function LocationsManager({
                     {loc.name}
                   </h3>
                   {loc.isPrimary && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 dark:text-emerald-400 dark:bg-emerald-950 dark:border-emerald-900">
-                      <Star className="h-2.5 w-2.5" />
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 dark:text-emerald-400 dark:bg-emerald-950 dark:border-emerald-900">
+                      <Star className="size-3" />
                       Primary
                     </span>
                   )}
                   {!loc.isActive && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground bg-muted border border-border rounded-full px-2 py-0.5">
+                    <span className="text-xs font-bold text-muted-foreground bg-muted border border-border rounded-full px-2 py-0.5">
                       Inactive
                     </span>
                   )}
@@ -125,7 +125,7 @@ export function LocationsManager({
                 <p className="text-xs text-muted-foreground mt-1 truncate">
                   {loc.address}
                 </p>
-                <p className="text-[11px] text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   Delivery radius:{" "}
                   {loc.deliveryRadiusKm != null
                     ? `${loc.deliveryRadiusKm}km (custom)`
@@ -138,10 +138,10 @@ export function LocationsManager({
       </div>
 
       {/* Add location form */}
-      <div className="w-full rounded-xl border border-border bg-card p-6 shadow-xs text-card-foreground">
+      <div className="w-full rounded-3xl border border-border bg-card p-5 sm:p-6 shadow-sm text-card-foreground">
         <div className="mb-6 border-b border-border pb-4">
           <h2 className="text-xl font-semibold text-foreground tracking-tight">
-            Add a Location
+            Add a location
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
             {canAdd
@@ -155,7 +155,7 @@ export function LocationsManager({
             <div>
               <label
                 htmlFor="name"
-                className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1"
+                className="block text-sm font-semibold text-foreground mb-1.5"
               >
                 Location Name
               </label>
@@ -165,7 +165,7 @@ export function LocationsManager({
                 type="text"
                 disabled={isPending}
                 placeholder="e.g. Abuja Branch"
-                className="w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                className="w-full h-12 px-4 rounded-2xl border border-input bg-background text-base sm:text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
               />
               {state.errors?.name && (
                 <p className="text-xs text-destructive mt-1 font-medium">
@@ -177,7 +177,7 @@ export function LocationsManager({
             <div>
               <label
                 htmlFor="address"
-                className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1"
+                className="block text-sm font-semibold text-foreground mb-1.5"
               >
                 Address
               </label>
@@ -187,7 +187,7 @@ export function LocationsManager({
                 type="text"
                 disabled={isPending}
                 placeholder="Street, city, state"
-                className="w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                className="w-full h-12 px-4 rounded-2xl border border-input bg-background text-base sm:text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
               />
               {state.errors?.address && (
                 <p className="text-xs text-destructive mt-1 font-medium">
@@ -197,7 +197,7 @@ export function LocationsManager({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1">
+              <label className="block text-sm font-semibold text-foreground mb-1.5">
                 Coordinates
               </label>
               <input type="hidden" name="latitude" value={coords?.lat ?? ""} />
@@ -206,7 +206,7 @@ export function LocationsManager({
                 type="button"
                 onClick={handleCaptureLocation}
                 disabled={isPending || isLocating}
-                className="w-full h-10 px-3 rounded-lg border border-input bg-muted/50 text-sm text-foreground flex items-center justify-center gap-2 cursor-pointer hover:bg-muted transition-colors disabled:opacity-50"
+                className="w-full h-12 px-4 rounded-2xl border border-input bg-muted/50 text-sm text-foreground flex items-center justify-center gap-2 cursor-pointer hover:bg-muted transition-colors disabled:opacity-50"
               >
                 <Crosshair className="h-3.5 w-3.5" />
                 {isLocating
@@ -220,7 +220,7 @@ export function LocationsManager({
                   {state.errors.latitude?.[0] || state.errors.longitude?.[0]}
                 </p>
               )}
-              <p className="text-[11px] text-muted-foreground mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 Stand at the branch (or its address) when capturing, for
                 accurate delivery-radius calculations.
               </p>
@@ -229,7 +229,7 @@ export function LocationsManager({
             <div>
               <label
                 htmlFor="deliveryRadiusKm"
-                className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1"
+                className="block text-sm font-semibold text-foreground mb-1.5"
               >
                 Delivery Radius (Km)
               </label>
@@ -241,7 +241,7 @@ export function LocationsManager({
                 min="0.1"
                 disabled={isPending}
                 placeholder="Leave blank for standard default"
-                className="w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                className="w-full h-12 px-4 rounded-2xl border border-input bg-background text-base sm:text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
               />
               {state.errors?.deliveryRadiusKm && (
                 <p className="text-xs text-destructive mt-1 font-medium">
@@ -254,7 +254,7 @@ export function LocationsManager({
               <Button
                 type="submit"
                 disabled={isPending}
-                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 rounded-xl px-4 cursor-pointer"
+                className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold h-12 rounded-full px-6 cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 {isPending ? "Adding..." : "Add Location"}
@@ -265,7 +265,7 @@ export function LocationsManager({
           <button
             type="button"
             onClick={handleLockedAddClick}
-            className="w-full h-10 px-3 rounded-lg border border-input bg-muted/50 text-sm text-muted-foreground flex items-center justify-between cursor-pointer hover:bg-muted transition-colors"
+            className="w-full h-12 px-4 rounded-2xl border border-input bg-muted/50 text-sm text-muted-foreground flex items-center justify-between cursor-pointer hover:bg-muted transition-colors"
           >
             <span>Add another location (Pro plan required)</span>
             <Lock className="h-3.5 w-3.5 shrink-0" />

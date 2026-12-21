@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
-import { WalletIcon } from "lucide-react";
+import { PageHeading } from "@/components/business/PageHeading";
 import SubscriptionTierCard from "./SubscriptionTierCard";
 import { TIER_COMMISSION_RATES, TRIAL_DAYS } from "@/lib/subscription-tiers";
 import type { SubscriptionTier } from "@prisma/client";
@@ -25,7 +25,11 @@ const pct = (tier: SubscriptionTier) =>
 
 // How much monthly sales through FreshPoint a plan needs to pay for itself
 // compared with the plan below it, from the commission it saves.
-function breakEven(price: number, rateBefore: number, rateAfter: number): string {
+function breakEven(
+  price: number,
+  rateBefore: number,
+  rateAfter: number,
+): string {
   const sales = Math.round(price / (rateBefore - rateAfter) / 1000) * 1000;
   return `₦${sales.toLocaleString("en-NG")}`;
 }
@@ -39,21 +43,21 @@ const TIER_COPY: Record<
     price: "Free",
     features: [
       `${pct("STARTER")} commission on bookings and orders`,
-      "1 staff account (just you)",
-      "Basic totals — orders & revenue",
-      "Standard booking confirmation",
-      "Standard listing in Explore",
+      "1 team account (just you)",
+      "Simple totals for orders and money",
+      "Normal booking confirmation",
+      "Normal listing on Explore",
     ],
   },
   GROWTH: {
     label: "Growth",
     price: `₦${PLAN_PRICE_NAIRA.GROWTH.toLocaleString("en-NG")}/mo`,
     features: [
-      `${pct("GROWTH")} commission — keep more of every sale`,
-      "Unlimited staff accounts",
-      "Full analytics dashboard",
-      "Automatic booking reminders by email — fewer no-shows",
-      "Listed above Starter shops in Explore",
+      `${pct("GROWTH")} commission, so you keep more of each sale`,
+      "As many team accounts as you need",
+      "Full numbers and charts",
+      "Reminder emails before bookings, so fewer people miss them",
+      "Shown above Starter shops on Explore",
     ],
     note: `Pays for itself from about ${breakEven(PLAN_PRICE_NAIRA.GROWTH, TIER_COMMISSION_RATES.STARTER, TIER_COMMISSION_RATES.GROWTH)} a month in sales through FreshPoint, compared with Starter.`,
   },
@@ -62,11 +66,11 @@ const TIER_COPY: Record<
     price: `₦${PLAN_PRICE_NAIRA.PRO.toLocaleString("en-NG")}/mo`,
     features: [
       "Everything in Growth",
-      `${pct("PRO")} commission — our lowest rate`,
-      "Sponsored placement — shown first in Explore",
-      "Timed storefront promotions with a countdown",
-      "Broadcast messages to your customers",
-      "Multiple locations",
+      `${pct("PRO")} commission, our lowest rate`,
+      "Sponsored spot, shown first on Explore",
+      "Timed offers with a countdown",
+      "Send messages to your customers",
+      "More than one location",
     ],
     note: `Pays for itself from about ${breakEven(PLAN_PRICE_NAIRA.PRO, TIER_COMMISSION_RATES.STARTER, TIER_COMMISSION_RATES.PRO)} a month in sales compared with Starter, before counting the extra customers Sponsored placement brings.`,
   },
@@ -88,8 +92,16 @@ export default async function SubscriptionPage({ params }: PageProps) {
       owner: true,
       // Only active staff and locations can be kept on a downgrade; inactive
       // ones are ignored by the server, so do not offer them.
-      staff: { where: { isActive: true }, select: { id: true, name: true, email: true, isActive: true }, orderBy: { createdAt: "asc" } },
-      locations: { where: { isActive: true }, select: { id: true, name: true, isPrimary: true, isActive: true }, orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }] },
+      staff: {
+        where: { isActive: true },
+        select: { id: true, name: true, email: true, isActive: true },
+        orderBy: { createdAt: "asc" },
+      },
+      locations: {
+        where: { isActive: true },
+        select: { id: true, name: true, isPrimary: true, isActive: true },
+        orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
+      },
     },
   });
 
@@ -119,28 +131,26 @@ export default async function SubscriptionPage({ params }: PageProps) {
   }
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-5xl min-h-dvh text-foreground transition-colors duration-200">
-      <div className="mb-8 flex items-center gap-4 border-b border-border/40 pb-6">
-        <div className="rounded-xl bg-muted border border-border p-3 shrink-0 flex items-center justify-center">
-          <WalletIcon className="h-6 w-6 text-muted-foreground" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
-            Subscription Plan
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-            Choose the plan that fits{" "}
-            <span className="font-bold text-foreground bg-muted border border-border/60 px-1.5 py-0.5 rounded-md text-xs font-mono">
-              {business.slug}
-            </span>
-            . You can switch anytime — no lock-in. Paid plans renew each month
-            by card.
-          </p>
-        </div>
+    <main className="container mx-auto px-4 py-6 sm:py-8 max-w-5xl min-h-dvh text-foreground transition-colors duration-200">
+      <div className="mb-8">
+        <PageHeading
+          plain="Your"
+          accent="plan"
+          description={
+            <>
+              Pick the plan for{" "}
+              <span className="rounded-md border border-border/60 bg-muted px-1.5 py-0.5 font-mono text-xs font-bold text-foreground">
+                {business.slug}
+              </span>
+              . You can change it any time. Paid plans renew every month by
+              card.
+            </>
+          }
+        />
       </div>
 
       {business.isOnTrial && business.subscriptionExpiresAt && (
-        <div className="mb-6 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3">
+        <div className="mb-6 flex items-center gap-3 rounded-3xl border border-primary/30 bg-primary/5 px-4 py-3">
           <CalendarClockIcon className="h-5 w-5 shrink-0 text-primary" />
           <p className="text-sm text-muted-foreground">
             You&apos;re on a free{" "}
@@ -155,8 +165,8 @@ export default async function SubscriptionPage({ params }: PageProps) {
                 year: "numeric",
               })}
             </span>
-            . Subscribe before then to keep your plan; otherwise your business
-            moves back to Starter.
+            . Subscribe before then to keep your plan. If you do not, your shop
+            goes back to Starter.
           </p>
         </div>
       )}
@@ -190,15 +200,15 @@ export default async function SubscriptionPage({ params }: PageProps) {
                     <span className="font-semibold">
                       {business.subscriptionTier}
                     </span>{" "}
-                    plan renewal is overdue — payment on{" "}
+                    plan payment is late. Your payment on{" "}
                     <span className="font-semibold">
                       {business.subscriptionExpiresAt.toLocaleDateString(
                         "en-NG",
                         { day: "numeric", month: "long", year: "numeric" },
                       )}
                     </span>{" "}
-                    may have failed. If this doesn&apos;t resolve soon, your
-                    account will be moved to Starter.
+                    may have failed. If it is not fixed soon, your shop will
+                    move to Starter.
                   </>
                 ) : (
                   <>
@@ -240,7 +250,9 @@ export default async function SubscriptionPage({ params }: PageProps) {
             trialDays={TRIAL_DAYS}
             note={TIER_COPY[tier].note}
             staffOptions={business.staff.map(({ id, name }) => ({ id, name }))}
-            locationOptions={business.locations.map(({ id, name, isPrimary }) => ({ id, name, isPrimary }))}
+            locationOptions={business.locations.map(
+              ({ id, name, isPrimary }) => ({ id, name, isPrimary }),
+            )}
           />
         ))}
       </div>

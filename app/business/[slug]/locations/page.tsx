@@ -5,7 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
 import { LocationsManager } from "./LocationsManager";
-import { MapPin } from "lucide-react";
+import { PageHeading } from "@/components/business/PageHeading";
 
 interface PageProps {
   params: Promise<{
@@ -76,23 +76,21 @@ export default async function LocationsPage({ params }: PageProps) {
   }));
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-4xl min-h-dvh text-foreground transition-colors duration-200">
-      <div className="mb-8 flex items-center gap-4 border-b border-border/40 pb-6">
-        <div className="rounded-xl bg-muted border border-border p-3 shrink-0 flex items-center justify-center">
-          <MapPin className="h-6 w-6 text-muted-foreground" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
-            Locations
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-            Manage the physical branches customers can book or order from for{" "}
-            <span className="font-bold text-foreground bg-muted border border-border/60 px-1.5 py-0.5 rounded-md text-xs font-mono">
-              {business.slug}
-            </span>
-            .
-          </p>
-        </div>
+    <main className="container mx-auto px-4 py-6 sm:py-8 max-w-4xl min-h-dvh text-foreground transition-colors duration-200">
+      <div className="mb-8">
+        <PageHeading
+          plain="Shop"
+          accent="locations"
+          description={
+            <>
+              The branches customers can book or order from for{" "}
+              <span className="rounded-md border border-border/60 bg-muted px-1.5 py-0.5 font-mono text-xs font-bold text-foreground">
+                {business.slug}
+              </span>
+              .
+            </>
+          }
+        />
       </div>
 
       <LocationsManager
