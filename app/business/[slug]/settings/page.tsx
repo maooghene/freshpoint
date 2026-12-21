@@ -6,7 +6,7 @@ import { getBusinessCategories } from "@/lib/actions/admin-categories";
 import { authorizeBusinessAccess } from "@/lib/authorize-business-access";
 import { SettingsForm } from "./SettingsForm";
 import { BookingPolicyForm } from "./BookingPolicyForm";
-import { Building2 } from "lucide-react";
+import { PageHeading } from "@/components/business/PageHeading";
 
 interface PageProps {
   params: Promise<{
@@ -104,27 +104,14 @@ export default async function VendorSettingsPage({ params }: PageProps) {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-4xl min-h-dvh text-foreground transition-colors duration-200">
-      <div className="mb-8 flex items-center gap-4 border-b border-border/40 pb-6">
-        <div className="rounded-xl bg-muted border border-border p-3 shrink-0 flex items-center justify-center">
-          <Building2 className="h-6 w-6 text-muted-foreground" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
-            Merchant Settings
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-            Manage profile information, localization addresses, and active
-            metadata for{" "}
-            <span className="font-bold text-foreground bg-muted border border-border/60 px-1.5 py-0.5 rounded-md text-xs font-mono">
-              {business.slug}
-            </span>
-            .
-          </p>
-        </div>
-      </div>
+    <main className="mx-auto w-full max-w-3xl pb-28 text-foreground">
+      <PageHeading
+        plain="Shop"
+        accent="settings"
+        description="Update your shop details, delivery prices and booking rules."
+      />
 
-      <div className="grid gap-6">
+      <div className="mt-6 grid gap-6">
         <SettingsForm
           business={serializedBusinessForForm}
           categoryOptions={categoryOptions}
