@@ -60,8 +60,8 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
     const nextBanState = !isUserBanned;
 
     const confirmMessage = nextBanState
-      ? `Are you sure you want to block ${complaint.user.firstName || "this user"}? Their client profile and any business they own will be closed immediately.`
-      : `Do you want to restore access for ${complaint.user.firstName || "this user"}?`;
+      ? `Block ${complaint.user.firstName || "this customer"}? Their account and any shop they own will be closed right away.`
+      : `Let ${complaint.user.firstName || "this customer"} use the app again?`;
 
     if (!confirm(confirmMessage)) return;
 
@@ -80,7 +80,7 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
 
   return (
     <Card
-      className={`border-border bg-card shadow-sm rounded-2xl ${isPending ? "opacity-60 pointer-events-none" : ""}`}
+      className={`border-border bg-card shadow-sm rounded-3xl ${isPending ? "opacity-60 pointer-events-none" : ""}`}
     >
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -89,12 +89,12 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
               <div className="flex flex-wrap items-center gap-2">
                 {status === "OPEN" && (
                   <Badge className="bg-destructive/10 text-destructive border-destructive/20 gap-1 text-xs">
-                    <AlertCircle className="h-3 w-3" /> Not Started
+                    <AlertCircle className="h-3 w-3" /> Not started
                   </Badge>
                 )}
                 {status === "IN_PROGRESS" && (
                   <Badge className="bg-sky-500/10 text-sky-600 border-sky-500/20 gap-1 text-xs">
-                    <Clock className="h-3 w-3" /> Being Fixed
+                    <Clock className="h-3 w-3" /> Being fixed
                   </Badge>
                 )}
                 {status === "RESOLVED" && (
@@ -105,8 +105,8 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
               </div>
 
               {isUserBanned && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white uppercase tracking-wider">
-                  Account Banned
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">
+                  Account banned
                 </span>
               )}
             </div>
@@ -115,7 +115,7 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
               {complaint.summary}
             </CardTitle>
             <CardDescription className="text-xs">
-              Sent by {complaint.user.firstName || "Customer"} (
+              Sent by {complaint.user.firstName || "a customer"} (
               {complaint.user.email}) on{" "}
               {new Date(complaint.createdAt).toLocaleString("en-NG")}
             </CardDescription>
@@ -126,13 +126,13 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
       <CardContent className="space-y-4">
         <div className="text-xs text-muted-foreground grid grid-cols-1 sm:grid-cols-2 gap-2 bg-muted/40 p-2.5 rounded-lg border border-border">
           <div>
-            <span className="font-semibold text-foreground">Store Name:</span>{" "}
-            {complaint.business?.name ?? "Main Platform"}
+            <span className="font-semibold text-foreground">Shop:</span>{" "}
+            {complaint.business?.name ?? "FreshPoint (general)"}
           </div>
           {complaint.orderCode && (
             <div>
               <span className="font-semibold text-foreground">
-                Order Number:
+                Order number:
               </span>{" "}
               #{complaint.orderCode}
             </div>
@@ -140,7 +140,7 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
           {complaint.bookingId && (
             <div>
               <span className="font-semibold text-foreground">
-                Booking Number:
+                Booking number:
               </span>{" "}
               {complaint.bookingId.slice(0, 8)}
             </div>
@@ -153,7 +153,7 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
             size="sm"
             variant="ghost"
             onClick={handleToggleBan}
-            className={`h-9 px-3 rounded-xl text-xs font-bold gap-2 cursor-pointer w-full sm:w-auto justify-center ${
+            className={`h-11 px-4 rounded-full text-sm font-bold gap-2 cursor-pointer w-full sm:w-auto justify-center ${
               isUserBanned
                 ? "text-emerald-600 hover:bg-emerald-50"
                 : "text-rose-600 hover:bg-rose-50"
@@ -165,7 +165,7 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
               <UserX className="h-4 w-4" />
             )}
             <span>
-              {isUserBanned ? "Unblock Account" : "Block Customer Account"}
+              {isUserBanned ? "Allow account back" : "Block this customer"}
             </span>
           </Button>
 
@@ -176,17 +176,17 @@ export function ComplaintCard({ complaint }: ComplaintCardProps) {
                   size="sm"
                   variant="outline"
                   onClick={() => handleStatusChange("IN_PROGRESS")}
-                  className="h-9 px-4 rounded-xl text-xs font-semibold cursor-pointer w-full sm:w-auto"
+                  className="h-11 px-5 rounded-full text-sm font-semibold cursor-pointer w-full sm:w-auto"
                 >
-                  Start Working On It
+                  Start fixing it
                 </Button>
               )}
               <Button
                 size="sm"
                 onClick={() => handleStatusChange("RESOLVED")}
-                className="h-9 px-4 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer shadow-sm w-full sm:w-auto"
+                className="h-11 px-5 rounded-full text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer shadow-sm w-full sm:w-auto"
               >
-                Mark As Fixed
+                Mark as fixed
               </Button>
             </div>
           )}
