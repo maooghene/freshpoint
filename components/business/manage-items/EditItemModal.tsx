@@ -89,7 +89,7 @@ export function EditItemModal({
   });
 
   const inputClass =
-    "w-full px-4 py-2.5 rounded-xl border border-primary/10 focus:border-primary focus:ring-1 focus:ring-primary outline-none bg-background text-foreground disabled:opacity-60";
+    "w-full h-12 px-4 rounded-2xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none bg-background text-base sm:text-sm text-foreground disabled:opacity-60";
 
   // Only meaningful once a business has 2+ locations — a single-location
   // business has nothing to override against.
@@ -97,23 +97,24 @@ export function EditItemModal({
     MULTI_LOCATION_ENABLED && locationOverrides.length > 1;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-      <div className="bg-background rounded-2xl border border-primary/10 shadow-2xl w-full max-w-md overflow-hidden max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4 animate-in fade-in duration-150">
+      <div className="bg-background rounded-t-3xl sm:rounded-3xl border border-border shadow-2xl w-full max-w-md overflow-hidden max-h-[92dvh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b shrink-0 select-none">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b shrink-0 select-none">
           <h3 className="text-lg font-bold text-foreground">
-            Edit {item.type === "SERVICE" ? "Service" : "Product"}
+            Change this {item.type === "SERVICE" ? "service" : "product"}
           </h3>
           <button
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            aria-label="Close"
+            className="flex size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
           >
             <X size={20} />
           </button>
         </div>
 
         {/* Body + Actions */}
-        <div className="p-6 space-y-5 overflow-y-auto scrollbar-thin">
+        <div className="p-5 sm:p-6 space-y-5 overflow-y-auto scrollbar-thin">
           <div>
             <label className="text-sm font-medium text-muted-foreground block mb-1 select-none">
               Name
@@ -121,7 +122,7 @@ export function EditItemModal({
             <input
               type="text"
               {...field("name")}
-              placeholder="Enter name"
+              placeholder="Name"
               className={inputClass}
               required
             />
@@ -134,7 +135,7 @@ export function EditItemModal({
             <textarea
               {...field("description")}
               rows={3}
-              placeholder="Brief description..."
+              placeholder="Tell customers what they get"
               className={`${inputClass} resize-y`}
             />
           </div>
@@ -154,7 +155,7 @@ export function EditItemModal({
             {!isProduct ? (
               <div>
                 <label className="text-sm font-medium text-muted-foreground block mb-1 select-none">
-                  Duration (mins)
+                  How long (minutes)
                 </label>
                 <input
                   type="number"
@@ -166,7 +167,7 @@ export function EditItemModal({
             ) : (
               <div>
                 <label className="text-sm font-medium text-muted-foreground block mb-1 select-none">
-                  Stock
+                  How many in stock
                 </label>
                 <input
                   type="number"
@@ -191,7 +192,7 @@ export function EditItemModal({
               )}
 
               <p className="text-xs text-muted-foreground font-semibold uppercase tracking-widest pt-2 select-none">
-                Inventory Details
+                Stock details
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -201,13 +202,13 @@ export function EditItemModal({
                   <input
                     type="text"
                     {...field("sku")}
-                    placeholder="e.g. PROD-001"
+                    placeholder="Example: PROD-001"
                     className={inputClass}
                   />
                 </div>
                 <div>
                   <label className="text-sm font-medium text-muted-foreground block mb-1 select-none">
-                    Cost Price (₦)
+                    What you paid (₦)
                   </label>
                   <input
                     type="number"
@@ -233,16 +234,16 @@ export function EditItemModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-xl border border-border bg-background text-foreground font-medium transition-colors cursor-pointer hover:bg-muted"
+              className="flex-1 h-12 rounded-full border border-border bg-background text-foreground font-semibold transition-colors cursor-pointer hover:bg-muted"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={onSubmit}
-              className="flex-1 py-3 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 font-medium transition-colors cursor-pointer"
+              className="fp-press flex-1 h-12 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 font-bold transition-colors cursor-pointer"
             >
-              Save Changes
+              Save
             </button>
           </div>
 
@@ -268,10 +269,10 @@ export function EditItemModal({
                 <div className="flex items-center gap-2 text-foreground font-medium">
                   <MapPin className="h-4 w-4 text-emerald-600" />
                   <h4 className="text-sm font-semibold tracking-tight">
-                    Location Pricing
+                    Prices by branch
                   </h4>
                 </div>
-                <p className="text-[11px] text-muted-foreground -mt-1">
+                <p className="text-xs text-muted-foreground -mt-1">
                   Leave price blank to use the standard ₦{item.price} price for
                   that branch.
                 </p>
@@ -291,7 +292,7 @@ export function EditItemModal({
                             </span>
                           )}
                         </span>
-                        <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground cursor-pointer">
+                        <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer">
                           <input
                             type="checkbox"
                             checked={row.isAvailable}
@@ -316,7 +317,7 @@ export function EditItemModal({
                         }
                         placeholder={`Default: ₦${item.price}`}
                         disabled={savingOverrides}
-                        className="w-full h-9 px-3 rounded-lg border border-input bg-background text-xs text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+                        className="w-full h-11 px-3 rounded-2xl border border-input bg-background text-base sm:text-sm text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
                       />
                     </div>
                   ))}
@@ -326,9 +327,9 @@ export function EditItemModal({
                   type="button"
                   onClick={onSaveOverrides}
                   disabled={savingOverrides}
-                  className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                  className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  {savingOverrides ? "Saving..." : "Save Location Pricing"}
+                  {savingOverrides ? "Saving..." : "Save branch prices"}
                 </button>
               </div>
             )

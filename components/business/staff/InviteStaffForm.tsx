@@ -55,72 +55,71 @@ export default function InviteStaffForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-card border border-border rounded-2xl p-5 space-y-5 shadow-sm animate-in fade-in slide-in-from-top-2 duration-200"
+      className="fp-pop bg-card border border-border rounded-3xl p-5 space-y-5 shadow-sm sm:p-6"
     >
-      <h3 className="font-extrabold text-foreground text-sm">
-        Send Onboarding Invitation
+      <h3 className="font-extrabold text-foreground text-lg">
+        Invite a team member
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-            <UserRound size={10} className="text-primary" /> Staff Full Name
+          <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+            <UserRound size={14} className="text-primary" /> Full name
           </label>
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Samuel Okafor"
-            className="rounded-xl h-11 bg-background"
+            placeholder="Example: Samuel Okafor"
+            className="rounded-2xl h-12 bg-background text-base sm:text-sm"
             disabled={addingStaff}
             required
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-            <MailIcon size={10} className="text-primary" /> Invitation Email
+          <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+            <MailIcon size={14} className="text-primary" /> Email address
           </label>
           <Input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="samuel@gmail.com"
-            className="rounded-xl h-11 bg-background"
+            className="rounded-2xl h-12 bg-background text-base sm:text-sm"
             disabled={addingStaff}
             required
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-            <BriefcaseIcon size={10} className="text-primary" /> Speciality Role
+          <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+            <BriefcaseIcon size={14} className="text-primary" /> What they do
           </label>
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="border border-border rounded-xl px-3 h-11 bg-background outline-none text-xs font-bold text-foreground w-full cursor-pointer focus:border-primary transition-all shadow-xs"
+            className="border border-border rounded-2xl px-4 h-12 bg-background outline-none text-base sm:text-sm font-semibold text-foreground w-full cursor-pointer focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all"
             disabled={addingStaff}
           >
-            <option value="Barber"> Senior Barber</option>
+            <option value="Barber"> Barber</option>
             <option value="Hair Stylist"> Hair Stylist</option>
             <option value="Nail Technician"> Nail Technician</option>
-            <option value="Therapist"> Massage Therapist</option>
-            <option value="Specialist"> General Specialist</option>
+            <option value="Therapist"> Massage therapist</option>
+            <option value="Specialist"> General staff</option>
           </select>
         </div>
 
         {showLocationPicker && (
           <div className="flex flex-col gap-1.5 md:col-span-3">
-            <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
-              <MapPinIcon size={10} className="text-primary" /> Assigned
-              Location
+            <label className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+              <MapPinIcon size={14} className="text-primary" /> Location
             </label>
             <select
               value={locationId}
               onChange={(e) => setLocationId(e.target.value)}
-              className="border border-border rounded-xl px-3 h-11 bg-background outline-none text-xs font-bold text-foreground w-full cursor-pointer focus:border-primary transition-all shadow-xs"
+              className="border border-border rounded-2xl px-4 h-12 bg-background outline-none text-base sm:text-sm font-semibold text-foreground w-full cursor-pointer focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all"
               disabled={addingStaff}
             >
-              <option value="">All locations (Owner/Manager access)</option>
+              <option value="">All locations</option>
               {locations.map((loc) => (
                 <option key={loc.id} value={loc.id}>
                   {loc.name}
@@ -132,12 +131,12 @@ export default function InviteStaffForm({
         )}
       </div>
 
-      <div className="flex justify-end gap-2.5 border-t pt-4">
+      <div className="flex justify-end gap-2.5 border-t border-border pt-4">
         <Button
           type="button"
           onClick={onCancel}
           variant="outline"
-          className="rounded-xl h-10 text-xs font-bold cursor-pointer"
+          className="rounded-full h-11 px-5 text-sm font-bold cursor-pointer"
           disabled={addingStaff}
         >
           Cancel
@@ -145,12 +144,12 @@ export default function InviteStaffForm({
         <Button
           type="submit"
           disabled={addingStaff}
-          className="rounded-xl font-bold px-6 h-10 text-xs cursor-pointer shadow-sm"
+          className="fp-press rounded-full font-bold px-6 h-11 text-sm cursor-pointer shadow-sm"
         >
           {addingStaff ? (
             <>
               <Loader2Icon className="animate-spin w-3.5 h-3.5 mr-2" />
-              Sending token...
+              Sending...
             </>
           ) : (
             "Send Invitation"
