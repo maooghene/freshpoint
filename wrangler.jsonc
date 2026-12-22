@@ -16,8 +16,15 @@
   // Database connections go through Hyperdrive (pooling near Neon). The app reads
   // it as env.HYPERDRIVE in lib/prisma.ts and falls back to DATABASE_URL if it is
   // ever removed. Query caching is switched off on the Hyperdrive config itself.
+  // localConnectionString is a placeholder that only the build and local tools
+  // read (they need one for any Hyperdrive binding). The deployed Worker uses the
+  // real database through "id". It is not a real password.
   "hyperdrive": [
-    { "binding": "HYPERDRIVE", "id": "611908eb1e604dd69f2663093f829566" }
+    {
+      "binding": "HYPERDRIVE",
+      "id": "611908eb1e604dd69f2663093f829566",
+      "localConnectionString": "postgresql://placeholder:placeholder@localhost:5432/placeholder"
+    }
   ],
   // Replaces the "crons" block that used to live in vercel.json.
   // Times are UTC, same as Vercel. Each one calls the matching /api/cron route.
