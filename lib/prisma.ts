@@ -18,9 +18,13 @@ const isWorkers =
   typeof navigator !== "undefined" &&
   navigator.userAgent === "Cloudflare-Workers";
 
-function createClient(max: number, log: ("error" | "warn")[]) {
+function createClient(
+  max: number,
+  log: ("error" | "warn")[],
+  url: string = connectionString as string,
+) {
   const pool = new Pool({
-    connectionString,
+    connectionString: url,
     max,
     idleTimeoutMillis: 15000,
     connectionTimeoutMillis: 5000,
@@ -38,14 +42,22 @@ const perRequest = new WeakMap<object, PrismaClient>();
 function getWorkersClient(): PrismaClient {
   const cfContext = (globalThis as Record<symbol, unknown>)[
     Symbol.for("__cloudflare-context__")
-  ] as { ctx?: object } | undefined;
+  ] as
+    | { ctx?: object; env?: { HYPERDRIVE?: { connectionString?: string } } }
+    | undefined;
   const key = cfContext?.ctx;
 
-  if (!key) return createClient(1, ["error"]); // no request context: don't cache
+  // If a Hyperdrive binding named HYPERDRIVE exists, connect through it. It keeps
+  // warm connections to the database near Neon, so each request skips the slow
+  // TCP and TLS set-up. Without the binding we connect straight to DATABASE_URL
+  // as before.
+  const url = cfContext?.env?.HYPERDRIVE?.connectionString || connectionString;
+
+  if (!key) return createClient(1, ["error"], url); // no request context: don't cache
 
   let client = perRequest.get(key);
   if (!client) {
-    client = createClient(1, ["error"]);
+    client = createClient(1, ["error"], url);
     perRequest.set(key, client);
   }
   return client;
