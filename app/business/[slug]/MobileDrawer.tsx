@@ -60,6 +60,7 @@ export default function MobileDrawer({
             const Icon = item.icon;
             return (
               <Link
+                prefetch={false}
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
@@ -99,6 +100,7 @@ export default function MobileDrawer({
 
             {/* Exit Workspace Link */}
             <Link
+              prefetch={false}
               href="/"
               onClick={(e) => {
                 e.preventDefault();

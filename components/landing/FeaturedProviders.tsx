@@ -37,6 +37,7 @@ export function ProviderRail({
         {providers.map((p) => (
           <li key={p.id} className="w-[68%] max-w-[16rem] shrink-0 snap-start">
             <Link
+              prefetch={false}
               href={`/explore/${p.slug}`}
               className="group fp-press flex flex-col gap-3 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
