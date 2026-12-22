@@ -77,6 +77,7 @@ export default function DesktopSidebar({
           const Icon = item.icon;
           return (
             <Link
+              prefetch={false}
               key={item.name}
               href={item.href}
               title={isCollapsed ? item.name : undefined}
@@ -129,6 +130,7 @@ export default function DesktopSidebar({
 
           {/* SIDE-BY-SIDE EXIT WORKSPACE */}
           <Link
+            prefetch={false}
             href="/"
             title="Leave the dashboard"
             onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {

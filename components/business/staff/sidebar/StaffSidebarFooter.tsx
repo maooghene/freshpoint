@@ -41,6 +41,7 @@ export default function StaffSidebarFooter({ user }: StaffSidebarFooterProps) {
     <div className="mt-auto border-t border-border p-3 sm:p-4 bg-card shrink-0 flex flex-col gap-3 min-w-0 w-full">
       <div className="flex items-center justify-between gap-2 w-full min-w-0">
         <Link
+          prefetch={false}
           href="/"
           onClick={handleExitWorkspace}
           className="flex-1 inline-flex shrink-0 items-center gap-1.5 h-8 rounded-full pl-1.5 pr-2 sm:pl-2 sm:pr-3 bg-secondary/40 text-[10px] sm:text-[11px] font-bold text-foreground/90 transition-all duration-200 hover:bg-destructive/10 hover:text-destructive active:scale-95 group select-none min-w-0"

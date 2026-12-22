@@ -22,6 +22,7 @@ export default function StaffNavItem({
 }: StaffNavItemProps) {
   return (
     <Link
+      prefetch={false}
       href={href}
       onClick={onItemClick}
       className={`flex items-center gap-3 rounded-xl px-4 md:px-4 py-3 md:py-2.5 text-sm md:text-xs font-bold transition-all duration-200 min-w-0 ${

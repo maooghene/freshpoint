@@ -41,6 +41,7 @@ export default function BusinessesGrid({
 
         return (
           <Link
+            prefetch={false}
             key={business.id}
             href={`/explore/${business.slug}`}
             style={step("--i", index % 4)}

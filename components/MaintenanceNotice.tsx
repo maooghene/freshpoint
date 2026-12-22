@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation";
 // Full-screen notice shown to everyone except admins while maintenance mode is
 // on. Sign-in and admin pages stay reachable so an admin can still get in and
 // switch it off.
+// Ask the server at most once a minute, not on every page change. Each check is
+// a full request to the server, and a visitor can change pages many times a
+// minute.
+const CHECK_EVERY_MS = 60_000;
+let lastCheckAt = 0;
+
 export default function MaintenanceNotice() {
   const pathname = usePathname() ?? "";
   const [message, setMessage] = React.useState<string | null>(null);
@@ -17,6 +23,8 @@ export default function MaintenanceNotice() {
 
   React.useEffect(() => {
     if (exempt) return;
+    if (Date.now() - lastCheckAt < CHECK_EVERY_MS) return;
+    lastCheckAt = Date.now();
     let alive = true;
     fetch("/api/platform/checkout-status", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
